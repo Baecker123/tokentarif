@@ -1,0 +1,3 @@
+datum;modell;anbieter;input_alt;output_alt;input_neu;output_neu;waehrung
+2026-12-31;Gemini 3.8 Flash;Google;0.75;3.75;0.825;4.125;$
+2026-12-31;Qwen4-Max;Alibaba;1.41;4.24;1.425;4.275;$

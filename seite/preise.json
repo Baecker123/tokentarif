@@ -1,9 +1,11 @@
 {
- "geprueft": "2026-12-31T17:00:00.000Z",
+ "geprueft": "2026-12-31T17:34:46.634Z",
  "kurs": 1.0585,
  "kursDatum": "2026-12-31",
- "seitenGeprueft": "",
- "hinweise": [],
+ "seitenGeprueft": "2026-12-31",
+ "hinweise": [
+  "DeepSeek V4.1 Flash (DeepSeek): 0.3/1.2 $ nicht bestätigt, bitte ansehen: https://api-docs.deepseek.com/quick_start/pricing.md"
+ ],
  "seiten": {
   "IONOS": "https://cloud.ionos.de/preise",
   "STACKIT": "https://stackit.com/de/produkte/data-ai/stackit-ai-model-serving",
@@ -170,8 +172,8 @@
   {
    "modell": "Gemini 3.8 Flash",
    "anbieter": "Google",
-   "input": 0.75,
-   "output": 3.75,
+   "input": 0.825,
+   "output": 4.125,
    "waehrung": "$",
    "klasse": 2,
    "geschaetzt": 1,
@@ -184,7 +186,8 @@
     "datum": "2027-01-01",
     "input": 1.5,
     "output": 7.5
-   }
+   },
+   "geaendert": "2026-12-31"
   },
   {
    "modell": "Gemini 3.5 Flash-Lite",
@@ -302,8 +305,8 @@
   {
    "modell": "Qwen4-Max",
    "anbieter": "Alibaba",
-   "input": 1.41,
-   "output": 4.24,
+   "input": 1.425,
+   "output": 4.275,
    "waehrung": "$",
    "klasse": 2,
    "geschaetzt": 0,
@@ -311,7 +314,8 @@
    "rabatt": 0,
    "rabattEu": 0,
    "denkt": 1,
-   "openrouter": "qwen/qwen4-max"
+   "openrouter": "qwen/qwen4-max",
+   "geaendert": "2026-12-31"
   },
   {
    "modell": "gpt-oss-120b",
@@ -328,7 +332,8 @@
    "namen": [
     "gpt-oss-120b",
     "GPT oss 120b"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Llama 3.3 70B",
@@ -346,7 +351,8 @@
     "Llama 3.3 70B",
     "llama-3.3-70b",
     "Llama-3_3-70B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Mistral Small 24B",
@@ -364,7 +370,8 @@
     "Mistral Small 24B",
     "mistral-small-3.2",
     "Mistral-Small-3.2"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen3.5-9B",
@@ -377,7 +384,8 @@
    "eu": 1,
    "rabatt": 0,
    "rabattEu": 0,
-   "denkt": 1
+   "denkt": 1,
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen3.8-27B",
@@ -394,7 +402,8 @@
    "namen": [
     "Qwen3.8-27B",
     "Qwen3.8 27B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen3.5-397B",
@@ -411,7 +420,8 @@
    "namen": [
     "Qwen3.5-397B-A17B",
     "Qwen3.5-397B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "gpt-oss-120b",
@@ -428,7 +438,8 @@
    "namen": [
     "gpt-oss-120b",
     "GPT oss 120b"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Llama 3.3 70B",
@@ -446,7 +457,8 @@
     "Llama 3.3 70B",
     "llama-3.3-70b",
     "Llama-3_3-70B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen3.8-27B",
@@ -463,7 +475,8 @@
    "namen": [
     "Qwen3.8-27B",
     "Qwen3.8 27B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "GLM 5.3 Flash",
@@ -476,7 +489,8 @@
    "eu": 1,
    "rabatt": 0,
    "rabattEu": 0,
-   "denkt": 1
+   "denkt": 1,
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "GLM 5.3",
@@ -493,7 +507,8 @@
    "namen": [
     "GLM 5.3",
     "glm-5.3"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen4-35B",
@@ -510,7 +525,8 @@
    "namen": [
     "Qwen4 35B",
     "Qwen4-35B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "gpt-oss-120b",
@@ -527,7 +543,8 @@
    "namen": [
     "gpt-oss-120b",
     "GPT oss 120b"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Mistral Small 24B",
@@ -545,7 +562,8 @@
     "Mistral Small 24B",
     "mistral-small-3.2",
     "Mistral-Small-3.2"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen3.5-9B",
@@ -558,7 +576,8 @@
    "eu": 1,
    "rabatt": 0,
    "rabattEu": 0,
-   "denkt": 1
+   "denkt": 1,
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "DeepSeek V4.1 Flash",
@@ -577,7 +596,8 @@
     "DeepSeek V4.1 Flash",
     "DeepSeek-V4.1-Flash",
     "deepseek-flash"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "gpt-oss-120b",
@@ -594,7 +614,8 @@
    "namen": [
     "gpt-oss-120b",
     "GPT oss 120b"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Llama 3.3 70B",
@@ -612,7 +633,8 @@
     "Llama 3.3 70B",
     "llama-3.3-70b",
     "Llama-3_3-70B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Mistral Small 24B",
@@ -630,7 +652,8 @@
     "Mistral Small 24B",
     "mistral-small-3.2",
     "Mistral-Small-3.2"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Qwen3.8-27B",
@@ -647,7 +670,8 @@
    "namen": [
     "Qwen3.8-27B",
     "Qwen3.8 27B"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "GLM 5.3",
@@ -664,7 +688,8 @@
    "namen": [
     "GLM 5.3",
     "glm-5.3"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "DeepSeek V4.1 Flash",
@@ -683,7 +708,8 @@
     "DeepSeek V4.1 Flash",
     "DeepSeek-V4.1-Flash",
     "deepseek-flash"
-   ]
+   ],
+   "bestaetigt": "2026-12-31"
   }
  ]
 }
