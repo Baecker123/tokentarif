@@ -22,3 +22,10 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 
 ## Lokal ansehen
 `node skripte/bauen.mjs`, danach liegt die fertige Website in `dist/`.
+
+## Zwei Welten: Firmen und Privat
+
+- `/` und alle bisherigen Seiten sind für Firmen, `/privat/` und alles darunter für Privatpersonen. Der Umschalter steht oben in der Kopfzeile (`huelle` in `skripte/bauen.mjs`).
+- `vorlage/urteil.js` rechnet den Kostencheck (ohne Anzeige, prüfbar). `vorlage/app.js` zeigt ihn an, auch mit mehreren Tools, Gesamtsumme, Bericht, Excel-Tabelle und fertiger Mail.
+- `vorlage/starten.js` enthält „So starten Sie“ je Firmentarif, `vorlage/privat.js` die 18 Alltagsthemen und die privaten KIs, `vorlage/privatui.js` deren Anzeige und den privaten Abo-Check.
+- Preise stehen nur in `seite/preise.json`: `abos` (Firmen), `m365` (Microsoft 365 mit und ohne Copilot) und `privat` (private Abos). Die Texte zu Gratis-Grenzen stehen in `vorlage/limits.js` und `vorlage/privat.js`.

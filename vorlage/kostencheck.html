@@ -1,15 +1,21 @@
 <section class="werk" id="kostencheck" aria-label="KI-Kostencheck"><div class="in"><noscript><p class="antwort" style="margin-bottom:18px">Der Rechner braucht JavaScript. Alle Preise und Vergleiche finden Sie auch ohne unter „Abos“.</p></noscript><div class="wahl" role="group" aria-label="Was trifft auf Sie zu?"><button type="button" id="w-check" aria-pressed="true"><b>Wir nutzen schon KI</b><span>Kosten prüfen</span></button><button type="button" id="w-finder" aria-pressed="false"><b>Wir haben noch keine KI</b><span>Passende KI finden</span></button></div><div class="werkzeug" id="check"><div class="form">
-<fieldset><legend><span class="schritt">1</span>Was nutzen Sie heute?</legend><div class="tiles" id="tools"><!--KACHELN--></div></fieldset>
+<fieldset><legend><span class="schritt">1</span>Was nutzen Sie heute?</legend><div class="tiles" id="tools"><!--KACHELN--></div><p class="hint" id="viele">Mehrere Tools? Einfach nacheinander anklicken. Wir zählen alles zusammen.</p><div id="korb" class="korb" hidden></div></fieldset>
 <div id="fteam">
-<fieldset id="ftarif"><legend><span class="schritt">2</span>Welcher Tarif?</legend><div class="pills" id="tarif"><!--TARIFE--></div></fieldset>
+<fieldset id="ftarif"><legend><span class="schritt">2</span>Welcher Tarif?</legend><div class="pills" id="tarif"><!--TARIFE--></div><button type="button" class="kopie" id="zweit" hidden>Zweiten Tarif dazunehmen</button></fieldset>
 <div class="three">
 <div><label class="lab" for="seats" id="seatlab">Lizenzen</label><input class="f num" id="seats" value="20" inputmode="numeric" autocomplete="off"></div>
 <div id="factive"><label class="lab" for="active">Davon genutzt</label><input class="f num" id="active" inputmode="numeric" autocomplete="off" placeholder="?"></div>
 <div><label class="lab" for="price">Preis je Lizenz</label><input class="f num" id="price" value="<!--PREIS-->" inputmode="decimal" autocomplete="off"></div>
 </div>
-<div id="fverb" hidden style="margin-top:14px"><label class="lab" for="verb">Verbrauch im Monat laut Rechnung, in Euro</label><input class="f num" id="verb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+<div class="two" id="zusatz">
+<div id="fviel" hidden><label class="lab" for="viel" id="viellab">Davon brauchen Premium</label><input class="f num" id="viel" inputmode="numeric" autocomplete="off" placeholder="?"></div>
+<div id="fbis"><label class="lab" for="bis">Vertrag läuft bis</label><select class="f" id="bis"><option value="">Weiß ich nicht</option></select></div>
+<div id="fverb" hidden><label class="lab" for="verb">Verbrauch im Monat, in Euro</label><input class="f num" id="verb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+</div>
 <p class="hint" id="hint">20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.</p>
-<fieldset><legend><span class="schritt">3</span>Was brauchen Sie wirklich?</legend><div class="pills" id="needs"><!--BEDARF--></div></fieldset>
+<fieldset id="fm" hidden><legend>Welchen Microsoft-365-Tarif haben Sie dazu?</legend><div class="pills" id="m365"></div></fieldset>
+<fieldset id="fneeds"><legend><span class="schritt">3</span>Was brauchen Sie wirklich?</legend><div class="pills" id="needs"><!--BEDARF--></div></fieldset>
+<fieldset><legend>Wie groß ist Ihre Firma?</legend><div class="pills" id="gross"><button type="button" aria-pressed="true">Bis 300 Personen</button><button type="button" aria-pressed="false">Mehr als 300</button></div></fieldset>
 <fieldset><legend>Zahlungsweise</legend><div class="pills" id="bill"><!--ZAHLUNG--></div></fieldset>
 </div>
 <div id="fapi" hidden>
@@ -27,6 +33,7 @@
 <div><label class="lab" for="think">Denkaufwand je Anfrage</label><select class="f" id="think"><option value="100">Gering, 100 Token</option><option value="600">Mittel, 600 Token</option><option value="3000">Hoch, 3.000 Token</option></select></div>
 <div><label class="lab" for="ref">Welches Modell läuft heute?</label><select class="f" id="ref"></select></div>
 </div>
+<div style="margin-top:20px"><label class="lab" for="rech">Rechnung im Monat, € (falls bekannt)</label><input class="f num" id="rech" inputmode="decimal" autocomplete="off" placeholder="Dann rechnen wir mit Ihrem echten Betrag"></div>
 <div class="two">
 <div><label class="lab" for="rabatt">Verhandelter Rabatt in %</label><input class="f num" id="rabatt" inputmode="decimal" autocomplete="off" placeholder="0"></div>
 <div><label class="lab" for="abnahme">Mindestabnahme im Monat, €</label><input class="f num" id="abnahme" inputmode="numeric" autocomplete="off" placeholder="0"></div>
@@ -35,7 +42,6 @@
 <a class="peek" href="#ergebnis"><span id="peek"></span><span>Ansehen</span></a>
 </div>
 <div class="res" id="ergebnis" aria-live="polite">
-<p class="nurdruck"><img src="logo.svg" width="40" height="40" alt="" style="vertical-align:middle;margin-right:10px"><b>CostKoala KI-Kostencheck</b>, erstellt am <span id="druckdat"></span></p>
 <div id="rteam">
 <div class="guck" id="guck" aria-hidden="true"><!--GUCK--></div>
 <div class="win urteil" id="urteil"><!--BEISPIEL--></div>
@@ -48,14 +54,16 @@
 <p class="small" style="margin-top:14px">Netto, <span id="kurs">zum EZB-Kurs vom 31.12.2026 (1 € = 1,0585 $)</span>. Billiger heißt nicht automatisch gleich gut: Testen Sie vor einem Wechsel mit rund 20 eigenen Beispielen.</p>
 </div>
 </div>
+<div class="alts weiter" id="weiter" hidden></div>
+<div class="alts summe" id="summe" hidden></div>
 <div class="alts" id="alles"><h3 id="alth">Abos für 20 Personen, im Jahr</h3>
 <ol class="bars" id="alts"><!--ALTERNATIVEN--></ol>
 <button class="btn" id="mehr" type="button" hidden style="margin-top:10px"></button>
 <p class="small" id="weg" style="margin-top:12px"></p>
 <p class="small" style="margin-top:12px">Listenpreise, meist netto. Lizenzen aus Jahresverträgen lassen sich oft erst zur Verlängerung kündigen. Vor einem Wechsel mit ein paar Kollegen testen.</p>
 </div>
-</div><!--FINDER-->
-<p class="small" style="margin-top:24px"><span id="age"></span> <a href="<!--QUELLEN-->">So rechnen wir</a></p></div></section>
+</div><!--FINDER--><div id="bericht"></div>
+<p class="small geheim"><b>Ihre Zahlen bleiben in Ihrem Browser.</b> Wir sehen und speichern sie nicht.</p><p class="small" style="margin-top:8px"><span id="age"></span> <a href="<!--QUELLEN-->">So rechnen wir</a></p></div></section>
 <section class="band" id="hebel" hidden><div class="in">
 <h2>Vier Stellschrauben senken Ihre Rechnung</h2>
 <p class="lead" id="levlead"></p>

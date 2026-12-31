@@ -1,5 +1,7 @@
 import {koala,figur,reihe} from './koala.js';
-import {kauf,ziel} from './kauf.js';
+import {kauf,SEITE} from './kauf.js';
+import {NEED,M365,liste as roh,maxi,name,klasse,jahr,monatText,wirkt,pruefe,satz,mail} from './urteil.js';
+import {anleitung} from './starten.js';
 (async()=>{
 // Stündlich aktualisierte Daten; ohne sie gelten die eingebauten Preise vom 31.12.2026
 const live=await fetch(new URL('preise.json',import.meta.url),{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -69,18 +71,20 @@ const O=(live?live.angebote.map(a=>[a.modell,a.anbieter,a.input,a.output,a.waehr
 ]).map((a,id)=>({id,m:a[0],p:a[1],i:a[2],o:a[3],c:a[4],k:a[5],est:a[6],eu:a[7],b:a[8],be:a[9],t:a[10]}));
 // [Name, Menge, Wörter rein, Wörter raus, Denk-Token, Klasse]
 const T=[['Support-Mails beantworten',5000,900,180,600,2],['E-Mails und Belege sortieren',20000,300,20,100,1],['Dokumente zusammenfassen',1000,4000,300,600,2],['Texte schreiben',500,300,400,600,2],['Firmenwissen abfragen',8000,2500,250,600,3],['Verträge prüfen',100,8000,900,3000,3]];
-const D={task:0,qty:5000,win:900,wout:180,think:600,k:2,eu:0,flex:0,ref:1,q:'',tc:0,te:0,cur:'EUR',sort:'cost',dir:1,all:0,users:20,bill:0,tool:0,abo:'chatgpt',aktiv:14,fest:0,preis:0,multi:0,ms:0,eud:0,bsp:1,verb:0,rabatt:0,abnahme:0,art:0,mehr:0};
+const D={task:0,qty:5000,win:900,wout:180,think:600,k:2,eu:0,flex:0,ref:1,q:'',tc:0,te:0,cur:'EUR',sort:'cost',dir:1,all:0,users:20,bill:0,tool:0,abo:'chatgpt',aktiv:14,fest:0,preis:0,multi:0,ms:0,eud:0,bsp:1,verb:0,rabatt:0,abnahme:0,art:0,mehr:0,viel:-1,m:'standard',bis:'',gross:0,rech:0,liste:[],akt:0};
 let S={...D};
 
 const n0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
 const eur=v=>v>=100?n0.format(v)+'\u00a0€':v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€';
+const basis=new URL('.',import.meta.url).pathname.replace(/\/$/,'');
 const cents=v=>{const c=v*100;return c.toLocaleString('de-DE',{maximumSignificantDigits:2})+' Cent'};
 const parse=s=>+String(s).replace(/[^\d]/g,'')||0;
 const toE=(v,c)=>c==='$'?v/RATE:v;
 const needEU=()=>S.eu>0;
+let SK=1;
 function cost(o,eu=needEU(),flex=S.flex,out=S.wout){
   const f=(eu&&o.eu>1?o.eu:1)*(flex&&(eu&&o.eu>1?o.be:o.b)?.5:1);
-  return S.qty*(S.win*TPW*toE(o.i,o.c)+(out*TPW+(o.t?S.think:0))*toE(o.o,o.c))/1e6*f;
+  return S.qty*(S.win*TPW*toE(o.i,o.c)+(out*TPW+(o.t?S.think:0))*toE(o.o,o.c))/1e6*f*SK;
 }
 const okEU=(o,e)=>e==0||(e==1&&o.eu>0)||(e==2&&P[o.p].eu);
 function best(kmin,kmax=4){
@@ -101,10 +105,11 @@ const stand=live?dat(live.geprueft):'31.12.2026';
 if(live)$('kurs').textContent=`zum EZB-Kurs vom ${dat(live.kursDatum)} (1 € = ${RATE.toLocaleString('de-DE',{minimumFractionDigits:4})} $)`;
 
 function calc(){
+  SK=1;if(S.rech){const v=cost(O[S.ref],false,0)*(1-S.rabatt/100);if(v>0)SK=S.rech/v}
   const L=best(S.k),w=L[0],r=O[S.ref],rc=Math.max(cost(r,false,0)*(1-S.rabatt/100),S.abnahme);
   if(!w){$('winner').innerHTML='<p class="who">Kein Modell erfüllt alle Bedingungen.</p><p>Wählen Sie eine leichtere Aufgabe oder lockern Sie die Vorgabe zur Verarbeitung.</p>';$('list').innerHTML='';$('lh').textContent='';$('peek').textContent='Kein Treffer';summary='';return{w,r,rc}}
   const s=rc-w.c;
-  $('winner').innerHTML=`<p>Günstigste passende Option</p><b class="big num">${eur(w.c)}</b><p class="who">${w.o.m} bei ${host(w.o)}</p><p>pro Monat, ${cents(w.c/Math.max(1,S.qty))} je Anfrage. Klasse ${KL[w.o.k]}${w.o.est?' (geschätzt)':''}.</p><p class="save">${s>.005?`Heute mit ${r.m}: ${eur(rc)}. <b>Sie sparen ${eur(s)} im Monat${rc>0?` (${Math.round(s/rc*100)}\u00a0%)`:''}.</b>`:`Mit ${r.m} zahlen Sie ${eur(rc)}. <b>Sie sind schon günstig unterwegs.</b>`}</p>`;
+  $('winner').innerHTML=`<p>Günstigste passende Option</p><b class="big num">${eur(w.c)}</b><p class="who">${w.o.m} bei ${host(w.o)}</p><p>pro Monat${S.rech?', gerechnet mit Ihrer Rechnung':`, ${cents(w.c/Math.max(1,S.qty))} je Anfrage`}. Klasse ${KL[w.o.k]}${w.o.est?' (geschätzt)':''}.</p><p class="save">${s>.005?`Heute mit ${r.m}: ${eur(rc)}. <b>Sie sparen ${eur(s)} im Monat${rc>0?` (${Math.round(s/rc*100)}\u00a0%)`:''}.</b>`:`Mit ${r.m} zahlen Sie ${eur(rc)}. <b>Sie sind schon günstig unterwegs.</b>`}</p>`;
   const top=L.slice(0,7),inTop=top.some(x=>x.o.m===r.m),max=Math.max(...top.map(x=>x.c),rc);
   $('lh').textContent=`${L.length} passende Modelle`;
   $('list').innerHTML=top.map(x=>row(x.o.m,`${host(x.o)} · ${KL[x.o.k]}`,x.c,max)).join('')+row(r.m,`${r.p} · Ihr Modell heute`,rc,max,'ref');
@@ -113,7 +118,7 @@ function calc(){
   return{w,r,rc};
 }
 function levers({w,r,rc}){
-  $('levlead').textContent=`Berechnet für ${r.m} mit ${n0.format(S.qty)} Anfragen im Monat. Heute kostet das ${eur(rc)}.${S.abnahme&&rc<=S.abnahme?' Das ist Ihre Mindestabnahme: Einsparungen wirken erst nach einer Vertragsänderung.':''}`;
+  $('levlead').textContent=`Berechnet für ${r.m} mit ${S.rech?'Ihrer Rechnung':n0.format(S.qty)+' Anfragen im Monat'}. Heute kostet das ${eur(rc)}.${S.abnahme&&rc<=S.abnahme?' Das ist Ihre Mindestabnahme: Einsparungen wirken erst nach einer Vertragsänderung.':''}`;
   const vt=v=>Math.max(v*(1-S.rabatt/100),S.abnahme),short=rc-vt(cost(r,false,0,S.wout*.7)),li=(v,h,t)=>`<li><b class="v num">${v}</b><h3>${h}</h3><p class="small">${t}</p></li>`;
   const d=w?rc-w.c:0;
   $('lev').innerHTML=li(d>.005?eur(d):'0 €','Passendes Modell wählen',w&&d>.005?`Wechsel zu ${w.o.m}. Nur sinnvoll, wenn die Qualität in Ihrem Test reicht.`:'Ihr Modell ist für diese Vorgaben schon günstig.')
@@ -124,62 +129,96 @@ function levers({w,r,rc}){
   $('ladder').innerHTML=Q.map(([k,x])=>x?row(KL[k],`${x.o.m}, ${host(x.o)}`,x.c,max):`<li><span><b>${KL[k]}</b> <small>Kein Angebot mit dieser Verarbeitung</small></span></li>`).join('');
 }
 const A=live?.abos||[],TOOLS=[...new Set(A.map(a=>a.tool))].concat('Eigene Software (API)','Noch keine KI');
-const NEED=[['multi','Mehrere KI-Anbieter'],['eud','Daten standardmäßig in der EU'],['ms','In Microsoft 365']];
-const tag=d=>dat(d+'T12:00Z'),jahr=v=>n0.format(Math.round(v))+'\u00a0€';
+const DAT={abos:A,kurs:RATE,m365:live?.m365||{}};
+const tag=d=>dat(d+'T12:00Z');
 const abo=()=>A.find(a=>a.id===S.abo)||A[0],api=()=>S.tool===TOOLS.length-2,neu=()=>S.tool===TOOLS.length-1;
-// Jahreskosten mit Staffelpreisen: jede Lizenz zum Preis ihrer Stufe
-function liste(a,n){let v=0,p=0;for(const [bis,j,m] of a.stufen){const k=Math.min(n,bis)-v;if(k<=0)break;p+=k*(S.bill?m:j);v+=k}const l=a.stufen.at(-1);if(n>v)p+=(n-v)*(S.bill?l[2]:l[1]);return toE(p,a.waehrung)*12}
-const verb=()=>abo().verbrauch?S.verb*12:0,heute=n=>S.preis?S.preis*n*12:liste(abo(),n),maxi=a=>a.stufen.at(-1)[0];
+const liste=(a,n)=>roh(a,n,S.bill&&!a.vertrag,RATE),li=(k,v)=>`<li><span>${k}</span><b class="num">${v}</b></li>`,gross=()=>S.gross||S.users>300?1:0;
+// Mehrere Tools: jedes hat eigene Angaben. S hält immer die des gerade offenen Tools.
+const FELD=['abo','users','aktiv','fest','preis','verb','bill','viel','m','bis','multi','eud','ms','bsp'];
+const sichern=()=>{if(!api()&&!neu())S.liste[S.akt]=Object.fromEntries(FELD.map(k=>[k,S[k]]))};
+const auf=i=>{S.akt=i;Object.assign(S,S.liste[i]);S.tool=TOOLS.indexOf(abo().tool)};
+const frisch=(a,bsp=1)=>({abo:a.id,users:20,aktiv:20,fest:0,preis:0,verb:0,bill:0,viel:-1,m:'standard',bis:'',multi:a.multi,eud:a.eu,ms:a.ms,bsp});
+const echte=()=>S.liste.map((e,i)=>({e,i})).filter(x=>!x.e.bsp);
+const aufraeumen=i=>{const z=S.liste[i];S.liste=S.liste.filter(e=>e===z||!e.bsp);return S.liste.indexOf(z)};
+function oeffne(a,neuerTarif){sichern();let i=neuerTarif?-1:S.liste.findIndex(e=>A.find(x=>x.id===e.abo)?.tool===a.tool);if(i<0){S.liste.push(frisch(a));i=S.liste.length-1}auf(aufraeumen(i))}
+function entferne(i){const j=S.akt;sichern();S.liste.splice(i,1);if(!S.liste.length)S.liste=[frisch(A[0])];auf(Math.min(j>i?j-1:j,S.liste.length-1));draw()}
+const urteilVon=e=>{const r=pruefe(e,DAT,gross());return{e,r,s:satz(r,e),w:wirkt(e,r.a)}};
+const alleTools=()=>echte().map(x=>({...urteilVon(x.e),i:x.i}));
+const kurzN=a=>(a.tool.replace('Microsoft ','').replace('Google ','')+' '+a.tarif).trim();
+const minus=v=>v>.5?'−'+jahr(v):'–';
+function korb(){const L=echte(),K=$('korb');K.hidden=L.length<2&&!(L.length&&S.bsp);if(K.hidden)return;
+  K.innerHTML=L.map(({e,i})=>{const a=A.find(x=>x.id===e.abo);return`<span class="stueck${i===S.akt?' an':''}"><button type="button" data-auf="${i}"${i===S.akt?' aria-current="true"':''}>${kurzN(a)} <small>${n0.format(e.users)}</small></button><button type="button" data-weg="${i}" aria-label="${kurzN(a)} entfernen">×</button></span>`}).join('')}
+function summe(){const L=alleTools().filter(x=>!x.r.leer),B=$('summe');B.hidden=L.length<2;if(B.hidden)return null;
+  const h=L.reduce((p,x)=>p+x.r.h,0),k=L.reduce((p,x)=>p+x.r.kurz,0),w=L.reduce((p,x)=>p+x.r.wechsel,0),sum=k+w;
+  B.innerHTML=`<div class="oben"><div><p>Alle ${L.length} Tools zusammen</p><b class="big num">${jahr(sum>.5?sum:h)}</b><p>${sum>.5?`weniger im Jahr, von heute ${jahr(h)}. Das sind ${Math.round(sum/h*100)}\u00a0%.`:'im Jahr. Wir finden derzeit nichts zu sparen.'}</p></div><div class="acts"><button class="btn gelb" type="button" data-tu="pdf">Bericht als PDF</button><button class="btn" type="button" data-tu="csv">Tabelle für Excel</button><button class="btn" type="button" data-tu="link">Link zum Teilen</button></div></div>
+  <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Tool</th><th scope="col" class="r">Genutzt</th><th scope="col" class="r">Heute im Jahr</th><th scope="col" class="r">Schlafende Lizenzen</th><th scope="col" class="r">Besserer Tarif</th><th scope="col">Gilt ab</th></tr></thead><tbody>${L.map(({r,e,w,i})=>`<tr><td><button type="button" class="kopie" data-auf="${i}">${name(r.a)}</button></td><td class="r">${r.weiss?n0.format(r.ak):'?'} von ${n0.format(r.n)}</td><td class="r">${jahr(r.h)}</td><td class="r">${minus(r.kurz)}</td><td class="r">${minus(r.wechsel)}</td><td>${r.sum>.5?w.ab:'–'}</td></tr>`).join('')}<tr class="gesamt"><td>Zusammen</td><td></td><td class="r">${jahr(h)}</td><td class="r">${minus(k)}</td><td class="r">${minus(w)}</td><td></td></tr></tbody></table></div>
+  <p class="small">Schlafende Lizenzen sparen Sie sicher, sobald sie gekündigt sind. Ein anderer Tarif spart nur, wenn er im Test überzeugt.</p>`;return{h,k,w,sum,n:L.length}}
+// Was nach dem Urteil zu tun ist
+function weiter({r,e,w}){const B=$('weiter'),a=r.a,weg=r.frei>0&&r.kurz>.5,neuer=r.art==='tool'?r.t.x:r.art==='paket'?A.find(x=>x.id==='copilot-paket'):null,slug=SEITE[a.tool],hat=weg||r.vt||r.wechsel>.5;B.hidden=!hat||r.leer||!!S.bsp;if(B.hidden)return;
+  const M=mail(r,e),post=r.vt||weg&&!slug,K=[];
+  K.push(['Nutzung prüfen',`Sehen Sie im Adminbereich nach, wer in den letzten 30 Tagen aktiv war. Denken Sie an Urlaub und Krankenstand.${slug?` <a href="${basis}/kosten/${slug}/#finden">So geht es bei ${a.tool}</a>`:''}`]);
+  K.push(['Frist nachsehen',w.art==='datum'?`Ihr Vertrag endet im ${w.ende}. Im Vertrag steht, wie lange vorher Sie Bescheid geben müssen.`:w.art==='monat'?'Bei monatlicher Zahlung gilt eine Änderung meist ab der nächsten Abrechnung.':'Vertragsende und Kündigungsfrist stehen im Vertrag oder auf der Rechnung. Tragen Sie das Ende oben ein, dann rechnen wir genauer.']);
+  if(post&&(r.vt||!slug))K.push(['Anbieter anschreiben',`Die Mail ist schon fertig. Ergänzen Sie nur Ihren Namen.${r.vt?` <a href="${basis}/firmenvertraege/#pruefen">Fragen vor der Unterschrift</a>`:''}`]);
+  else if(weg)K.push(['Plätze abbestellen',`Das geht im Adminbereich. <a href="${basis}/kosten/${slug}/#abbestellen">So geht es bei ${a.tool}</a>`]);
+  if(neuer)K.push([r.art==='tool'?'Klein testen':'Paket ansehen',`${r.art==='tool'?'Zwei bis fünf Personen, zwei Wochen, eine Aufgabe.':'Fragen Sie nach, ob Sie sofort oder erst zur Verlängerung wechseln können.'}${anleitung(neuer.id)?` <a href="${basis}/kosten/${SEITE[neuer.tool]}/#starten">So starten Sie</a>`:''}`]);
+  if(r.art==='stufe')K.push(['Kurz mit dem Team reden','Fragen Sie, wer regelmäßig an Grenzen stößt. Nur diese Personen behalten den teuren Tarif.']);
+  B.innerHTML=`<h3>So geht es weiter</h3><ol class="weg">${K.map(([t,p])=>`<li><b>${t}</b><p>${p}</p></li>`).join('')}</ol>${post?`<details class="post"><summary>Fertige Mail an den Anbieter</summary><p class="betreff"><b>Betreff:</b> ${M.betreff}</p><pre id="mailtext">${M.text}</pre><div class="acts"><button type="button" class="btn" data-tu="mail">Text kopieren</button><a class="btn" href="mailto:?subject=${encodeURIComponent(M.betreff)}&body=${encodeURIComponent(M.text)}">Im Mailprogramm öffnen</a></div></details>`:''}`}
 function check(){
-  const a=abo(),n=S.users,weiss=!neu()&&S.fest,ak=weiss?Math.min(S.aktiv,n):n,frei=n-ak,vt=!neu()&&a.vertrag,h=neu()?0:heute(n)+verb(),nach=neu()?0:heute(Math.max(ak,a.min))+verb(),kurz=h-nach;
-  const fehlt=x=>NEED.filter(([k])=>S[k]&&!x[k==='eud'?'eu':k]).map(k=>k[1]),V=A.filter(x=>x.vergleich&&(neu()||x.id!==a.id));
-  const passt=V.filter(x=>!fehlt(x).length&&ak<=maxi(x)).map(x=>({x,c:liste(x,Math.max(ak,x.min))})).sort((p,q)=>p.c-q.c);
-  const t=passt.find(p=>p.x.empfehlen||S.ms&&p.x.ms),spar=t?nach-t.c:0,gut=!neu()&&spar>=Math.max(200,nach*.15),lohnt=gut&&!vt,sum=kurz+(lohnt?spar:0);
-  const jz=!neu()&&S.bill&&!vt&&!S.preis?nach-(()=>{S.bill=0;const v=heute(Math.max(ak,a.min))+verb();S.bill=1;return v})():0;
-  const direkt=passt.filter(p=>p.x.empfehlen||S.ms&&p.x.ms),platz=direkt.filter(p=>p.c<nach-1).length+1,erste=direkt[0];
-  const N=x=>(x.tool+' '+x.tarif).trim(),lz=frei===1?'1 Lizenz':n0.format(frei)+' Lizenzen';
-  const li=(k,v)=>`<li><span>${k}</span><b class="num">${v}</b></li>`;let u,b,z,e='',k='';
-  if(neu()){const w=passt.find(p=>p.x.empfehlen)||passt[0];u=w?`Günstigster passender Einstieg: ${N(w.x)}`:'Kein Abo erfüllt alle Anforderungen';if(w)k=kauf(w.x.id,w.x.tool,`${w.x.tool} unverbindlich ansehen`);b=w?jahr(w.c):'';z=w?`im Jahr für ${n0.format(n)} Personen. ${w.x.hinweis}.`:'Nehmen Sie eine Anforderung heraus.'}
-  else if(a.individuell&&!S.preis){u=vt?'Tragen Sie Ihren Vertragspreis ein':'Tragen Sie Ihren Preis je Lizenz ein';b='';z=(vt?`${N(a)} hat keinen öffentlichen Preis. `:'')+'Er steht auf Ihrer Rechnung oder im Vertrag.'}
-  else{
-    if(vt)u=(frei&&kurz>0?`${lz} abgeben`:'')+(gut?(frei&&kurz>0?' und nachverhandeln':'Nachverhandeln lohnt sich'):'')||'Ihr Vertrag passt';else u=frei&&kurz>0?(lohnt?`${lz} kündigen und ${N(t.x)} testen`:`Behalten, aber ${frei===1?'1 schlafende Lizenz':n0.format(frei)+' schlafende Lizenzen'} kündigen`):lohnt?`${N(t.x)} testen`:'Passt so, bleiben Sie dabei';
-    if(!(kurz>0)&&!lohnt&&!vt){u=jz>.5?'Auf jährliche Zahlung umstellen':!direkt.length?'Kein anderes Abo erfüllt alle Anforderungen':platz===1?'Günstigstes vergleichbares Abo':spar>=nach*.05?'Etwas teurer als nötig, ein Wechsel lohnt kaum':'Fairer Preis, bleiben Sie dabei'}
-    if(lohnt)k=kauf(t.x.id,t.x.tool,`${t.x.tool} unverbindlich ansehen`);
-    b=sum>0.5?jahr(sum):jz>.5?jahr(jz):jahr(h);z=sum>0.5?`weniger im Jahr, das sind ${Math.round(sum/h*100)}\u00a0% Ihrer KI-Kosten.`:jz>.5?'weniger im Jahr bei gleicher Leistung, dafür mit längerer Bindung.':`im Jahr für ${n0.format(n)} ${n===1?'Lizenz':'Lizenzen'} ${N(a)}. `+(gut?'Vergleichbare Abos kosten deutlich weniger, enthalten aber oft weniger Kontrolle und Sicherheit.':'');
-    e=`<ul>${sum>.5||jz>.5||vt?li(`Heute mit ${N(a)}`,jahr(h)+' im Jahr'):''}${verb()?li('Davon Verbrauch',jahr(verb())):''}${kurz>0?li(frei===1?'1 schlafende Lizenz':`${n0.format(frei)} schlafende Lizenzen`,'−'+jahr(kurz)):''}${vt&&gut?li(`Abstand zu ${N(t.x)}`,jahr(spar)):''}${lohnt?li(`Wechsel zu ${N(t.x)}`,'−'+jahr(spar)):''}${sum>.5?li('Danach',jahr(h-sum)+' im Jahr'):''}${weiss?li('Echter Preis je aktiver Person',eur(h/12/Math.max(1,ak))+' im Monat'):li('Jede ungenutzte Lizenz kostet Sie',jahr(n>a.min?h-heute(n-1)-verb():h/n)+' im Jahr')}${jz>.5?li('Jährlich statt monatlich zahlen','−'+jahr(jz)):''}${direkt.length&&!vt?li('Platz im Preisvergleich',`${platz} von ${direkt.length+1}`):''}${!lohnt&&!vt&&erste&&nach-erste.c>1?li(`Günstigstes vergleichbares: ${N(erste.x)}`,'−'+jahr(nach-erste.c)):''}</ul>`}
-  const m=neu()?'zwinker':sum>.5||jz>.5||gut?'wach':weiss?'zwinker':'zu';if(m!==miene){miene=m;$('guck').innerHTML=`<svg viewBox="-8 14 116 63">${figur(m)}</svg>`}
-  const wz=weiss?(n?Math.round(ak/n*5):5):neu()?5:2;if(wz!==wachheit&&$('tiere')){wachheit=wz;tiere=[0,1,2,3,4].map(n=>n<wz);$('tiere').innerHTML=reihe(tiere)}
+  const E=neu()?null:S.liste[S.akt];korb();
+  if(neu()){const V=A.filter(x=>x.vergleich&&!(gross()&&x.firmaMax)&&S.users<=maxi(x)&&!NEED.some(([k])=>S[k]&&!x[k==='eud'?'eu':k])).map(x=>({x,c:liste(x,Math.max(S.users,x.min))})).sort((p,q)=>p.c-q.c),w=V.find(p=>p.x.empfehlen)||V[0],mx=Math.max(1,...V.map(l=>l.c));
+    $('urteil').innerHTML=`<p>Unser Vorschlag</p><h2>${w?`Günstigster passender Einstieg: ${name(w.x)}`:'Kein Abo erfüllt alle Anforderungen'}</h2>${w?`<b class="big num">${jahr(w.c)}</b><p>im Jahr für ${n0.format(S.users)} Personen. ${w.x.hinweis}.</p>${kauf(w.x.id,w.x.tool,`${w.x.tool} unverbindlich ansehen`)}`:'<p>Nehmen Sie eine Anforderung heraus.</p>'}`;
+    $('alth').textContent=`Passende Abos für ${n0.format(S.users)} Personen`;$('alts').innerHTML=V.map(({x,c})=>row(name(x),`${eur(c/12/S.users)} je Person im Monat`,c,mx)).join('');$('mehr').hidden=true;$('weg').textContent='';$('weiter').hidden=true;$('summe').hidden=true;miene='';return w?`${jahr(w.c)} im Jahr`:'Kein Treffer'}
+  const U=urteilVon(E),{r,s,w}=U,{a,K,vt,n,ak,frei,weiss,h,nach,kurz}=r,ges=summe(),b=s.b;
+  let e='';if(!r.leer){const g=r.stufe;e=`<ul>${r.sum>.5||r.jz||vt||g?li(`Heute mit ${name(a)}`,jahr(h)+' im Jahr'):''}${r.verb?li('Davon Verbrauch',jahr(r.verb)):''}${kurz>.5?li(frei===1?'1 schlafende Lizenz':`${n0.format(frei)} schlafende Lizenzen`,'−'+jahr(kurz)):''}${r.art==='tool'?li(`Wechsel zu ${name(r.t.x)}`,'−'+jahr(r.wechsel)):''}${r.art==='paket'?li(`Paket für ${eur(r.paket.preis)} statt ${eur(r.paket.alt)} und ${eur(r.paket.preis+r.paket.je-r.paket.alt)} einzeln`,'−'+jahr(r.wechsel)):''}${r.art==='stufe'?li(`${g.runter} × ${r.basis.tarif} statt ${a.tarif}`,'−'+jahr(r.wechsel)):''}${r.sum>.5?li('Danach',jahr(r.danach)+' im Jahr'):''}${r.sum>.5?li('Gilt ab',w.ab):''}${r.kurz>.5&&w.rest?li(`Schlafende Lizenzen kosten bis ${w.ende} noch`,jahr(kurz/12*w.rest)):''}${weiss?li('Echter Preis je aktiver Person',eur(h/12/Math.max(1,ak))+' im Monat'):K!=='paket'?li('Jede ungenutzte Lizenz kostet Sie',jahr(n>a.min?h-r.verb-(S.preis?S.preis*(n-1)*12:liste(a,n-1)):h/n)+' im Jahr'):''}${r.jz?li('Jährlich statt monatlich zahlen','−'+jahr(r.jz)):''}${r.direkt.length&&K==='team'?li('Platz im Preisvergleich',`${r.platz} von ${r.direkt.length+1}`):''}${K==='team'&&!r.art&&r.t&&nach-r.t.c>1?li(`Günstigstes vergleichbares: ${name(r.t.x)}`,'−'+jahr(nach-r.t.c)):''}</ul>`}
+  const m=r.sum>.5||r.jz||r.abstand||r.stufe&&!r.stufe.bekannt?'wach':weiss?'zwinker':'zu';if(m!==miene){miene=m;$('guck').innerHTML=`<svg viewBox="-8 14 116 63">${figur(m)}</svg>`}
+  const wz=weiss?(n?Math.round(ak/n*5):5):2;if(wz!==wachheit&&$('tiere')){wachheit=wz;tiere=[0,1,2,3,4].map(n=>n<wz);$('tiere').innerHTML=reihe(tiere)}
   const kopfe=Math.min(n,30),schlaf=frei?Math.max(1,Math.round(frei/n*kopfe)):0;
-  const herde=weiss?`<div class="herde"><div aria-hidden="true">${Array.from({length:kopfe},(_,q)=>q<kopfe-schlaf?koala('wach','#0b0e16','#dbe7ff'):koala('zu','#0b0e16','#dbe7ff','z')).join('')}</div><p>${n0.format(ak)} wach, ${n0.format(frei)} ${frei===1?'schläft':'schlafen'}${n>30?` (ein Koala steht für rund ${n0.format(n/30)} Lizenzen)`:''}</p></div>`:'';
-  $('urteil').innerHTML=`<p>${neu()?'Unser Vorschlag':'Unser Urteil'}${S.bsp?' für dieses Beispiel':''}</p><h2>${u}</h2>${b?`<b class="big num">${b}</b>`:''}<p>${z}</p>${k}${herde}${e}${!neu()&&a.tipp?`<p class="tipp"><b>Gut zu wissen:</b> ${a.tipp}</p>`:''}${!neu()&&!weiss&&!(a.individuell&&!S.preis)?'<button class="btn gelb" type="button" id="frage">Schlafende Lizenzen finden</button>':''}`;if($('frage'))$('frage').onclick=()=>$('active').focus();
-  const leer=a.individuell&&!S.preis,alle=(neu()||leer?[]:[{x:a,c:nach,ref:1}]).concat(passt),L=S.mehr?alle:alle.slice(0,6),mx=Math.max(1,...L.map(l=>l.c));
-  $('alth').textContent=neu()?`Passende Abos für ${n0.format(n)} Personen`:`Alternativen für ${n0.format(ak)} ${weiss?'aktive ':''}${ak===1?'Person':'Personen'}, im Jahr`;
-  $('alts').innerHTML=L.map(({x,c,ref})=>{const d=Math.round(c-nach);return row(N(x),ref?(vt?'Ihr Vertrag heute':'Ihr Abo heute'):neu()||leer?`${eur(c/12/Math.max(1,ak))} je Person im Monat`:d<0?`${jahr(-d)} weniger`:d?`${jahr(d)} mehr`:'gleich teuer',c,mx,ref?'ref':'',ref?'':`<span class="n">${x.hinweis}. Preis geprüft am ${tag(x.bestaetigt||x.geprueft)}. ${kauf(x.id,x.tool,'Zum Anbieter','kauf')}</span>`)}).join('');
-  $('mehr').hidden=alle.length<=6;$('mehr').textContent=S.mehr?'Weniger anzeigen':`${alle.length-6} weitere anzeigen`;
-  const raus=V.filter(x=>fehlt(x).length),gross=V.filter(x=>!fehlt(x).length&&ak>maxi(x));
-  $('weg').textContent=(vt?'Diese Abos haben Nutzungsgrenzen und oft weniger Kontrolle als ein Firmenvertrag. Nutzen Sie die Preise als Argument in der Verhandlung. ':'')+(raus.length?`Ausgeblendet, weil eine Anforderung fehlt: ${[...new Set(raus.map(x=>x.tool))].join(', ')}. `:'')+(gross.length?`Listenpreis gilt nicht für so viele Personen: ${gross.map(x=>x.tool).join(', ')}.`:'');
-  $('hint').textContent=neu()?'':vt?(a.geschaetzt&&!S.preis?'60 $ ist ein berichteter Richtwert, OpenAI nennt keinen Preis. Tragen Sie Ihren Vertragspreis ein.':a.verbrauch&&!S.verb?'Kommt bei Ihnen Verbrauch dazu? Der Betrag steht auf der Monatsrechnung.':''):S.bsp?'20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.':!weiss?'„Davon genutzt“ deckt schlafende Lizenzen auf. Die Zahl steht meist in der Verwaltung Ihres Tools.':n>maxi(a)?'Ab dieser Größe gibt es meist individuelle Preise. Tragen Sie Ihren Preis ein.':'';
-  return b?`${sum>.5||jz>.5?'Sparpotenzial ':'Heute '}${b} im Jahr`:'Kein Treffer';
-}
+  const herde=weiss?`<div class="herde"><div aria-hidden="true">${Array.from({length:kopfe},(_,q)=>q<kopfe-schlaf?koala('wach','#0b0e16','#dbe7ff'):koala('zu','#0b0e16','#dbe7ff','z')).join('')}</div><p>${n0.format(ak)} wach, ${n0.format(frei)} ${frei===1?'schläft':'schlafen'}${n>=45?` (ein Koala steht für rund ${n0.format(n/30)} Lizenzen)`:''}</p></div>`:'';
+  const zu=s.zu&&A.find(x=>x.id===s.zu);
+  $('urteil').innerHTML=`<p>Unser Urteil${S.bsp?' für dieses Beispiel':''}</p><h2>${s.u}</h2>${b?`<b class="big num">${b}</b>`:''}<p>${s.z}</p>${zu?kauf(zu.id,zu.tool,`${zu.id==='copilot-paket'?'Microsoft 365 mit Copilot':zu.tool} unverbindlich ansehen`):''}${herde}${e}${r.zuGross?`<p class="tipp"><b>Bitte prüfen:</b> ${name(a)} gibt es laut Anbieter nur für Firmen bis 300 Nutzer.</p>`:a.tipp&&!r.stufe?`<p class="tipp"><b>Gut zu wissen:</b> ${a.tipp}</p>`:''}${!weiss&&!r.leer?'<button class="btn gelb" type="button" id="frage">Schlafende Lizenzen finden</button>':''}${ges?`<a class="gesamtlink" href="#summe">Alle ${ges.n} Tools zusammen: <b>${jahr(ges.sum)} weniger</b> ↓</a>`:''}`;if($('frage'))$('frage').onclick=()=>$('active').focus();
+  weiter(U);
+  const extra=r.basis?[{x:r.basis,c:liste(r.basis,Math.max(ak,r.basis.min)),klein:1}]:[],alle=(r.leer?[]:[{x:a,c:nach,ref:1}]).concat(r.passt,extra),MAX=innerWidth<600?3:6,L=S.mehr?alle:alle.slice(0,MAX),mx=Math.max(1,...L.map(l=>l.c));
+  $('alles').hidden=alle.length<2&&(!r.raus.length||a.ms);$('alth').textContent=`${K==='premium'?'Tarife im Vergleich':vt?'Zum Vergleich: Team-Abos':'Alternativen'} für ${n0.format(ak)} ${weiss?'aktive ':''}${ak===1?'Person':'Personen'}, im Jahr`;
+  $('alts').innerHTML=L.map(({x,c,ref,klein})=>{const d=Math.round(c-nach);return row(name(x),ref?(vt?'Ihr Vertrag heute':'Ihr Abo heute'):r.leer?`${eur(c/12/Math.max(1,ak))} je Person im Monat`:d<0?`${jahr(-d)} weniger`:d?`${jahr(d)} mehr`:'gleich teuer',c,mx,ref?'ref':'',ref?'':`<span class="n">${klein?'Weniger Nutzung oder weniger Funktionen als Ihr Tarif':x.hinweis}. Preis geprüft am ${tag(x.bestaetigt||x.geprueft)}. ${kauf(x.id,x.tool,'Zum Anbieter','kauf')}</span>`)}).join('');
+  $('mehr').hidden=alle.length<=MAX;$('mehr').textContent=S.mehr?'Weniger anzeigen':`${alle.length-MAX} weitere anzeigen`;
+  $('weg').textContent=(vt?'Team-Abos haben engere Nutzungsgrenzen und oft weniger Kontrolle als ein Firmenvertrag. Wir zählen sie deshalb nicht als Ersparnis. ':K==='premium'?'Premium-Tarife vergleichen wir nur miteinander, weil einfache Tarife engere Grenzen haben. ':'')+(r.raus.length?`Ausgeblendet, weil eine Anforderung fehlt: ${[...new Set(r.raus.map(x=>x.tool))].join(', ')}. `:'')+(r.zuViele.length?`Nicht für diese Firmengröße: ${[...new Set(r.zuViele.map(x=>x.tool))].join(', ')}.`:'');
+  $('hint').textContent=S.bsp?'20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.':a.geschaetzt&&!S.preis?'60 $ ist ein berichteter Richtwert, OpenAI nennt keinen Preis. Tragen Sie Ihren Vertragspreis ein.':!weiss?'„Davon genutzt“ deckt schlafende Lizenzen auf. Die Zahl steht meist in der Verwaltung Ihres Tools.':r.stufe&&!r.stufe.bekannt?`Schätzen Sie: Wer stößt regelmäßig an Grenzen? Nur diese Personen brauchen ${a.tarif.split(' ').at(-1)}.`:n>maxi(a)?'Ab dieser Größe gibt es meist individuelle Preise. Tragen Sie Ihren Preis ein.':a.verbrauch&&!S.verb?'Kommt Verbrauch dazu? Der Betrag steht auf der Monatsrechnung.':'';
+  return ges?`Alle ${ges.n} Tools: ${jahr(ges.sum)} weniger`:b?`${r.sum>.5||r.jz?'Sparpotenzial ':'Heute '}${r.stufe&&!r.stufe.bekannt&&!(r.kurz>.5)?jahr(h):b} im Jahr`:'Zahlen eintragen'}
+// Bericht zum Drucken: alle Tools, nächste Schritte, Annahmen, Prüfdatum
+function bericht(){const E=echte().length?alleTools():[urteilVon(S.liste[S.akt])],L=E.filter(x=>!x.r.leer),h=L.reduce((p,x)=>p+x.r.h,0),k=L.reduce((p,x)=>p+x.r.kurz,0),w=L.reduce((p,x)=>p+x.r.wechsel,0),sum=k+w,fehlt=L.filter(x=>!x.r.weiss);
+  $('bericht').innerHTML=`<p class="marke"><img src="${basis}/logo.svg" width="38" height="38" alt=""><b>CostKoala</b> KI-Kostencheck vom ${now.toLocaleDateString('de-AT',{day:'numeric',month:'long',year:'numeric'})}</p>
+<h1>${sum>.5?`${jahr(sum)} weniger KI-Kosten im Jahr möglich`:`KI-Kosten: ${jahr(h)} im Jahr`}</h1><p>${sum>.5?`Heute zahlt die Firma ${jahr(h)} im Jahr für ${L.length===1?name(L[0].r.a):L.length+' KI-Tools'}. ${k>.5?`${jahr(k)} davon entfallen auf Lizenzen, die niemand nutzt. `:''}${w>.5?`${jahr(w)} bringt ein passenderer Tarif, wenn er im Test überzeugt.`:''}`:'Mit den eingetragenen Zahlen finden wir derzeit nichts zu sparen.'}</p>
+<table><thead><tr><th>Tool</th><th class="r">Genutzt</th><th class="r">Heute</th><th class="r">Schlafend</th><th class="r">Tarif</th><th class="r">Danach</th></tr></thead><tbody>${L.map(({r})=>`<tr><td>${name(r.a)}</td><td class="r">${r.weiss?n0.format(r.ak):'?'} von ${n0.format(r.n)}</td><td class="r">${jahr(r.h)}</td><td class="r">${minus(r.kurz)}</td><td class="r">${minus(r.wechsel)}</td><td class="r">${jahr(r.danach)}</td></tr>`).join('')}${L.length>1?`<tr class="gesamt"><td>Zusammen</td><td></td><td class="r">${jahr(h)}</td><td class="r">${minus(k)}</td><td class="r">${minus(w)}</td><td class="r">${jahr(h-sum)}</td></tr>`:''}</tbody></table><p class="klein">Alle Beträge im Jahr.</p>
+<h2>Empfehlung je Tool</h2><ul>${L.map(({r,s,w})=>`<li><b>${name(r.a)}:</b> ${s.u}.${r.sum>.5?` Gilt ab ${w.art==='datum'?w.ab:'der '+w.ab.replace('nächster','nächsten')}.`:''}</li>`).join('')}</ul>
+<h2>Nächste Schritte</h2><ol><li>Nutzung der letzten 30 Tage im Adminbereich bestätigen.</li><li>Vertragsende und Kündigungsfrist je Tool in den Kalender eintragen.</li><li>Anbieter anschreiben oder Plätze im Adminbereich verringern.</li>${w>.5?'<li>Neuen Tarif mit zwei bis fünf Personen zwei Wochen testen.</li>':''}<li>Vor einer Änderung einbeziehen: IT, Datenschutz und, falls vorhanden, den Betriebsrat.</li></ol>
+<h2>Annahmen</h2><p>Preise meist netto und laut Liste, außer bei selbst eingetragenen Preisen. Dollarpreise umgerechnet mit 1 € = ${RATE.toLocaleString('de-DE')} $. ${fehlt.length?`Ohne Angabe zur Nutzung: ${fehlt.map(x=>name(x.r.a)).join(', ')}. `:''}Die Zahlen zu Lizenzen und Nutzung stammen von Ihnen.</p><p class="klein">Preise geprüft: ${L.map(({r})=>`${name(r.a)} am ${tag(r.a.bestaetigt||r.a.geprueft)}`).join(', ')}. Ohne Gewähr. Rechenweg: ${location.host+basis}/so-rechnen-wir/</p>`}
+const csv=()=>{const z=v=>v.toFixed(2).replace('.',','),L=alleTools().filter(x=>!x.r.leer),t=[['Tool','Lizenzen','Genutzt','Heute im Jahr (EUR)','Schlafende Lizenzen (EUR)','Besserer Tarif (EUR)','Danach (EUR)','Gilt ab','Empfehlung'],...L.map(({r,s,w})=>[name(r.a),r.n,r.weiss?r.ak:'',z(r.h),z(r.kurz),z(r.wechsel),z(r.danach),r.sum>.5?w.ab:'',s.u])].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='KI-Kosten.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 const r2q=x=>{const v=10**(1+x/20),e=10**(Math.floor(Math.log10(v))-1);return Math.round(v/e)*e},q2r=v=>Math.round((Math.log10(Math.max(10,v))-1)*20);
 const act=()=>document.activeElement;
 const setv=(id,v)=>{if(act()!==$(id))$(id).value=v};
 function draw(){
+  sichern();
   setv('qty',n0.format(S.qty));setv('qtyr',q2r(S.qty));setv('win',n0.format(S.win));setv('wout',n0.format(S.wout));
-  $('think').value=S.think;$('ref').value=S.ref;setv('seats',n0.format(S.users));setv('active',S.fest?n0.format(Math.min(S.aktiv,S.users)):'');$('fverb').hidden=neu()||!abo()?.verbrauch;setv('verb',S.verb?n0.format(S.verb):'');setv('rabatt',S.rabatt||'');setv('abnahme',S.abnahme?n0.format(S.abnahme):'');setv('price',(S.preis||(A.length?liste(abo(),S.users)/12/S.users:0)).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}));
-  press('tasks',S.task);press('cls',S.k-1);press('eu',S.eu);press('flex',S.flex);press('bill',S.bill);
+  $('think').value=S.think;$('ref').value=S.ref;setv('seats',n0.format(S.users));setv('active',S.fest?n0.format(Math.min(S.aktiv,S.users)):'');$('fverb').hidden=neu()||!abo()?.verbrauch;setv('viel',S.viel>=0?n0.format(S.viel):'');$('fviel').hidden=neu()||!abo()?.basis;$('viellab').textContent=`Davon brauchen ${abo()?.tarif.split(' ').at(-1)}`;$('fbis').hidden=neu()||S.bill&&!abo()?.vertrag;$('bis').value=S.bis;$('zusatz').hidden=neu();$('fm').hidden=neu()||S.abo!=='copilot'||!!gross();$('fneeds').hidden=!neu()&&['premium','plus','paket'].includes(klasse(abo()));setv('rech',S.rech||'');setv('verb',S.verb?n0.format(S.verb):'');setv('rabatt',S.rabatt||'');setv('abnahme',S.abnahme?n0.format(S.abnahme):'');setv('price',(S.preis||(A.length?liste(abo(),S.users)/12/S.users:0)).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}));
+  press('tasks',S.task);press('cls',S.k-1);press('eu',S.eu);press('flex',S.flex);press('bill',S.bill);press('gross',gross());press('m365',M365.findIndex(z=>z[0]===S.m));
   const ap=api(),TT=A.filter(a=>a.tool===TOOLS[S.tool]);
-  press('tools',S.tool);$('fteam').hidden=$('rteam').hidden=$('alles').hidden=ap;$('fapi').hidden=$('rapi').hidden=$('hebel').hidden=!ap;
+  press('tools',S.tool);[...$('tools').children].forEach((b,i)=>b.classList.toggle('drin',echte().some(({e})=>A.find(a=>a.id===e.abo)?.tool===TOOLS[i])));$('viele').hidden=ap||neu();$('zweit').hidden=!!S.bsp||TT.length<2||echte().filter(({e})=>TT.some(a=>a.id===e.abo)).length>=TT.length;$('fteam').hidden=$('rteam').hidden=$('alles').hidden=ap;if(ap)$('weiter').hidden=$('summe').hidden=true;$('fapi').hidden=$('rapi').hidden=$('hebel').hidden=!ap;
   $('ftarif').hidden=TT.length<2;$('bill').parentNode.hidden=!neu()&&!!abo()?.vertrag;$('factive').hidden=$('price').parentNode.hidden=neu();$('seatlab').textContent=neu()?'Personen':'Lizenzen';
-  if(!$('ftarif').hidden){$('tarif').innerHTML=TT.map(a=>`<button type="button" id="t-${a.id}" aria-pressed="${a.id===S.abo}">${a.tarif}</button>`).join('');TT.forEach(a=>$('t-'+a.id).onclick=()=>{S.abo=a.id;S.preis=S.verb=0;draw();$('t-'+a.id).focus()})}
+  if(!$('ftarif').hidden){$('tarif').innerHTML=TT.map(a=>`<button type="button" id="t-${a.id}" aria-pressed="${a.id===S.abo}">${a.tarif}</button>`).join('');TT.forEach(a=>$('t-'+a.id).onclick=()=>{S.abo=a.id;S.preis=S.verb=0;S.viel=-1;for(const [k] of NEED)S[k]=a[k==='eud'?'eu':k];draw();$('t-'+a.id).focus()})}
   NEED.forEach(([k],i)=>$('needs').children[i].setAttribute('aria-pressed',!!S[k]));
   levers(calc());if(!ap&&A.length)$('peek').textContent=check();
-  try{localStorage.setItem('costkoala1',JSON.stringify(S))}catch{}
+  try{localStorage.setItem('costkoala2',JSON.stringify(S))}catch{}
 }
 const FARBE=['#d8f0e4','#dbe7ff','#ffe9e0','#ffe47a'];pills('tools',TOOLS.map((t,i)=>`<i style="--f:${FARBE[i%4]}" aria-hidden="true">${['?','{}','+'][i-(TOOLS.length-3)]??t.replace('Microsoft ','').replace('Google ','')[0]}</i><span>${t}</span>`),'tool');[...$('tools').children].forEach((b,i)=>b.onclick=()=>{
-  S.tool=i;const a=A.find(a=>a.tool===TOOLS[i]);if(a){S.abo=a.id;for(const [k] of NEED)S[k]=a[k==='eud'?'eu':k]}S.preis=S.verb=0;draw()});
+  const a=A.find(a=>a.tool===TOOLS[i]);if(a)oeffne(a);else{sichern();S.tool=i}S.mehr=0;draw()});
 $('needs').innerHTML=NEED.map(([k,t])=>`<button type="button" id="n-${k}" aria-pressed="false">${t}</button>`).join('');
 NEED.forEach(([k])=>$('n-'+k).onclick=()=>{S[k]=S[k]?0:1;draw()});
+$('m365').innerHTML=M365.map(([k,t])=>`<button type="button" id="m-${k}">${t}</button>`).join('');M365.forEach(([k])=>$('m-'+k).onclick=()=>{S.m=k;S.bsp=0;draw()});
+[...$('gross').children].forEach((b,i)=>b.onclick=()=>{S.gross=i;draw()});
+$('zweit').onclick=()=>{const da=S.liste.map(e=>e.abo),a=A.find(a=>a.tool===TOOLS[S.tool]&&!da.includes(a.id));if(a){oeffne(a,1);draw();$('seats').focus()}};
+$('bis').innerHTML='<option value="">Weiß ich nicht</option><option value="m">Monatlich kündbar</option>'+Array.from({length:37},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,15),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;return`<option value="${v}">${monatText(v)}</option>`}).join('');
+$('bis').onchange=e=>{S.bis=e.target.value;draw()};
 $('mehr').onclick=()=>{S.mehr=S.mehr?0:1;draw()};
 pills('tasks',T.map(t=>t[0]),'task');pills('cls',['Einfach','Solide','Stark','Spitze'],'k');pills('eu',['Egal','In der EU','Nur europäische Anbieter'],'eu');pills('flex',['Sofort','Bis zu 24 Stunden'],'flex');pills('bill',['Jährlich','Monatlich'],'bill');
 $('ref').innerHTML=O.map(o=>`<option value="${o.id}">${o.m} (${o.p})</option>`).join('');
@@ -190,23 +229,30 @@ num('qty','qty',1,1e8);num('win','win',0,60000);num('wout','wout',1,20000);const
 zahlen('seats',v=>{S.users=v;S.aktiv=S.fest?Math.min(S.aktiv,v):v});$('active').addEventListener('input',e=>{const t=e.target.value.trim();S.fest=t?1:0;S.aktiv=t?Math.min(parse(t),S.users):S.users;S.bsp=0;draw()});
 $('price').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(/\./g,'').replace(',','.'));S.preis=v>0&&v<2000?v:0;S.bsp=0;draw()});
 const euroZahl=t=>parseFloat(t.replace(/\./g,'').replace(',','.'))||0;
+$('viel').addEventListener('input',e=>{const t=e.target.value.trim();S.viel=t?Math.min(S.users,parse(t)):-1;S.bsp=0;draw()});
+$('rech').addEventListener('input',e=>{S.rech=Math.min(1e8,Math.max(0,euroZahl(e.target.value)));draw()});
 $('verb').addEventListener('input',e=>{S.verb=Math.min(1e7,Math.max(0,euroZahl(e.target.value)));S.bsp=0;draw()});
 $('rabatt').addEventListener('input',e=>{S.rabatt=Math.min(90,Math.max(0,euroZahl(e.target.value)));draw()});
 $('abnahme').addEventListener('input',e=>{S.abnahme=Math.min(1e8,Math.max(0,euroZahl(e.target.value)));draw()});
-for(const i of['seats','active','price','verb','rabatt','abnahme'])$(i).addEventListener('blur',()=>setTimeout(draw));
+for(const i of['seats','active','price','verb','rabatt','abnahme','viel','rech'])$(i).addEventListener('blur',()=>setTimeout(draw));
 const kurz=(b,t,z)=>{b.textContent=t;setTimeout(()=>b.textContent=z,1800)};
-$('link').onclick=async()=>{const q=new URLSearchParams({a:neu()?'neu':S.abo,l:S.users,b:S.bill,f:NEED.map(([k])=>S[k]?1:0).join('')});if(S.fest)q.set('n',S.aktiv);if(S.preis)q.set('p',S.preis);if(verb())q.set('v',S.verb);
-  try{await navigator.clipboard.writeText(location.origin+location.pathname+'?'+q);kurz($('link'),'Link kopiert','Link zum Teilen kopieren')}catch{kurz($('link'),'Kopieren nicht möglich','Link zum Teilen kopieren')}};
-$('pdf').onclick=()=>window.print();$('druckdat').textContent=now.toLocaleDateString('de-AT');
+// Der Link trägt die Zahlen hinter dem #. Dieser Teil bleibt im Browser und erreicht keinen Server.
+const teil=()=>{sichern();const L=echte().map(x=>x.e);return location.origin+location.pathname+'#t='+(L.length?L:[S.liste[S.akt]]).map(e=>[e.abo,e.users,e.fest?e.aktiv:'',e.bill,e.preis||'',e.verb||'',e.viel>=0?e.viel:'',e.m,e.bis,NEED.map(([k])=>e[k]?1:0).join('')].join('_')).join('~')+(gross()?'&g=1':'')};
+const teilen=async b=>{const alt=b.textContent;try{await navigator.clipboard.writeText(teil());kurz(b,'Link kopiert',alt)}catch{kurz(b,'Kopieren nicht möglich',alt)}},drucke=()=>{sichern();bericht();window.print()};
+$('link').onclick=()=>teilen($('link'));$('pdf').onclick=drucke;addEventListener('beforeprint',()=>{if(!api()&&!neu())bericht()});
+$('check').addEventListener('click',async e=>{const b=e.target.closest('[data-tu],[data-auf],[data-weg]');if(!b)return;const d=b.dataset;
+  if(d.weg!==undefined)entferne(+d.weg);else if(d.auf!==undefined){sichern();auf(+d.auf);auf(aufraeumen(S.akt));draw();if(b.closest('#summe'))$('kostencheck').scrollIntoView()}
+  else if(d.tu==='pdf')drucke();else if(d.tu==='csv')csv();else if(d.tu==='link')teilen(b);else if(d.tu==='mail')try{await navigator.clipboard.writeText($('mailtext').textContent);kurz(b,'Kopiert','Text kopieren')}catch{kurz(b,'Bitte von Hand kopieren','Text kopieren')}});
 $('qtyr').oninput=e=>{S.qty=r2q(+e.target.value);S.task=-1;draw()};
 $('think').onchange=e=>{S.think=+e.target.value;draw()};
 $('ref').onchange=e=>{S.ref=+e.target.value;draw()};
 $('copy').onclick=async()=>{const b=$('copy');try{if(!summary)throw 0;await navigator.clipboard.writeText(summary);b.textContent='Kopiert'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Ergebnis kopieren',1800)};
 const alt=(now-new Date(live?.geprueft||'2026-12-31T17:00Z'))/36e5;
 $('age').textContent=(live?`Zuletzt geprüft am ${dat(live.geprueft)} um ${new Date(live.geprueft).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Vienna'})} Uhr. Hoster und Abos prüfen wir einmal am Tag, soweit ihre Preisseiten automatisch lesbar sind.`:'Abgerufen am 31.12.2026.')+(alt>48?' Die Aktualisierung ist überfällig, einzelne Preise können überholt sein.':'');
-const merge=o=>{if(o&&typeof o==='object')for(const k in D)if(typeof o[k]===typeof D[k])S[k]=o[k];if(!O[S.ref])S.ref=1;if(!A.some(a=>a.id===S.abo))S.abo='chatgpt';if(!TOOLS[S.tool])S.tool=0};
-const geteilt=()=>{const q=new URLSearchParams(location.search),a=q.get('a');if(q.get('m')==='api'){S.tool=TOOLS.length-2;return}if(!a)return;const x=A.find(y=>y.id===a),z=(k,m)=>Math.min(m,Math.max(0,+q.get(k)||0));if(!x&&a!=='neu')return;S.tool=x?TOOLS.indexOf(x.tool):TOOLS.length-1;if(x)S.abo=x.id;S.users=Math.floor(z('l',100000))||1;S.aktiv=Math.floor(z('n',S.users));S.bill=z('b',1)?1:0;S.preis=z('p',2000);S.verb=z('v',1e7);S.fest=q.has('n')?1:0;S.bsp=+(q.get('e')==='1');NEED.forEach(([k],i)=>S[k]=+(q.get('f')?.[i]==='1'))};
-const start=d=>{try{merge(JSON.parse(localStorage.getItem('costkoala1')))}catch{}merge(d);geteilt();draw()};
+const merge=o=>{if(o&&typeof o==='object')for(const k in D)if(typeof o[k]===typeof D[k])S[k]=o[k];if(!O[S.ref])S.ref=1;if(!A.some(a=>a.id===S.abo))S.abo='chatgpt';if(!TOOLS[S.tool])S.tool=0;S.liste=(Array.isArray(S.liste)?S.liste:[]).filter(e=>e&&A.some(a=>a.id===e.abo)).map(e=>({...frisch(A.find(a=>a.id===e.abo)),...e}));if(!S.liste.length)S.liste=[frisch(A.find(a=>a.id===S.abo)||A[0])];S.akt=Math.min(Math.max(0,S.akt|0),S.liste.length-1);const ohne=S.tool>=TOOLS.length-2?S.tool:-1;auf(S.akt);if(ohne>=0)S.tool=ohne};
+const geteilt=()=>{const hs=location.hash.match(/^#t=([^&]+)(&g=1)?/);if(hs){const L=decodeURIComponent(hs[1]).split('~').slice(0,20).map(t=>{const[id,l,n,b,p,v,vi,m,bi,f]=t.split('_'),x=A.find(y=>y.id===id),z=(w,mx)=>Math.min(mx,Math.max(0,+w||0));if(!x)return null;const us=Math.floor(z(l,1e5))||1;return{...frisch(x,0),users:us,aktiv:n===''?us:Math.floor(z(n,us)),fest:n===''?0:1,bill:b==='1'?1:0,preis:z(p,2000),verb:z(v,1e7),viel:vi===''||vi===undefined?-1:Math.floor(z(vi,us)),m:M365.some(k=>k[0]===m)?m:'standard',bis:/^(m|\d{4}-\d\d)$/.test(bi)?bi:'',...Object.fromEntries(NEED.map(([k],i)=>[k,+(f?.[i]==='1')]))}}).filter(Boolean);if(L.length){S.liste=L;S.gross=hs[2]?1:0;auf(0);setTimeout(()=>$('kostencheck').scrollIntoView(),60);return}}
+  const q=new URLSearchParams(location.search),a=q.get('a');if(q.get('m')==='api'){S.tool=TOOLS.length-2;return}if(!a)return;const x=A.find(y=>y.id===a),z=(k,m)=>Math.min(m,Math.max(0,+q.get(k)||0));if(!x&&a!=='neu')return;if(x){S.liste=[frisch(x)];auf(0)}S.tool=x?TOOLS.indexOf(x.tool):TOOLS.length-1;if(x)S.abo=x.id;S.users=Math.floor(z('l',100000))||1;S.aktiv=Math.floor(z('n',S.users));S.bill=z('b',1)?1:0;S.preis=z('p',2000);S.verb=z('v',1e7);S.fest=q.has('n')?1:0;S.bsp=+(q.get('e')==='1');NEED.forEach(([k],i)=>S[k]=+(q.get('f')?.[i]==='1'))};
+const start=d=>{try{merge(JSON.parse(localStorage.getItem('costkoala2')))}catch{}merge(d);geteilt();draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 })();
