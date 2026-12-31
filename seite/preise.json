@@ -831,6 +831,148 @@
    "verbrauch": 1
   },
   {
+   "id": "gemini",
+   "tool": "Google Gemini",
+   "tarif": "Workspace Standard",
+   "waehrung": "€",
+   "stufen": [
+    [
+     300,
+     13.6,
+     16.2
+    ]
+   ],
+   "min": 1,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 0,
+   "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
+   "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
+   "geprueft": "2026-09-17",
+   "url": "https://workspace.google.com/intl/de/pricing"
+  },
+  {
+   "waehrung": "€",
+   "min": 1,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "geprueft": "2026-12-15",
+   "url": "https://www.gminds.cloud/ki-kosten-vergleich",
+   "tool": "Google Gemini",
+   "id": "gemini-business",
+   "tarif": "Enterprise Business",
+   "stufen": [
+    [
+     500,
+     18,
+     21
+    ]
+   ],
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Beim Anbieter klären",
+   "hinweis": "Eigenständig ohne Workspace, ausgewählte Verbindungen zu anderen Programmen"
+  },
+  {
+   "waehrung": "€",
+   "min": 1,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "geprueft": "2026-12-15",
+   "url": "https://www.gminds.cloud/ki-kosten-vergleich",
+   "tool": "Google Gemini",
+   "id": "gemini-standard",
+   "tarif": "Enterprise Standard",
+   "stufen": [
+    [
+     5000,
+     26,
+     30
+    ]
+   ],
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "Datenresidenz wählbar",
+   "hinweis": "Alle Verbindungen, eigene Agenten"
+  },
+  {
+   "id": "claude",
+   "tool": "Claude",
+   "tarif": "Team Standard",
+   "waehrung": "$",
+   "stufen": [
+    [
+     150,
+     20,
+     25
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Speicherung in den USA",
+   "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
+   "geprueft": "2026-12-31",
+   "url": "https://claude.com/pricing",
+   "bestaetigt": "2026-12-31"
+  },
+  {
+   "id": "claude-premium",
+   "tool": "Claude",
+   "tarif": "Team Premium",
+   "waehrung": "$",
+   "stufen": [
+    [
+     150,
+     100,
+     125
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "Speicherung in den USA",
+   "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
+   "geprueft": "2026-12-31",
+   "url": "https://claude.com/pricing",
+   "bestaetigt": "2026-12-31"
+  },
+  {
+   "waehrung": "$",
+   "min": 20,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "vertrag": 1,
+   "verbrauch": 1,
+   "id": "claude-enterprise",
+   "tool": "Claude",
+   "tarif": "Enterprise",
+   "stufen": [
+    [
+     100000,
+     20,
+     20
+    ]
+   ],
+   "euText": "Speicherung in den USA",
+   "hinweis": "Platzgebühr ohne Nutzung, jeder Token kostet extra zum API-Preis",
+   "geprueft": "2026-12-31",
+   "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
+  },
+  {
    "id": "langdock-core",
    "tool": "Langdock",
    "tarif": "Core",
@@ -935,102 +1077,6 @@
    "url": "https://langdock.com/de/pricing"
   },
   {
-   "id": "claude",
-   "tool": "Claude",
-   "tarif": "Team Standard",
-   "waehrung": "$",
-   "stufen": [
-    [
-     150,
-     20,
-     25
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Speicherung in den USA",
-   "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
-   "geprueft": "2026-12-31",
-   "url": "https://claude.com/pricing",
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "id": "claude-premium",
-   "tool": "Claude",
-   "tarif": "Team Premium",
-   "waehrung": "$",
-   "stufen": [
-    [
-     150,
-     100,
-     125
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "Speicherung in den USA",
-   "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
-   "geprueft": "2026-12-31",
-   "url": "https://claude.com/pricing",
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "waehrung": "$",
-   "min": 20,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "vertrag": 1,
-   "verbrauch": 1,
-   "id": "claude-enterprise",
-   "tool": "Claude",
-   "tarif": "Enterprise",
-   "stufen": [
-    [
-     100000,
-     20,
-     20
-    ]
-   ],
-   "euText": "Speicherung in den USA",
-   "hinweis": "Platzgebühr ohne Nutzung, jeder Token kostet extra zum API-Preis",
-   "geprueft": "2026-12-31",
-   "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
-  },
-  {
-   "id": "gemini",
-   "tool": "Google Gemini",
-   "tarif": "Workspace Business Standard",
-   "waehrung": "€",
-   "stufen": [
-    [
-     300,
-     13.6,
-     16.2
-    ]
-   ],
-   "min": 1,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 0,
-   "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
-   "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
-   "geprueft": "2026-09-17",
-   "url": "https://workspace.google.com/intl/de/pricing"
-  },
-  {
    "id": "vibe",
    "tool": "Mistral Vibe",
    "tarif": "Team",
@@ -1098,6 +1144,30 @@
    "hinweis": "Modelle mehrerer Anbieter",
    "geprueft": "2026-09-17",
    "url": "https://meingpt.com/preise"
+  },
+  {
+   "id": "anderes",
+   "tool": "Anderes Tool",
+   "tarif": "",
+   "waehrung": "€",
+   "stufen": [
+    [
+     100000,
+     0,
+     0
+    ]
+   ],
+   "individuell": 1,
+   "min": 1,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "",
+   "hinweis": "",
+   "geprueft": "2026-12-31",
+   "url": ""
   }
  ]
 }

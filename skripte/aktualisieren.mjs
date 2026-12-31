@@ -67,7 +67,7 @@ if(D.seitenGeprueft!==heute){
     if(!ok)D.hinweise.push(`${name}: Seite nicht abrufbar, ${url}`)}
   // Abos: Jahres- und Monatspreis müssen mit Währung auf der Preisseite stehen
   const seiten=new Map();
-  for(const a of (D.abos||[]).filter(a=>!a.vertrag)){
+  for(const a of (D.abos||[]).filter(a=>!a.vertrag&&!a.individuell)){
     if(!seiten.has(a.url)){let x='';await versuch(a.tool,async()=>{x=zahl(await hole(a.url)).replace(/&euro;/g,'€')});seiten.set(a.url,x)}
     const x=seiten.get(a.url),da=p=>{const n=String(p).replace('.','\\.')+(Number.isInteger(p)?'(?:\\.00)?':'0?');return new RegExp(`(?<![\\d.])${n}\\s*(?:€|EUR|\\$)|(?:€|EUR|\\$)\\s*${n}(?![\\d.])`).test(x)};
     if(x&&da(a.stufen[0][1])&&da(a.stufen[0][2]))a.bestaetigt=heute;
