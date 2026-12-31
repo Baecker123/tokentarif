@@ -157,4 +157,4 @@ table{border-collapse:collapse;width:100%;font-size:16px}.text .scroll{border:2p
 .win .lang{font-weight:500;font-size:15.5px;text-align:right}
 .p{display:inline-block;min-width:44px;padding:3px 8px;border-radius:8px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.p.g{color:#fff}.wertung3 .sieg{background:#fffbe6}.wertung3 .sieg th{font-weight:800}.wertung3 th[scope=row]{min-width:132px}.wertung3 .r{min-width:74px}.wertung3 thead .r{text-align:right}
 .win li.block{display:block}.win li.block p{margin-top:4px;font-size:16px;max-width:none}.wertung3 thead th:first-child{padding-left:0}
-.noten li>div b:first-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}.noten li>div .num{flex:none}
+.win .noten li>div b:first-child{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;hyphens:auto}.noten li>div .num{flex:none}
