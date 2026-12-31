@@ -146,3 +146,10 @@ table{border-collapse:collapse;width:100%;font-size:16px}.text .scroll{border:2p
 @media(max-width:600px){.wegliste>li{grid-template-columns:minmax(0,1fr);padding:14px 16px}.wp{grid-column:1;grid-row:auto;text-align:left}.wegliste .wk span{margin:4px 6px 0 0;display:table}  .paarbar p{grid-template-columns:118px minmax(0,1fr) auto;font-size:15.5px}}
 .win .woher{margin-top:12px}.win .woher li b{color:#1f7a55}.vorg p{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:10px;font-size:16px}.vorg small{display:block;color:var(--soft);font-size:14.5px;margin-top:2px}.vorg p+p{border-top:1px solid #0b0e1622;padding-top:10px}
 .win .vorg p{max-width:none}.vorg p>span{min-width:0}.win .vorg .kopie{flex:none;margin:0;padding:6px 0}@media(max-width:600px){.vorg p{display:block}}
+.gruppe{font-weight:700;font-size:15px;color:var(--soft);margin:14px 0 8px}.gruppe:first-of-type{margin-top:0}.pills.eng{gap:7px}.pills.eng button{padding:8px 13px}
+.zunfttitel{margin-top:40px;font-size:24px}.zunfttitel+.zunft{margin-top:18px}
+.win .kopf{background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;color:inherit}.win .btn+.btn{margin-top:10px}
+.achten{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px 40px}@media(min-width:900px){.achten{grid-template-columns:1fr 1fr}}.achten li{border-top:1px solid var(--line);padding-top:12px}.achten p{margin-top:4px}
+.bauer .in{display:grid;gap:30px 70px;align-items:end}.bauer svg{width:min(280px,64vw);margin:0 auto calc(-1*clamp(52px,7vw,92px));display:block}@media(min-width:900px){.bauer .in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.bauer svg{width:340px}}
+.mehrki{margin-top:22px}.mehrki summary{font-weight:700;cursor:pointer;padding:12px 0;font-size:18px}
+.alts details+details{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}

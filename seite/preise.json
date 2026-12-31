@@ -1,1343 +1,1430 @@
 {
- "geprueft": "2026-12-31T17:52:38.921Z",
- "kurs": 1.0585,
- "kursDatum": "2026-12-31",
- "seitenGeprueft": "2026-12-31",
- "hinweise": [],
- "seiten": {
-  "IONOS": "https://cloud.ionos.de/preise",
-  "STACKIT": "https://stackit.com/de/produkte/data-ai/stackit-ai-model-serving",
-  "Hetzner": "https://www.hetzner.com/ai/inference-api/",
-  "OVHcloud": "https://www.ovhcloud.com/fr/public-cloud/prices/",
-  "Scaleway": "https://www.scaleway.com/en/pricing/model-as-a-service/",
-  "DeepSeek": "https://api-docs.deepseek.com/quick_start/pricing.md"
- },
- "angebote": [
-  {
-   "modell": "GPT-6.3 Astra",
-   "anbieter": "OpenAI",
-   "input": 8,
-   "output": 40,
-   "waehrung": "$",
-   "klasse": 4,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "openai/gpt-6.3-astra"
+  "geprueft": "2026-12-31T17:52:38.921Z",
+  "kurs": 1.0585,
+  "kursDatum": "2026-12-31",
+  "seitenGeprueft": "2026-12-31",
+  "hinweise": [],
+  "seiten": {
+    "IONOS": "https://cloud.ionos.de/preise",
+    "STACKIT": "https://stackit.com/de/produkte/data-ai/stackit-ai-model-serving",
+    "Hetzner": "https://www.hetzner.com/ai/inference-api/",
+    "OVHcloud": "https://www.ovhcloud.com/fr/public-cloud/prices/",
+    "Scaleway": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+    "DeepSeek": "https://api-docs.deepseek.com/quick_start/pricing.md"
   },
-  {
-   "modell": "GPT-6.2 Sol",
-   "anbieter": "OpenAI",
-   "input": 2,
-   "output": 10,
-   "waehrung": "$",
-   "klasse": 3,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "openrouter": "openai/gpt-6.2-sol"
-  },
-  {
-   "modell": "GPT-6.1 Terra",
-   "anbieter": "OpenAI",
-   "input": 1,
-   "output": 5,
-   "waehrung": "$",
-   "klasse": 3,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "openrouter": "openai/gpt-6.1-terra"
-  },
-  {
-   "modell": "GPT-6 Luna",
-   "anbieter": "OpenAI",
-   "input": 0.1,
-   "output": 0.5,
-   "waehrung": "$",
-   "klasse": 1,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "openrouter": "openai/gpt-6-luna"
-  },
-  {
-   "modell": "Claude Fable 5.2",
-   "anbieter": "Anthropic",
-   "input": 8,
-   "output": 40,
-   "waehrung": "$",
-   "klasse": 4,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "anthropic/claude-fable-5.2"
-  },
-  {
-   "modell": "Claude Opus 5.6",
-   "anbieter": "Anthropic",
-   "input": 4,
-   "output": 20,
-   "waehrung": "$",
-   "klasse": 4,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "anthropic/claude-opus-5.6"
-  },
-  {
-   "modell": "Claude Sonnet 5.6",
-   "anbieter": "Anthropic",
-   "input": 2,
-   "output": 10,
-   "waehrung": "$",
-   "klasse": 4,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "anthropic/claude-sonnet-5.6"
-  },
-  {
-   "modell": "Claude Haiku 5.5",
-   "anbieter": "Anthropic",
-   "input": 0.1,
-   "output": 0.5,
-   "waehrung": "$",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "anthropic/claude-haiku-5.5"
-  },
-  {
-   "modell": "Gemini 4 Carbon",
-   "anbieter": "Google",
-   "input": 4,
-   "output": 20,
-   "waehrung": "$",
-   "klasse": 4,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "google/gemini-4-carbon"
-  },
-  {
-   "modell": "Gemini 4 Neon",
-   "anbieter": "Google",
-   "input": 3,
-   "output": 15,
-   "waehrung": "$",
-   "klasse": 4,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "google/gemini-4-neon"
-  },
-  {
-   "modell": "Gemini 4 Hydrogen",
-   "anbieter": "Google",
-   "input": 1.5,
-   "output": 7.5,
-   "waehrung": "$",
-   "klasse": 3,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "google/gemini-4-hydrogen"
-  },
-  {
-   "modell": "Gemini 3.8 Flash",
-   "anbieter": "Google",
-   "input": 0.75,
-   "output": 3.75,
-   "waehrung": "$",
-   "klasse": 2,
-   "geschaetzt": 1,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "google/gemini-3.8-flash",
-   "ab": {
-    "datum": "2027-01-01",
-    "input": 1.5,
-    "output": 7.5
-   }
-  },
-  {
-   "modell": "Gemini 3.5 Flash-Lite",
-   "anbieter": "Google",
-   "input": 0.3,
-   "output": 2.5,
-   "waehrung": "$",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "google/gemini-3.5-flash-lite"
-  },
-  {
-   "modell": "Mistral Large 4",
-   "anbieter": "Mistral",
-   "input": 0.595,
-   "output": 1.785,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1
-  },
-  {
-   "modell": "Mistral 5 Flash",
-   "anbieter": "Mistral",
-   "input": 0.1785,
-   "output": 0.51,
-   "waehrung": "€",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1
-  },
-  {
-   "modell": "Mistral 5 Nano",
-   "anbieter": "Mistral",
-   "input": 0.0892,
-   "output": 0.255,
-   "waehrung": "€",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1
-  },
-  {
-   "modell": "Mistral Small 4",
-   "anbieter": "Mistral",
-   "input": 0.1275,
-   "output": 0.51,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1.1,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1
-  },
-  {
-   "modell": "DeepSeek V4.1 Flash",
-   "anbieter": "DeepSeek",
-   "input": 0.3,
-   "output": 1.2,
-   "waehrung": "$",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 1,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "cache miss"
-   ],
-   "fenster": 700,
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Grok 4.7",
-   "anbieter": "SpaceXSI",
-   "input": 2,
-   "output": 6,
-   "waehrung": "$",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "x-ai/grok-4.7"
-  },
-  {
-   "modell": "Kimi K3.1 Pro",
-   "anbieter": "Moonshot",
-   "input": 2,
-   "output": 10,
-   "waehrung": "$",
-   "klasse": 3,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "moonshotai/kimi-k3.1-pro"
-  },
-  {
-   "modell": "Qwen4-Max",
-   "anbieter": "Alibaba",
-   "input": 1.425,
-   "output": 4.275,
-   "waehrung": "$",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 0,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "openrouter": "qwen/qwen4-max",
-   "geaendert": "2026-12-31"
-  },
-  {
-   "modell": "gpt-oss-120b",
-   "anbieter": "IONOS",
-   "input": 0.15,
-   "output": 0.65,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "gpt-oss-120b",
-    "GPT oss 120b"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Llama 3.3 70B",
-   "anbieter": "IONOS",
-   "input": 0.65,
-   "output": 0.65,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 0,
-   "namen": [
-    "Llama 3.3 70B",
-    "llama-3.3-70b",
-    "Llama-3_3-70B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Mistral Small 24B",
-   "anbieter": "IONOS",
-   "input": 0.1,
-   "output": 0.3,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 0,
-   "namen": [
-    "Mistral Small 24B",
-    "mistral-small-3.2",
-    "Mistral-Small-3.2"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen3.5-9B",
-   "anbieter": "IONOS",
-   "input": 0.1,
-   "output": 0.15,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen3.8-27B",
-   "anbieter": "IONOS",
-   "input": 0.4,
-   "output": 2.7,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "Qwen3.8-27B",
-    "Qwen3.8 27B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen3.5-397B",
-   "anbieter": "IONOS",
-   "input": 0.6,
-   "output": 3.6,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "Qwen3.5-397B-A17B",
-    "Qwen3.5-397B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "gpt-oss-120b",
-   "anbieter": "STACKIT",
-   "input": 0.45,
-   "output": 0.65,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "gpt-oss-120b",
-    "GPT oss 120b"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Llama 3.3 70B",
-   "anbieter": "STACKIT",
-   "input": 0.45,
-   "output": 0.65,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 0,
-   "namen": [
-    "Llama 3.3 70B",
-    "llama-3.3-70b",
-    "Llama-3_3-70B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen3.8-27B",
-   "anbieter": "STACKIT",
-   "input": 0.45,
-   "output": 0.65,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "Qwen3.8-27B",
-    "Qwen3.8 27B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "GLM 5.3 Flash",
-   "anbieter": "Hetzner",
-   "input": 0.1,
-   "output": 0.4,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 0,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "GLM 5.3",
-   "anbieter": "Hetzner",
-   "input": 0.63,
-   "output": 2.52,
-   "waehrung": "€",
-   "klasse": 2,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "GLM 5.3",
-    "glm-5.3"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen4-35B",
-   "anbieter": "Hetzner",
-   "input": 0.055,
-   "output": 0.33,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 0,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "Qwen4 35B",
-    "Qwen4-35B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "gpt-oss-120b",
-   "anbieter": "OVHcloud",
-   "input": 0.08,
-   "output": 0.4,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "gpt-oss-120b",
-    "GPT oss 120b"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Mistral Small 24B",
-   "anbieter": "OVHcloud",
-   "input": 0.09,
-   "output": 0.28,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 0,
-   "namen": [
-    "Mistral Small 24B",
-    "mistral-small-3.2",
-    "Mistral-Small-3.2"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen3.5-9B",
-   "anbieter": "OVHcloud",
-   "input": 0.1,
-   "output": 0.15,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "DeepSeek V4.1 Flash",
-   "anbieter": "OVHcloud",
-   "input": 0.27,
-   "output": 1.08,
-   "waehrung": "€",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 1,
-   "rabatt": 0,
-   "rabattEu": 0,
-   "denkt": 1,
-   "namen": [
-    "deepseek-v4.1-flash",
-    "DeepSeek V4.1 Flash",
-    "DeepSeek-V4.1-Flash",
-    "deepseek-flash"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "gpt-oss-120b",
-   "anbieter": "Scaleway",
-   "input": 0.15,
-   "output": 0.6,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "namen": [
-    "gpt-oss-120b",
-    "GPT oss 120b"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Llama 3.3 70B",
-   "anbieter": "Scaleway",
-   "input": 0.9,
-   "output": 0.9,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 0,
-   "namen": [
-    "Llama 3.3 70B",
-    "llama-3.3-70b",
-    "Llama-3_3-70B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Mistral Small 24B",
-   "anbieter": "Scaleway",
-   "input": 0.15,
-   "output": 0.35,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 0,
-   "namen": [
-    "Mistral Small 24B",
-    "mistral-small-3.2",
-    "Mistral-Small-3.2"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "Qwen3.8-27B",
-   "anbieter": "Scaleway",
-   "input": 0.6,
-   "output": 3.3,
-   "waehrung": "€",
-   "klasse": 1,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "namen": [
-    "Qwen3.8-27B",
-    "Qwen3.8 27B"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "GLM 5.3",
-   "anbieter": "Scaleway",
-   "input": 1.8,
-   "output": 5.5,
-   "waehrung": "€",
-   "klasse": 2,
-   "geschaetzt": 1,
-   "eu": 1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "namen": [
-    "GLM 5.3",
-    "glm-5.3"
-   ],
-   "bestaetigt": "2026-12-31"
-  },
-  {
-   "modell": "DeepSeek V4.1 Flash",
-   "anbieter": "Scaleway",
-   "input": 0.6,
-   "output": 1.8,
-   "waehrung": "€",
-   "klasse": 2,
-   "geschaetzt": 0,
-   "eu": 1,
-   "rabatt": 1,
-   "rabattEu": 1,
-   "denkt": 1,
-   "namen": [
-    "deepseek-v4.1-flash",
-    "DeepSeek V4.1 Flash",
-    "DeepSeek-V4.1-Flash",
-    "deepseek-flash"
-   ],
-   "bestaetigt": "2026-12-31"
-  }
- ],
- "abos": [
-  {
-   "id": "chatgpt",
-   "tool": "ChatGPT",
-   "tarif": "Business Standard",
-   "waehrung": "€",
-   "stufen": [
-    [
-     200,
-     21,
-     26
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
-   "hinweis": "Ein Anbieter: OpenAI",
-   "geprueft": "2026-12-28",
-   "url": "https://chatgpt.com/de-DE/pricing/?type=business",
-   "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team."
-  },
-  {
-   "id": "chatgpt-premium",
-   "tool": "ChatGPT",
-   "tarif": "Business Premium",
-   "waehrung": "€",
-   "stufen": [
-    [
-     200,
-     105,
-     130
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
-   "hinweis": "Deutlich höhere Nutzungsgrenzen",
-   "geprueft": "2026-12-12",
-   "url": "https://chatgpt.com/de-DE/pricing/?type=business",
-   "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team.",
-   "klasse": "premium",
-   "basis": "chatgpt"
-  },
-  {
-   "waehrung": "$",
-   "min": 1,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "vertrag": 1,
-   "verbrauch": 1,
-   "id": "chatgpt-enterprise",
-   "tool": "ChatGPT",
-   "tarif": "Enterprise",
-   "stufen": [
-    [
-     100000,
-     60,
-     60
-    ]
-   ],
-   "geschaetzt": 1,
-   "euText": "Speicherung und Verarbeitung in der EU vereinbar",
-   "hinweis": "Kein öffentlicher Preis. Berichtet werden meist 45 bis 75 $ je Platz, neuere Verträge rechnen zusätzlich nach Token ab",
-   "geprueft": "2026-12-31",
-   "url": "https://www.cloudzero.com/blog/chatgpt-enterprise-pricing/",
-   "klasse": "firma"
-  },
-  {
-   "id": "copilot",
-   "tool": "Microsoft Copilot",
-   "tarif": "Business",
-   "waehrung": "€",
-   "stufen": [
-    [
-     300,
-     18.2,
-     21.84
-    ]
-   ],
-   "min": 1,
-   "multi": 0,
-   "eu": 1,
-   "ms": 1,
-   "vergleich": 1,
-   "empfehlen": 0,
-   "euText": "EU-Datengrenze mit Ausnahmen",
-   "hinweis": "Microsoft-365-Lizenz kommt dazu",
-   "geprueft": "2026-12-25",
-   "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
-   "bestaetigt": "2026-12-31",
-   "tipp": "Copilot Business gibt es nur für Firmen bis 300 Nutzer.",
-   "firmaMax": 300
-  },
-  {
-   "id": "copilot-paket",
-   "tool": "Microsoft Copilot",
-   "tarif": "Paket mit Microsoft 365",
-   "name": "Microsoft 365 Business Standard mit Copilot",
-   "klasse": "paket",
-   "firmaMax": 300,
-   "waehrung": "€",
-   "stufen": [
-    [
-     300,
-     20.36,
-     24.43
-    ]
-   ],
-   "min": 1,
-   "multi": 0,
-   "eu": 1,
-   "ms": 1,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "EU-Datengrenze mit Ausnahmen",
-   "hinweis": "Microsoft 365 Business Standard und Copilot in einem Preis",
-   "geprueft": "2026-12-31",
-   "bestaetigt": "2026-12-31",
-   "url": "https://www.microsoft.com/de-de/microsoft-365/business/microsoft-365-business-standard-with-copilot",
-   "tipp": "Wer Copilot kaum nutzt, braucht nur Business Standard ohne Copilot."
-  },
-  {
-   "id": "copilot-enterprise",
-   "tool": "Microsoft Copilot",
-   "tarif": "Enterprise",
-   "waehrung": "€",
-   "stufen": [
-    [
-     100000,
-     26,
-     26
-    ]
-   ],
-   "min": 1,
-   "multi": 0,
-   "eu": 1,
-   "ms": 1,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "EU-Datengrenze mit Ausnahmen",
-   "hinweis": "Microsoft-365-Lizenz kommt dazu, einzelne Agenten nach Verbrauch",
-   "geprueft": "2026-12-25",
-   "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
-   "vertrag": 1,
-   "verbrauch": 1,
-   "klasse": "firma"
-  },
-  {
-   "id": "gemini",
-   "tool": "Google Gemini",
-   "tarif": "Workspace Standard",
-   "waehrung": "€",
-   "stufen": [
-    [
-     300,
-     13.6,
-     16.2
-    ]
-   ],
-   "min": 1,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 0,
-   "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
-   "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
-   "geprueft": "2026-12-31",
-   "url": "https://workspace.google.com/intl/de/pricing",
-   "tipp": "In Workspace ist Gemini schon enthalten. Zahlen Sie daneben noch ein zweites KI-Abo?",
-   "firmaMax": 300,
-   "name": "Google Workspace Business Standard"
-  },
-  {
-   "waehrung": "$",
-   "min": 1,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "geprueft": "2026-12-31",
-   "url": "https://cloud.google.com/gemini/pricing",
-   "tool": "Google Gemini",
-   "id": "gemini-business",
-   "tarif": "Team Standard",
-   "stufen": [
-    [
-     200,
-     20,
-     25
-    ]
-   ],
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Beim Anbieter klären",
-   "hinweis": "Eigenständig ohne Workspace, Listenpreis in Dollar. 30 Tage Test für bis zu 5 Personen",
-   "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten."
-  },
-  {
-   "waehrung": "$",
-   "min": 1,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "geprueft": "2026-12-31",
-   "url": "https://cloud.google.com/gemini/pricing",
-   "tool": "Google Gemini",
-   "id": "gemini-standard",
-   "tarif": "Enterprise",
-   "stufen": [
-    [
-     5000,
-     30,
-     35
-    ]
-   ],
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "Datenresidenz wählbar",
-   "hinweis": "Preis ab, Verkauf über den Vertrieb. Mehr Kontrolle und wählbarer Speicherort",
-   "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten.",
-   "klasse": "firma"
-  },
-  {
-   "id": "claude",
-   "tool": "Claude",
-   "tarif": "Team Standard",
-   "waehrung": "$",
-   "stufen": [
-    [
-     150,
-     20,
-     25
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Speicherung in den USA",
-   "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
-   "geprueft": "2026-12-31",
-   "url": "https://claude.com/pricing",
-   "bestaetigt": "2026-12-31",
-   "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs."
-  },
-  {
-   "id": "claude-premium",
-   "tool": "Claude",
-   "tarif": "Team Premium",
-   "waehrung": "$",
-   "stufen": [
-    [
-     150,
-     100,
-     125
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "Speicherung in den USA",
-   "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
-   "geprueft": "2026-12-31",
-   "url": "https://claude.com/pricing",
-   "bestaetigt": "2026-12-31",
-   "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs.",
-   "klasse": "premium",
-   "basis": "claude"
-  },
-  {
-   "waehrung": "$",
-   "min": 20,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "vertrag": 1,
-   "verbrauch": 1,
-   "id": "claude-enterprise",
-   "tool": "Claude",
-   "tarif": "Enterprise",
-   "stufen": [
-    [
-     100000,
-     20,
-     20
-    ]
-   ],
-   "euText": "Speicherung in den USA",
-   "hinweis": "Platzgebühr ohne Nutzung, jeder Token kostet extra zum API-Preis",
-   "geprueft": "2026-12-31",
-   "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan",
-   "klasse": "firma"
-  },
-  {
-   "id": "langdock-core",
-   "tool": "Langdock",
-   "tarif": "Core",
-   "waehrung": "€",
-   "stufen": [
-    [
-     50,
-     23.2,
-     29
-    ],
-    [
-     250,
-     19.2,
-     24
-    ],
-    [
-     550,
-     15.2,
-     19
-    ],
-    [
-     1000,
-     12.8,
-     16
-    ]
-   ],
-   "min": 1,
-   "multi": 1,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
-   "hinweis": "Modelle mehrerer Anbieter",
-   "geprueft": "2026-12-18",
-   "url": "https://langdock.com/de/pricing",
-   "bestaetigt": "2026-12-31",
-   "tipp": "Ab der 51. Lizenz wird jede weitere günstiger."
-  },
-  {
-   "id": "langdock-work",
-   "tool": "Langdock",
-   "tarif": "Work",
-   "waehrung": "€",
-   "stufen": [
-    [
-     50,
-     31.2,
-     39
-    ],
-    [
-     250,
-     25.8,
-     32.25
-    ],
-    [
-     550,
-     20.72,
-     25.9
-    ],
-    [
-     1000,
-     17.8,
-     22.25
-    ]
-   ],
-   "min": 1,
-   "multi": 1,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
-   "hinweis": "Wie Core, dazu mehr Kontrolle und Workflow-Läufe",
-   "geprueft": "2026-12-18",
-   "url": "https://langdock.com/de/pricing",
-   "bestaetigt": "2026-12-31",
-   "tipp": "Ab der 51. Lizenz wird jede weitere günstiger.",
-   "klasse": "plus",
-   "basis": "langdock-core"
-  },
-  {
-   "waehrung": "€",
-   "min": 1,
-   "multi": 1,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "vertrag": 1,
-   "verbrauch": 1,
-   "id": "langdock-enterprise",
-   "tool": "Langdock",
-   "tarif": "Enterprise",
-   "stufen": [
-    [
-     100000,
-     0,
-     0
-    ]
-   ],
-   "individuell": 1,
-   "euText": "Daten in Deutschland, eigene Instanz möglich",
-   "hinweis": "Preis nur auf Anfrage, gedacht für sehr viele Personen",
-   "geprueft": "2026-12-31",
-   "url": "https://langdock.com/de/pricing",
-   "klasse": "firma"
-  },
-  {
-   "id": "vibe",
-   "tool": "Mistral Vibe",
-   "tarif": "Team",
-   "waehrung": "€",
-   "stufen": [
-    [
-     5000,
-     19.99,
-     24.99
-    ]
-   ],
-   "min": 2,
-   "multi": 0,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Daten standardmäßig in der EU",
-   "hinweis": "Ein Anbieter: Mistral. Training mit Ihren Daten in den Einstellungen abschalten",
-   "geprueft": "2026-12-31",
-   "url": "https://mistral.ai/pricing",
-   "tipp": "Mistral darf mit Ihren Daten trainieren, bis ein Admin das abschaltet."
-  },
-  {
-   "id": "innogpt",
-   "tool": "innoGPT",
-   "tarif": "Business",
-   "waehrung": "€",
-   "stufen": [
-    [
-     1000,
-     22.92,
-     25
-    ]
-   ],
-   "min": 1,
-   "multi": 1,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
-   "hinweis": "Modelle mehrerer Anbieter",
-   "geprueft": "2026-12-31",
-   "url": "https://innogpt.de/preis",
-   "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
-  },
-  {
-   "id": "innogpt-203",
-   "tool": "innoGPT",
-   "tarif": "§ 203-Lizenz",
-   "waehrung": "€",
-   "stufen": [
-    [
-     1000,
-     25,
-     25
-    ]
-   ],
-   "min": 1,
-   "multi": 1,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
-   "hinweis": "Eigene Lizenz für Berufe mit Schweigepflicht. Bei 1 bis 20 Lizenzen nur jährliche Zahlung",
-   "geprueft": "2026-11-11",
-   "url": "https://innogpt.de/preis",
-   "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
-  },
-  {
-   "id": "meingpt",
-   "tool": "meinGPT",
-   "tarif": "Business",
-   "waehrung": "€",
-   "stufen": [
-    [
-     50,
-     23.2,
-     29
-    ]
-   ],
-   "min": 1,
-   "multi": 1,
-   "eu": 1,
-   "ms": 0,
-   "vergleich": 1,
-   "empfehlen": 1,
-   "euText": "Plattform in Deutschland, Region je nach Modell",
-   "hinweis": "Modelle mehrerer Anbieter",
-   "geprueft": "2026-12-31",
-   "url": "https://meingpt.com/preise",
-   "tipp": "10 € KI-Kontingent je Lizenz und Monat sind enthalten. Danach läuft ein einfaches Modell kostenlos weiter."
-  },
-  {
-   "id": "anderes",
-   "tool": "Anderes Tool",
-   "tarif": "",
-   "waehrung": "€",
-   "stufen": [
-    [
-     100000,
-     0,
-     0
-    ]
-   ],
-   "individuell": 1,
-   "min": 1,
-   "multi": 0,
-   "eu": 0,
-   "ms": 0,
-   "vergleich": 0,
-   "empfehlen": 0,
-   "euText": "",
-   "hinweis": "",
-   "geprueft": "2026-12-31",
-   "url": ""
-  }
- ],
- "m365": {
-  "geprueft": "2026-12-31",
-  "url": "https://www.microsoft.com/de-de/microsoft-365/business/with-teams-plans-and-pricing",
-  "basic": [
-   6.07,
-   7.28
+  "angebote": [
+    {
+      "modell": "GPT-6.3 Astra",
+      "anbieter": "OpenAI",
+      "input": 8,
+      "output": 40,
+      "waehrung": "$",
+      "klasse": 4,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "openai/gpt-6.3-astra"
+    },
+    {
+      "modell": "GPT-6.2 Sol",
+      "anbieter": "OpenAI",
+      "input": 2,
+      "output": 10,
+      "waehrung": "$",
+      "klasse": 3,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "openrouter": "openai/gpt-6.2-sol"
+    },
+    {
+      "modell": "GPT-6.1 Terra",
+      "anbieter": "OpenAI",
+      "input": 1,
+      "output": 5,
+      "waehrung": "$",
+      "klasse": 3,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "openrouter": "openai/gpt-6.1-terra"
+    },
+    {
+      "modell": "GPT-6 Luna",
+      "anbieter": "OpenAI",
+      "input": 0.1,
+      "output": 0.5,
+      "waehrung": "$",
+      "klasse": 1,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "openrouter": "openai/gpt-6-luna"
+    },
+    {
+      "modell": "Claude Fable 5.2",
+      "anbieter": "Anthropic",
+      "input": 8,
+      "output": 40,
+      "waehrung": "$",
+      "klasse": 4,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "anthropic/claude-fable-5.2"
+    },
+    {
+      "modell": "Claude Opus 5.6",
+      "anbieter": "Anthropic",
+      "input": 4,
+      "output": 20,
+      "waehrung": "$",
+      "klasse": 4,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "anthropic/claude-opus-5.6"
+    },
+    {
+      "modell": "Claude Sonnet 5.6",
+      "anbieter": "Anthropic",
+      "input": 2,
+      "output": 10,
+      "waehrung": "$",
+      "klasse": 4,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "anthropic/claude-sonnet-5.6"
+    },
+    {
+      "modell": "Claude Haiku 5.5",
+      "anbieter": "Anthropic",
+      "input": 0.1,
+      "output": 0.5,
+      "waehrung": "$",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "modell": "Gemini 4 Carbon",
+      "anbieter": "Google",
+      "input": 4,
+      "output": 20,
+      "waehrung": "$",
+      "klasse": 4,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "google/gemini-4-carbon"
+    },
+    {
+      "modell": "Gemini 4 Neon",
+      "anbieter": "Google",
+      "input": 3,
+      "output": 15,
+      "waehrung": "$",
+      "klasse": 4,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "google/gemini-4-neon"
+    },
+    {
+      "modell": "Gemini 4 Hydrogen",
+      "anbieter": "Google",
+      "input": 1.5,
+      "output": 7.5,
+      "waehrung": "$",
+      "klasse": 3,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "google/gemini-4-hydrogen"
+    },
+    {
+      "modell": "Gemini 3.8 Flash",
+      "anbieter": "Google",
+      "input": 0.75,
+      "output": 3.75,
+      "waehrung": "$",
+      "klasse": 2,
+      "geschaetzt": 1,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "google/gemini-3.8-flash",
+      "ab": {
+        "datum": "2027-01-01",
+        "input": 1.5,
+        "output": 7.5
+      }
+    },
+    {
+      "modell": "Gemini 3.5 Flash-Lite",
+      "anbieter": "Google",
+      "input": 0.3,
+      "output": 2.5,
+      "waehrung": "$",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "google/gemini-3.5-flash-lite"
+    },
+    {
+      "modell": "Mistral Large 4",
+      "anbieter": "Mistral",
+      "input": 0.595,
+      "output": 1.785,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1
+    },
+    {
+      "modell": "Mistral 5 Flash",
+      "anbieter": "Mistral",
+      "input": 0.1785,
+      "output": 0.51,
+      "waehrung": "€",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1
+    },
+    {
+      "modell": "Mistral 5 Nano",
+      "anbieter": "Mistral",
+      "input": 0.0892,
+      "output": 0.255,
+      "waehrung": "€",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1
+    },
+    {
+      "modell": "Mistral Small 4",
+      "anbieter": "Mistral",
+      "input": 0.1275,
+      "output": 0.51,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1.1,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1
+    },
+    {
+      "modell": "DeepSeek V4.1 Flash",
+      "anbieter": "DeepSeek",
+      "input": 0.3,
+      "output": 1.2,
+      "waehrung": "$",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 1,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "cache miss"
+      ],
+      "fenster": 700,
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Grok 4.7",
+      "anbieter": "SpaceXSI",
+      "input": 2,
+      "output": 6,
+      "waehrung": "$",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "x-ai/grok-4.7"
+    },
+    {
+      "modell": "Kimi K3.1 Pro",
+      "anbieter": "Moonshot",
+      "input": 2,
+      "output": 10,
+      "waehrung": "$",
+      "klasse": 3,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "moonshotai/kimi-k3.1-pro"
+    },
+    {
+      "modell": "Qwen4-Max",
+      "anbieter": "Alibaba",
+      "input": 1.425,
+      "output": 4.275,
+      "waehrung": "$",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 0,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "openrouter": "qwen/qwen4-max",
+      "geaendert": "2026-12-31"
+    },
+    {
+      "modell": "gpt-oss-120b",
+      "anbieter": "IONOS",
+      "input": 0.15,
+      "output": 0.65,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "gpt-oss-120b",
+        "GPT oss 120b"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Llama 3.3 70B",
+      "anbieter": "IONOS",
+      "input": 0.65,
+      "output": 0.65,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 0,
+      "namen": [
+        "Llama 3.3 70B",
+        "llama-3.3-70b",
+        "Llama-3_3-70B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Mistral Small 24B",
+      "anbieter": "IONOS",
+      "input": 0.1,
+      "output": 0.3,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 0,
+      "namen": [
+        "Mistral Small 24B",
+        "mistral-small-3.2",
+        "Mistral-Small-3.2"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen3.5-9B",
+      "anbieter": "IONOS",
+      "input": 0.1,
+      "output": 0.15,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen3.8-27B",
+      "anbieter": "IONOS",
+      "input": 0.4,
+      "output": 2.7,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "Qwen3.8-27B",
+        "Qwen3.8 27B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen3.5-397B",
+      "anbieter": "IONOS",
+      "input": 0.6,
+      "output": 3.6,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "Qwen3.5-397B-A17B",
+        "Qwen3.5-397B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "gpt-oss-120b",
+      "anbieter": "STACKIT",
+      "input": 0.45,
+      "output": 0.65,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "gpt-oss-120b",
+        "GPT oss 120b"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Llama 3.3 70B",
+      "anbieter": "STACKIT",
+      "input": 0.45,
+      "output": 0.65,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 0,
+      "namen": [
+        "Llama 3.3 70B",
+        "llama-3.3-70b",
+        "Llama-3_3-70B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen3.8-27B",
+      "anbieter": "STACKIT",
+      "input": 0.45,
+      "output": 0.65,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "Qwen3.8-27B",
+        "Qwen3.8 27B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "GLM 5.3 Flash",
+      "anbieter": "Hetzner",
+      "input": 0.1,
+      "output": 0.4,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 0,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "GLM 5.3",
+      "anbieter": "Hetzner",
+      "input": 0.63,
+      "output": 2.52,
+      "waehrung": "€",
+      "klasse": 2,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "GLM 5.3",
+        "glm-5.3"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen4-35B",
+      "anbieter": "Hetzner",
+      "input": 0.055,
+      "output": 0.33,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 0,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "Qwen4 35B",
+        "Qwen4-35B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "gpt-oss-120b",
+      "anbieter": "OVHcloud",
+      "input": 0.08,
+      "output": 0.4,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "gpt-oss-120b",
+        "GPT oss 120b"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Mistral Small 24B",
+      "anbieter": "OVHcloud",
+      "input": 0.09,
+      "output": 0.28,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 0,
+      "namen": [
+        "Mistral Small 24B",
+        "mistral-small-3.2",
+        "Mistral-Small-3.2"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen3.5-9B",
+      "anbieter": "OVHcloud",
+      "input": 0.1,
+      "output": 0.15,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "DeepSeek V4.1 Flash",
+      "anbieter": "OVHcloud",
+      "input": 0.27,
+      "output": 1.08,
+      "waehrung": "€",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 1,
+      "rabatt": 0,
+      "rabattEu": 0,
+      "denkt": 1,
+      "namen": [
+        "deepseek-v4.1-flash",
+        "DeepSeek V4.1 Flash",
+        "DeepSeek-V4.1-Flash",
+        "deepseek-flash"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "gpt-oss-120b",
+      "anbieter": "Scaleway",
+      "input": 0.15,
+      "output": 0.6,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "namen": [
+        "gpt-oss-120b",
+        "GPT oss 120b"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Llama 3.3 70B",
+      "anbieter": "Scaleway",
+      "input": 0.9,
+      "output": 0.9,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 0,
+      "namen": [
+        "Llama 3.3 70B",
+        "llama-3.3-70b",
+        "Llama-3_3-70B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Mistral Small 24B",
+      "anbieter": "Scaleway",
+      "input": 0.15,
+      "output": 0.35,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 0,
+      "namen": [
+        "Mistral Small 24B",
+        "mistral-small-3.2",
+        "Mistral-Small-3.2"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "Qwen3.8-27B",
+      "anbieter": "Scaleway",
+      "input": 0.6,
+      "output": 3.3,
+      "waehrung": "€",
+      "klasse": 1,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "namen": [
+        "Qwen3.8-27B",
+        "Qwen3.8 27B"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "GLM 5.3",
+      "anbieter": "Scaleway",
+      "input": 1.8,
+      "output": 5.5,
+      "waehrung": "€",
+      "klasse": 2,
+      "geschaetzt": 1,
+      "eu": 1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "namen": [
+        "GLM 5.3",
+        "glm-5.3"
+      ],
+      "bestaetigt": "2026-12-31"
+    },
+    {
+      "modell": "DeepSeek V4.1 Flash",
+      "anbieter": "Scaleway",
+      "input": 0.6,
+      "output": 1.8,
+      "waehrung": "€",
+      "klasse": 2,
+      "geschaetzt": 0,
+      "eu": 1,
+      "rabatt": 1,
+      "rabattEu": 1,
+      "denkt": 1,
+      "namen": [
+        "deepseek-v4.1-flash",
+        "DeepSeek V4.1 Flash",
+        "DeepSeek-V4.1-Flash",
+        "deepseek-flash"
+      ],
+      "bestaetigt": "2026-12-31"
+    }
   ],
-  "standard": [
-   12.13,
-   14.56
+  "abos": [
+    {
+      "id": "chatgpt",
+      "tool": "ChatGPT",
+      "tarif": "Business Standard",
+      "waehrung": "€",
+      "stufen": [
+        [
+          200,
+          21,
+          26
+        ]
+      ],
+      "min": 2,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
+      "hinweis": "Ein Anbieter: OpenAI",
+      "geprueft": "2026-12-28",
+      "url": "https://chatgpt.com/de-DE/pricing/?type=business",
+      "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team."
+    },
+    {
+      "id": "chatgpt-premium",
+      "tool": "ChatGPT",
+      "tarif": "Business Premium",
+      "waehrung": "€",
+      "stufen": [
+        [
+          200,
+          105,
+          130
+        ]
+      ],
+      "min": 2,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
+      "hinweis": "Deutlich höhere Nutzungsgrenzen",
+      "geprueft": "2026-12-12",
+      "url": "https://chatgpt.com/de-DE/pricing/?type=business",
+      "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team.",
+      "klasse": "premium",
+      "basis": "chatgpt"
+    },
+    {
+      "waehrung": "$",
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "vertrag": 1,
+      "verbrauch": 1,
+      "id": "chatgpt-enterprise",
+      "tool": "ChatGPT",
+      "tarif": "Enterprise",
+      "stufen": [
+        [
+          100000,
+          60,
+          60
+        ]
+      ],
+      "geschaetzt": 1,
+      "euText": "Speicherung und Verarbeitung in der EU vereinbar",
+      "hinweis": "Kein öffentlicher Preis. Berichtet werden meist 45 bis 75 $ je Platz, neuere Verträge rechnen zusätzlich nach Token ab",
+      "geprueft": "2026-12-31",
+      "url": "https://www.cloudzero.com/blog/chatgpt-enterprise-pricing/",
+      "klasse": "firma"
+    },
+    {
+      "id": "copilot",
+      "tool": "Microsoft Copilot",
+      "tarif": "Business",
+      "waehrung": "€",
+      "stufen": [
+        [
+          300,
+          18.2,
+          21.84
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 1,
+      "ms": 1,
+      "vergleich": 1,
+      "empfehlen": 0,
+      "euText": "EU-Datengrenze mit Ausnahmen",
+      "hinweis": "Microsoft-365-Lizenz kommt dazu",
+      "geprueft": "2026-12-25",
+      "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
+      "bestaetigt": "2026-12-31",
+      "tipp": "Copilot Business gibt es nur für Firmen bis 300 Nutzer.",
+      "firmaMax": 300
+    },
+    {
+      "id": "copilot-paket",
+      "tool": "Microsoft Copilot",
+      "tarif": "Paket mit Microsoft 365",
+      "name": "Microsoft 365 Business Standard mit Copilot",
+      "klasse": "paket",
+      "firmaMax": 300,
+      "waehrung": "€",
+      "stufen": [
+        [
+          300,
+          20.36,
+          24.43
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 1,
+      "ms": 1,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "EU-Datengrenze mit Ausnahmen",
+      "hinweis": "Microsoft 365 Business Standard und Copilot in einem Preis",
+      "geprueft": "2026-12-31",
+      "bestaetigt": "2026-12-31",
+      "url": "https://www.microsoft.com/de-de/microsoft-365/business/microsoft-365-business-standard-with-copilot",
+      "tipp": "Wer Copilot kaum nutzt, braucht nur Business Standard ohne Copilot."
+    },
+    {
+      "id": "copilot-enterprise",
+      "tool": "Microsoft Copilot",
+      "tarif": "Enterprise",
+      "waehrung": "€",
+      "stufen": [
+        [
+          100000,
+          26,
+          26
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 1,
+      "ms": 1,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "EU-Datengrenze mit Ausnahmen",
+      "hinweis": "Microsoft-365-Lizenz kommt dazu, einzelne Agenten nach Verbrauch",
+      "geprueft": "2026-12-25",
+      "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
+      "vertrag": 1,
+      "verbrauch": 1,
+      "klasse": "firma"
+    },
+    {
+      "id": "gemini",
+      "tool": "Google Gemini",
+      "tarif": "Workspace Standard",
+      "waehrung": "€",
+      "stufen": [
+        [
+          300,
+          13.6,
+          16.2
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 0,
+      "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
+      "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
+      "geprueft": "2026-12-31",
+      "url": "https://workspace.google.com/intl/de/pricing",
+      "tipp": "In Workspace ist Gemini schon enthalten. Zahlen Sie daneben noch ein zweites KI-Abo?",
+      "firmaMax": 300,
+      "name": "Google Workspace Business Standard"
+    },
+    {
+      "waehrung": "$",
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "geprueft": "2026-12-31",
+      "url": "https://cloud.google.com/gemini/pricing",
+      "tool": "Google Gemini",
+      "id": "gemini-business",
+      "tarif": "Team Standard",
+      "stufen": [
+        [
+          200,
+          20,
+          25
+        ]
+      ],
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Beim Anbieter klären",
+      "hinweis": "Eigenständig ohne Workspace, Listenpreis in Dollar. 30 Tage Test für bis zu 5 Personen",
+      "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten."
+    },
+    {
+      "waehrung": "$",
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "geprueft": "2026-12-31",
+      "url": "https://cloud.google.com/gemini/pricing",
+      "tool": "Google Gemini",
+      "id": "gemini-standard",
+      "tarif": "Enterprise",
+      "stufen": [
+        [
+          5000,
+          30,
+          35
+        ]
+      ],
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "Datenresidenz wählbar",
+      "hinweis": "Preis ab, Verkauf über den Vertrieb. Mehr Kontrolle und wählbarer Speicherort",
+      "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten.",
+      "klasse": "firma"
+    },
+    {
+      "id": "claude",
+      "tool": "Claude",
+      "tarif": "Team Standard",
+      "waehrung": "$",
+      "stufen": [
+        [
+          150,
+          20,
+          25
+        ]
+      ],
+      "min": 2,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Speicherung in den USA",
+      "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
+      "geprueft": "2026-12-31",
+      "url": "https://claude.com/pricing",
+      "bestaetigt": "2026-12-31",
+      "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs."
+    },
+    {
+      "id": "claude-premium",
+      "tool": "Claude",
+      "tarif": "Team Premium",
+      "waehrung": "$",
+      "stufen": [
+        [
+          150,
+          100,
+          125
+        ]
+      ],
+      "min": 2,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "Speicherung in den USA",
+      "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
+      "geprueft": "2026-12-31",
+      "url": "https://claude.com/pricing",
+      "bestaetigt": "2026-12-31",
+      "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs.",
+      "klasse": "premium",
+      "basis": "claude"
+    },
+    {
+      "waehrung": "$",
+      "min": 20,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "vertrag": 1,
+      "verbrauch": 1,
+      "id": "claude-enterprise",
+      "tool": "Claude",
+      "tarif": "Enterprise",
+      "stufen": [
+        [
+          100000,
+          20,
+          20
+        ]
+      ],
+      "euText": "Speicherung in den USA",
+      "hinweis": "Platzgebühr ohne Nutzung, jeder Token kostet extra zum API-Preis",
+      "geprueft": "2026-12-31",
+      "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan",
+      "klasse": "firma"
+    },
+    {
+      "id": "langdock-core",
+      "tool": "Langdock",
+      "tarif": "Core",
+      "waehrung": "€",
+      "stufen": [
+        [
+          50,
+          23.2,
+          29
+        ],
+        [
+          250,
+          19.2,
+          24
+        ],
+        [
+          550,
+          15.2,
+          19
+        ],
+        [
+          1000,
+          12.8,
+          16
+        ]
+      ],
+      "min": 1,
+      "multi": 1,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
+      "hinweis": "Modelle mehrerer Anbieter",
+      "geprueft": "2026-12-18",
+      "url": "https://langdock.com/de/pricing",
+      "bestaetigt": "2026-12-31",
+      "tipp": "Ab der 51. Lizenz wird jede weitere günstiger."
+    },
+    {
+      "id": "langdock-work",
+      "tool": "Langdock",
+      "tarif": "Work",
+      "waehrung": "€",
+      "stufen": [
+        [
+          50,
+          31.2,
+          39
+        ],
+        [
+          250,
+          25.8,
+          32.25
+        ],
+        [
+          550,
+          20.72,
+          25.9
+        ],
+        [
+          1000,
+          17.8,
+          22.25
+        ]
+      ],
+      "min": 1,
+      "multi": 1,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
+      "hinweis": "Wie Core, dazu mehr Kontrolle und Workflow-Läufe",
+      "geprueft": "2026-12-18",
+      "url": "https://langdock.com/de/pricing",
+      "bestaetigt": "2026-12-31",
+      "tipp": "Ab der 51. Lizenz wird jede weitere günstiger.",
+      "klasse": "plus",
+      "basis": "langdock-core"
+    },
+    {
+      "waehrung": "€",
+      "min": 1,
+      "multi": 1,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "vertrag": 1,
+      "verbrauch": 1,
+      "id": "langdock-enterprise",
+      "tool": "Langdock",
+      "tarif": "Enterprise",
+      "stufen": [
+        [
+          100000,
+          0,
+          0
+        ]
+      ],
+      "individuell": 1,
+      "euText": "Daten in Deutschland, eigene Instanz möglich",
+      "hinweis": "Preis nur auf Anfrage, gedacht für sehr viele Personen",
+      "geprueft": "2026-12-31",
+      "url": "https://langdock.com/de/pricing",
+      "klasse": "firma"
+    },
+    {
+      "id": "vibe",
+      "tool": "Mistral Vibe",
+      "tarif": "Team",
+      "waehrung": "€",
+      "stufen": [
+        [
+          5000,
+          19.99,
+          24.99
+        ]
+      ],
+      "min": 2,
+      "multi": 0,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Daten standardmäßig in der EU",
+      "hinweis": "Ein Anbieter: Mistral. Training mit Ihren Daten in den Einstellungen abschalten",
+      "geprueft": "2026-12-31",
+      "url": "https://mistral.ai/pricing",
+      "tipp": "Mistral darf mit Ihren Daten trainieren, bis ein Admin das abschaltet."
+    },
+    {
+      "id": "innogpt",
+      "tool": "innoGPT",
+      "tarif": "Business",
+      "waehrung": "€",
+      "stufen": [
+        [
+          1000,
+          22.92,
+          25
+        ]
+      ],
+      "min": 1,
+      "multi": 1,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
+      "hinweis": "Modelle mehrerer Anbieter",
+      "geprueft": "2026-12-31",
+      "url": "https://innogpt.de/preis",
+      "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
+    },
+    {
+      "id": "innogpt-203",
+      "tool": "innoGPT",
+      "tarif": "§ 203-Lizenz",
+      "waehrung": "€",
+      "stufen": [
+        [
+          1000,
+          25,
+          25
+        ]
+      ],
+      "min": 1,
+      "multi": 1,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
+      "hinweis": "Eigene Lizenz für Berufe mit Schweigepflicht. Bei 1 bis 20 Lizenzen nur jährliche Zahlung",
+      "geprueft": "2026-11-11",
+      "url": "https://innogpt.de/preis",
+      "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
+    },
+    {
+      "id": "meingpt",
+      "tool": "meinGPT",
+      "tarif": "Business",
+      "waehrung": "€",
+      "stufen": [
+        [
+          50,
+          23.2,
+          29
+        ]
+      ],
+      "min": 1,
+      "multi": 1,
+      "eu": 1,
+      "ms": 0,
+      "vergleich": 1,
+      "empfehlen": 1,
+      "euText": "Plattform in Deutschland, Region je nach Modell",
+      "hinweis": "Modelle mehrerer Anbieter",
+      "geprueft": "2026-12-31",
+      "url": "https://meingpt.com/preise",
+      "tipp": "10 € KI-Kontingent je Lizenz und Monat sind enthalten. Danach läuft ein einfaches Modell kostenlos weiter."
+    },
+    {
+      "id": "anderes",
+      "tool": "Anderes Tool",
+      "tarif": "",
+      "waehrung": "€",
+      "stufen": [
+        [
+          100000,
+          0,
+          0
+        ]
+      ],
+      "individuell": 1,
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "euText": "",
+      "hinweis": "",
+      "geprueft": "2026-12-31",
+      "url": ""
+    }
   ],
-  "premium": [
-   19.06,
-   22.87
-  ],
-  "premiumPaket": [
-   27.73,
-   0
+  "m365": {
+    "geprueft": "2026-12-31",
+    "url": "https://www.microsoft.com/de-de/microsoft-365/business/with-teams-plans-and-pricing",
+    "basic": [
+      6.07,
+      7.28
+    ],
+    "standard": [
+      12.13,
+      14.56
+    ],
+    "premium": [
+      19.06,
+      22.87
+    ],
+    "premiumPaket": [
+      27.73,
+      0
+    ]
+  },
+  "privat": [
+    {
+      "id": "go",
+      "tool": "ChatGPT",
+      "tarif": "Go",
+      "preis": 7.99,
+      "stufe": 1,
+      "url": "https://chatgpt.com/de-DE/pricing/",
+      "geprueft": "2026-12-31"
+    },
+    {
+      "id": "plus",
+      "tool": "ChatGPT",
+      "tarif": "Plus",
+      "preis": 23,
+      "stufe": 2,
+      "klein": "go",
+      "url": "https://chatgpt.com/de-DE/pricing/",
+      "geprueft": "2026-12-31"
+    },
+    {
+      "id": "aiplus",
+      "tool": "Google",
+      "tarif": "AI Plus",
+      "preis": 4.99,
+      "stufe": 1,
+      "url": "https://gemini.google/at/subscriptions/?hl=de",
+      "geprueft": "2026-12-31"
+    },
+    {
+      "id": "aipro",
+      "tool": "Google",
+      "tarif": "AI Pro",
+      "preis": 21.99,
+      "stufe": 2,
+      "klein": "aiplus",
+      "speicher": 1,
+      "url": "https://gemini.google/at/subscriptions/?hl=de",
+      "geprueft": "2026-12-31"
+    },
+    {
+      "id": "claude",
+      "tool": "Claude",
+      "tarif": "Pro",
+      "preis": 21.42,
+      "stufe": 2,
+      "ca": 1,
+      "url": "https://claude.com/pricing",
+      "geprueft": "2026-12-17"
+    },
+    {
+      "id": "perplexity",
+      "tool": "Perplexity",
+      "tarif": "Pro",
+      "preis": 20,
+      "stufe": 2,
+      "ca": 1,
+      "url": "https://www.perplexity.ai/pro",
+      "geprueft": "2026-12-28"
+    },
+    {
+      "id": "mistral",
+      "tool": "Mistral",
+      "tarif": "Pro",
+      "preis": 17,
+      "stufe": 2,
+      "ca": 1,
+      "url": "https://mistral.ai/pricing",
+      "geprueft": "2026-12-31"
+    },
+    {
+      "id": "ghcopilot",
+      "tool": "GitHub Copilot",
+      "tarif": "Pro",
+      "preis": 10,
+      "waehrung": "$",
+      "art": "code",
+      "url": "https://github.com/features/copilot/plans",
+      "geprueft": "2026-12-28"
+    },
+    {
+      "id": "grok",
+      "tool": "Grok Build",
+      "tarif": "Plus",
+      "preis": 8,
+      "waehrung": "$",
+      "art": "code",
+      "url": "https://grok.com/pricing",
+      "geprueft": "2026-12-24"
+    },
+    {
+      "id": "lovable",
+      "tool": "Lovable",
+      "tarif": "Pro",
+      "preis": 25,
+      "waehrung": "$",
+      "art": "bau",
+      "url": "https://lovable.dev/pricing",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "id": "suno",
+      "tool": "Suno",
+      "tarif": "Pro",
+      "preis": 10,
+      "waehrung": "$",
+      "art": "musik",
+      "url": "https://suno.com/pricing",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "id": "gamma",
+      "tool": "Gamma",
+      "tarif": "Plus",
+      "preis": 10,
+      "art": "folien",
+      "url": "https://gamma.app/de/pricing",
+      "geprueft": "2026-12-23"
+    },
+    {
+      "id": "bolt",
+      "tool": "Bolt",
+      "tarif": "Pro",
+      "preis": 25,
+      "waehrung": "$",
+      "nurpreis": 1,
+      "url": "https://bolt.new/pricing",
+      "geprueft": "2026-12-10"
+    },
+    {
+      "id": "deepl",
+      "tool": "DeepL",
+      "tarif": "Individual",
+      "preis": 7.49,
+      "nurpreis": 1,
+      "url": "https://www.deepl.com/de/pro",
+      "geprueft": "2026-12-31"
+    },
+    {
+      "id": "meshy",
+      "tool": "Meshy",
+      "tarif": "Starter",
+      "preis": 10,
+      "waehrung": "$",
+      "nurpreis": 1,
+      "url": "https://www.meshy.ai/de/pricing",
+      "geprueft": "2026-11-30"
+    },
+    {
+      "id": "transkribus",
+      "tool": "Transkribus",
+      "tarif": "Scholar",
+      "preis": 8.25,
+      "nurpreis": 1,
+      "url": "https://www.transkribus.org/de/preise",
+      "geprueft": "2026-12-31"
+    }
   ]
- },
- "privat": [
-  {
-   "id": "go",
-   "tool": "ChatGPT",
-   "tarif": "Go",
-   "preis": 7.99,
-   "stufe": 1,
-   "url": "https://chatgpt.com/de-DE/pricing/",
-   "geprueft": "2026-12-31"
-  },
-  {
-   "id": "plus",
-   "tool": "ChatGPT",
-   "tarif": "Plus",
-   "preis": 23,
-   "stufe": 2,
-   "klein": "go",
-   "url": "https://chatgpt.com/de-DE/pricing/",
-   "geprueft": "2026-12-31"
-  },
-  {
-   "id": "aiplus",
-   "tool": "Google",
-   "tarif": "AI Plus",
-   "preis": 4.99,
-   "stufe": 1,
-   "url": "https://gemini.google/at/subscriptions/?hl=de",
-   "geprueft": "2026-12-31"
-  },
-  {
-   "id": "aipro",
-   "tool": "Google",
-   "tarif": "AI Pro",
-   "preis": 21.99,
-   "stufe": 2,
-   "klein": "aiplus",
-   "speicher": 1,
-   "url": "https://gemini.google/at/subscriptions/?hl=de",
-   "geprueft": "2026-12-31"
-  },
-  {
-   "id": "claude",
-   "tool": "Claude",
-   "tarif": "Pro",
-   "preis": 21.42,
-   "stufe": 2,
-   "ca": 1,
-   "url": "https://claude.com/pricing",
-   "geprueft": "2026-12-17"
-  },
-  {
-   "id": "perplexity",
-   "tool": "Perplexity",
-   "tarif": "Pro",
-   "preis": 20,
-   "stufe": 2,
-   "ca": 1,
-   "url": "https://www.perplexity.ai/pro",
-   "geprueft": "2026-12-28"
-  },
-  {
-   "id": "mistral",
-   "tool": "Mistral",
-   "tarif": "Pro",
-   "preis": 17,
-   "stufe": 2,
-   "ca": 1,
-   "url": "https://mistral.ai/pricing",
-   "geprueft": "2026-12-31"
-  }
- ]
 }
