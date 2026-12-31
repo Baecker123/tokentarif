@@ -2,10 +2,11 @@
 <fieldset><legend><span class="schritt">1</span>Was nutzen Sie heute?</legend><div class="tiles" id="tools"><!--KACHELN--></div><p class="hint" id="viele">Mehrere Tools? Einfach nacheinander anklicken. Wir zählen alles zusammen.</p><div id="korb" class="korb" hidden></div></fieldset>
 <div id="fteam">
 <fieldset id="ftarif"><legend><span class="schritt">2</span>Welcher Tarif?</legend><div class="pills" id="tarif"><!--TARIFE--></div><button type="button" class="kopie" id="zweit" hidden>Zweiten Tarif dazunehmen</button></fieldset>
-<div class="three">
-<div><label class="lab" for="seats" id="seatlab">Lizenzen</label><input class="f num" id="seats" value="20" inputmode="numeric" autocomplete="off"></div>
-<div id="factive"><label class="lab" for="active">Davon genutzt</label><input class="f num" id="active" inputmode="numeric" autocomplete="off" placeholder="?"></div>
+<div class="vier" id="mengen">
+<div><label class="lab" for="seats" id="seatlab">Bezahlte Lizenzen</label><input class="f num" id="seats" value="20" inputmode="numeric" autocomplete="off"></div>
 <div><label class="lab" for="price">Preis je Lizenz</label><input class="f num" id="price" value="<!--PREIS-->" inputmode="decimal" autocomplete="off"></div>
+<div id="ftgl"><label class="lab" for="tgl">Täglich genutzt</label><input class="f num" id="tgl" inputmode="numeric" autocomplete="off" placeholder="?"></div>
+<div id="fsel"><label class="lab" for="sel">Ab und zu</label><input class="f num" id="sel" inputmode="numeric" autocomplete="off" placeholder="?"></div>
 </div>
 <div class="two" id="zusatz">
 <div id="fviel" hidden><label class="lab" for="viel" id="viellab">Davon brauchen Premium</label><input class="f num" id="viel" inputmode="numeric" autocomplete="off" placeholder="?"></div>
@@ -13,8 +14,8 @@
 <div id="fverb" hidden><label class="lab" for="verb">Verbrauch im Monat, in Euro</label><input class="f num" id="verb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
 </div>
 <p class="hint" id="hint">20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.</p>
-<fieldset id="fm" hidden><legend>Welchen Microsoft-365-Tarif haben Sie dazu?</legend><div class="pills" id="m365"></div></fieldset>
-<fieldset id="fneeds"><legend><span class="schritt">3</span>Was brauchen Sie wirklich?</legend><div class="pills" id="needs"><!--BEDARF--></div></fieldset>
+<fieldset id="fbuero"><legend><span class="schritt">3</span>Womit arbeiten Sie im Büro?</legend><div class="pills" id="buero"></div><div id="fm" class="unter" hidden><p class="lab">Welcher Microsoft-365-Tarif?</p><div class="pills" id="m365"></div></div></fieldset>
+<fieldset id="fneeds"><legend><span class="schritt">4</span>Was muss dabei sein?</legend><div class="pills" id="needs"><!--BEDARF--></div></fieldset>
 <fieldset><legend>Wie groß ist Ihre Firma?</legend><div class="pills" id="gross"><button type="button" aria-pressed="true">Bis 300 Personen</button><button type="button" aria-pressed="false">Mehr als 300</button></div></fieldset>
 <fieldset><legend>Zahlungsweise</legend><div class="pills" id="bill"><!--ZAHLUNG--></div></fieldset>
 </div>
@@ -54,14 +55,16 @@
 <p class="small" style="margin-top:14px">Netto, <span id="kurs">zum EZB-Kurs vom 31.12.2026 (1 € = 1,0585 $)</span>. Billiger heißt nicht automatisch gleich gut: Testen Sie vor einem Wechsel mit rund 20 eigenen Beispielen.</p>
 </div>
 </div>
-<div class="alts weiter" id="weiter" hidden></div>
 <div class="alts summe" id="summe" hidden></div>
-<div class="alts" id="alles"><h3 id="alth">Abos für 20 Personen, im Jahr</h3>
+<div class="alts" id="alles"><h3 id="alth">Was kostet eine Person bei wem?</h3><p class="small" id="altz">Preis je Person und Monat bei 20 Personen</p>
 <ol class="bars" id="alts"><!--ALTERNATIVEN--></ol>
 <button class="btn" id="mehr" type="button" hidden style="margin-top:10px"></button>
-<p class="small" id="weg" style="margin-top:12px"></p>
-<p class="small" style="margin-top:12px">Listenpreise, meist netto. Lizenzen aus Jahresverträgen lassen sich oft erst zur Verlängerung kündigen. Vor einem Wechsel mit ein paar Kollegen testen.</p>
-</div>
+<p class="small" id="weg" style="margin-top:12px"></p></div>
+<div class="alts" id="wege"></div>
+<div class="alts" id="punkte"></div>
+<div class="alts" id="wert"><h3>Was ist Ihre Nutzung wirklich wert?</h3><p class="small">Jede Frage an eine KI kostet den Anbieter Rechenleistung. Den Preis dafür kennen wir und prüfen ihn stündlich. So sehen Sie, wie viel Sie im Abo dafür zahlen.</p><div class="wertung"><div><label class="lab" for="fragen">Fragen je Person am Arbeitstag: <b id="fragenz">15</b></label><input type="range" id="fragen" min="1" max="100" value="15"></div><div id="wertz"></div></div><p class="small" id="wertn"></p></div>
+<div class="alts" id="wachsen"></div>
+<div class="alts weiter" id="weiter" hidden></div>
 </div><!--FINDER--><div id="bericht"></div>
 <p class="small geheim"><b>Ihre Zahlen bleiben in Ihrem Browser.</b> Wir sehen und speichern sie nicht.</p><p class="small" style="margin-top:8px"><span id="age"></span> <a href="<!--QUELLEN-->">So rechnen wir</a></p></div></section>
 <section class="band" id="hebel" hidden><div class="in">
