@@ -2,7 +2,7 @@
  "geprueft": "2026-12-31T17:36:18.574Z",
  "kurs": 1.0585,
  "kursDatum": "2026-12-31",
- "seitenGeprueft": "2026-12-31",
+ "seitenGeprueft": "",
  "hinweise": [],
  "seiten": {
   "IONOS": "https://cloud.ionos.de/preise",
@@ -706,6 +706,393 @@
     "deepseek-flash"
    ],
    "bestaetigt": "2026-12-31"
+  }
+ ],
+ "abos": [
+  {
+   "id": "chatgpt",
+   "tool": "ChatGPT",
+   "tarif": "Business Standard",
+   "waehrung": "€",
+   "stufen": [
+    [
+     200,
+     21,
+     26
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
+   "hinweis": "Ein Anbieter: OpenAI",
+   "geprueft": "2026-12-12",
+   "url": "https://chatgpt.com/de-DE/pricing/?type=business"
+  },
+  {
+   "id": "chatgpt-premium",
+   "tool": "ChatGPT",
+   "tarif": "Business Premium",
+   "waehrung": "€",
+   "stufen": [
+    [
+     200,
+     105,
+     130
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
+   "hinweis": "Deutlich höhere Nutzungsgrenzen",
+   "geprueft": "2026-12-12",
+   "url": "https://chatgpt.com/de-DE/pricing/?type=business"
+  },
+  {
+   "waehrung": "$",
+   "min": 1,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "vertrag": 1,
+   "verbrauch": 1,
+   "id": "chatgpt-enterprise",
+   "tool": "ChatGPT",
+   "tarif": "Enterprise",
+   "stufen": [
+    [
+     100000,
+     60,
+     60
+    ]
+   ],
+   "geschaetzt": 1,
+   "euText": "Speicherung und Verarbeitung in der EU vereinbar",
+   "hinweis": "Kein öffentlicher Preis. Berichtet werden meist 45 bis 75 $ je Platz, neuere Verträge rechnen zusätzlich nach Token ab",
+   "geprueft": "2026-12-31",
+   "url": "https://www.cloudzero.com/blog/chatgpt-enterprise-pricing/"
+  },
+  {
+   "id": "copilot",
+   "tool": "Microsoft Copilot",
+   "tarif": "Business",
+   "waehrung": "€",
+   "stufen": [
+    [
+     300,
+     18.2,
+     21.84
+    ]
+   ],
+   "min": 1,
+   "multi": 0,
+   "eu": 1,
+   "ms": 1,
+   "vergleich": 1,
+   "empfehlen": 0,
+   "euText": "EU-Datengrenze mit Ausnahmen",
+   "hinweis": "Microsoft-365-Lizenz kommt dazu",
+   "geprueft": "2026-12-25",
+   "url": "https://www.microsoft.com/de-de/copilot/pricing/business"
+  },
+  {
+   "id": "copilot-enterprise",
+   "tool": "Microsoft Copilot",
+   "tarif": "Enterprise",
+   "waehrung": "€",
+   "stufen": [
+    [
+     100000,
+     26,
+     26
+    ]
+   ],
+   "min": 1,
+   "multi": 0,
+   "eu": 1,
+   "ms": 1,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "EU-Datengrenze mit Ausnahmen",
+   "hinweis": "Microsoft-365-Lizenz kommt dazu, einzelne Agenten nach Verbrauch",
+   "geprueft": "2026-12-25",
+   "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
+   "vertrag": 1,
+   "verbrauch": 1
+  },
+  {
+   "id": "langdock-core",
+   "tool": "Langdock",
+   "tarif": "Core",
+   "waehrung": "€",
+   "stufen": [
+    [
+     50,
+     23.2,
+     29
+    ],
+    [
+     250,
+     19.2,
+     24
+    ],
+    [
+     550,
+     15.2,
+     19
+    ],
+    [
+     1000,
+     12.8,
+     16
+    ]
+   ],
+   "min": 1,
+   "multi": 1,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
+   "hinweis": "Modelle mehrerer Anbieter",
+   "geprueft": "2026-12-18",
+   "url": "https://langdock.com/de/pricing"
+  },
+  {
+   "id": "langdock-work",
+   "tool": "Langdock",
+   "tarif": "Work",
+   "waehrung": "€",
+   "stufen": [
+    [
+     50,
+     31.2,
+     39
+    ],
+    [
+     250,
+     25.8,
+     32.25
+    ],
+    [
+     550,
+     20.72,
+     25.9
+    ],
+    [
+     1000,
+     17.8,
+     22.25
+    ]
+   ],
+   "min": 1,
+   "multi": 1,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
+   "hinweis": "Wie Core, dazu mehr Kontrolle und Workflow-Läufe",
+   "geprueft": "2026-12-18",
+   "url": "https://langdock.com/de/pricing"
+  },
+  {
+   "waehrung": "€",
+   "min": 1,
+   "multi": 1,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "vertrag": 1,
+   "verbrauch": 1,
+   "id": "langdock-enterprise",
+   "tool": "Langdock",
+   "tarif": "Enterprise",
+   "stufen": [
+    [
+     100000,
+     0,
+     0
+    ]
+   ],
+   "individuell": 1,
+   "euText": "Daten in Deutschland, eigene Instanz möglich",
+   "hinweis": "Preis nur auf Anfrage, gedacht für sehr viele Personen",
+   "geprueft": "2026-12-31",
+   "url": "https://langdock.com/de/pricing"
+  },
+  {
+   "id": "claude",
+   "tool": "Claude",
+   "tarif": "Team Standard",
+   "waehrung": "$",
+   "stufen": [
+    [
+     150,
+     20,
+     25
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Speicherung in den USA",
+   "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
+   "geprueft": "2026-12-31",
+   "url": "https://claude.com/pricing"
+  },
+  {
+   "id": "claude-premium",
+   "tool": "Claude",
+   "tarif": "Team Premium",
+   "waehrung": "$",
+   "stufen": [
+    [
+     150,
+     100,
+     125
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "Speicherung in den USA",
+   "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
+   "geprueft": "2026-12-31",
+   "url": "https://claude.com/pricing"
+  },
+  {
+   "waehrung": "$",
+   "min": 20,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "vertrag": 1,
+   "verbrauch": 1,
+   "id": "claude-enterprise",
+   "tool": "Claude",
+   "tarif": "Enterprise",
+   "stufen": [
+    [
+     100000,
+     20,
+     20
+    ]
+   ],
+   "euText": "Speicherung in den USA",
+   "hinweis": "Platzgebühr ohne Nutzung, jeder Token kostet extra zum API-Preis",
+   "geprueft": "2026-12-31",
+   "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
+  },
+  {
+   "id": "gemini",
+   "tool": "Google Gemini",
+   "tarif": "Workspace Business Standard",
+   "waehrung": "€",
+   "stufen": [
+    [
+     300,
+     13.6,
+     16.2
+    ]
+   ],
+   "min": 1,
+   "multi": 0,
+   "eu": 0,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 0,
+   "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
+   "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
+   "geprueft": "2026-09-17",
+   "url": "https://workspace.google.com/intl/de/pricing"
+  },
+  {
+   "id": "vibe",
+   "tool": "Mistral Vibe",
+   "tarif": "Team",
+   "waehrung": "€",
+   "stufen": [
+    [
+     5000,
+     19.99,
+     24.99
+    ]
+   ],
+   "min": 2,
+   "multi": 0,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Daten standardmäßig in der EU",
+   "hinweis": "Ein Anbieter: Mistral. Training mit Ihren Daten in den Einstellungen abschalten",
+   "geprueft": "2026-12-08",
+   "url": "https://mistral.ai/pricing"
+  },
+  {
+   "id": "innogpt",
+   "tool": "innoGPT",
+   "tarif": "Business",
+   "waehrung": "€",
+   "stufen": [
+    [
+     1000,
+     22.92,
+     25
+    ]
+   ],
+   "min": 1,
+   "multi": 1,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
+   "hinweis": "Modelle mehrerer Anbieter",
+   "geprueft": "2026-09-17",
+   "url": "https://innogpt.de/preis"
+  },
+  {
+   "id": "meingpt",
+   "tool": "meinGPT",
+   "tarif": "mit 9 € Modellbudget",
+   "waehrung": "€",
+   "stufen": [
+    [
+     50,
+     27,
+     29
+    ]
+   ],
+   "min": 1,
+   "multi": 1,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 1,
+   "empfehlen": 1,
+   "euText": "Plattform in Deutschland, Region je nach Modell",
+   "hinweis": "Modelle mehrerer Anbieter",
+   "geprueft": "2026-09-17",
+   "url": "https://meingpt.com/preise"
   }
  ]
 }

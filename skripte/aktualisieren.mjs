@@ -65,6 +65,13 @@ if(D.seitenGeprueft!==heute){
         if(!treffer)D.hinweise.push(`${a.modell} (${name}): ${a.input}/${a.output} ${a.waehrung} nicht bestätigt, bitte ansehen: ${url}`);else a.bestaetigt=heute}
     });
     if(!ok)D.hinweise.push(`${name}: Seite nicht abrufbar, ${url}`)}
+  // Abos: Jahres- und Monatspreis müssen mit Währung auf der Preisseite stehen
+  const seiten=new Map();
+  for(const a of (D.abos||[]).filter(a=>!a.vertrag)){
+    if(!seiten.has(a.url)){let x='';await versuch(a.tool,async()=>{x=zahl(await hole(a.url)).replace(/&euro;/g,'€')});seiten.set(a.url,x)}
+    const x=seiten.get(a.url),da=p=>{const n=String(p).replace('.','\\.')+(Number.isInteger(p)?'(?:\\.00)?':'0?');return new RegExp(`(?<![\\d.])${n}\\s*(?:€|EUR|\\$)|(?:€|EUR|\\$)\\s*${n}(?![\\d.])`).test(x)};
+    if(x&&da(a.stufen[0][1])&&da(a.stufen[0][2]))a.bestaetigt=heute;
+    else console.log(`Abo nicht bestätigt: ${a.tool} ${a.tarif}${x?'':' (Seite leer)'}`)}
   D.seitenGeprueft=heute;geaendert=true}
 if(or&&mi&&ezb)D.geprueft=jetzt.toISOString();
 writeFileSync(DATEI,JSON.stringify(D,null,1)+'\n');
