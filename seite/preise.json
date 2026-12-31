@@ -1,8 +1,8 @@
 {
- "geprueft": "2026-12-31T17:36:18.574Z",
+ "geprueft": "2026-12-31T17:52:38.921Z",
  "kurs": 1.0585,
  "kursDatum": "2026-12-31",
- "seitenGeprueft": "",
+ "seitenGeprueft": "2026-12-31",
  "hinweise": [],
  "seiten": {
   "IONOS": "https://cloud.ionos.de/preise",
@@ -802,7 +802,8 @@
    "euText": "EU-Datengrenze mit Ausnahmen",
    "hinweis": "Microsoft-365-Lizenz kommt dazu",
    "geprueft": "2026-12-25",
-   "url": "https://www.microsoft.com/de-de/copilot/pricing/business"
+   "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
+   "bestaetigt": "2026-12-31"
   },
   {
    "id": "copilot-enterprise",
@@ -865,7 +866,8 @@
    "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
    "hinweis": "Modelle mehrerer Anbieter",
    "geprueft": "2026-12-18",
-   "url": "https://langdock.com/de/pricing"
+   "url": "https://langdock.com/de/pricing",
+   "bestaetigt": "2026-12-31"
   },
   {
    "id": "langdock-work",
@@ -903,7 +905,8 @@
    "euText": "Daten in Deutschland, die meisten Modelle in der EU einstellbar",
    "hinweis": "Wie Core, dazu mehr Kontrolle und Workflow-Läufe",
    "geprueft": "2026-12-18",
-   "url": "https://langdock.com/de/pricing"
+   "url": "https://langdock.com/de/pricing",
+   "bestaetigt": "2026-12-31"
   },
   {
    "waehrung": "€",
@@ -952,7 +955,8 @@
    "euText": "Speicherung in den USA",
    "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
    "geprueft": "2026-12-31",
-   "url": "https://claude.com/pricing"
+   "url": "https://claude.com/pricing",
+   "bestaetigt": "2026-12-31"
   },
   {
    "id": "claude-premium",
@@ -975,7 +979,8 @@
    "euText": "Speicherung in den USA",
    "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
    "geprueft": "2026-12-31",
-   "url": "https://claude.com/pricing"
+   "url": "https://claude.com/pricing",
+   "bestaetigt": "2026-12-31"
   },
   {
    "waehrung": "$",
