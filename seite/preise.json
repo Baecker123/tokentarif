@@ -730,7 +730,8 @@
    "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
    "hinweis": "Ein Anbieter: OpenAI",
    "geprueft": "2026-12-12",
-   "url": "https://chatgpt.com/de-DE/pricing/?type=business"
+   "url": "https://chatgpt.com/de-DE/pricing/?type=business",
+   "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team."
   },
   {
    "id": "chatgpt-premium",
@@ -753,7 +754,8 @@
    "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
    "hinweis": "Deutlich höhere Nutzungsgrenzen",
    "geprueft": "2026-12-12",
-   "url": "https://chatgpt.com/de-DE/pricing/?type=business"
+   "url": "https://chatgpt.com/de-DE/pricing/?type=business",
+   "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team."
   },
   {
    "waehrung": "$",
@@ -803,7 +805,8 @@
    "hinweis": "Microsoft-365-Lizenz kommt dazu",
    "geprueft": "2026-12-25",
    "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
-   "bestaetigt": "2026-12-31"
+   "bestaetigt": "2026-12-31",
+   "tipp": "Copilot kommt zur Microsoft-365-Lizenz dazu. Prüfen Sie, ob ein Paket aus beidem günstiger ist."
   },
   {
    "id": "copilot-enterprise",
@@ -851,7 +854,8 @@
    "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
    "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
    "geprueft": "2026-09-17",
-   "url": "https://workspace.google.com/intl/de/pricing"
+   "url": "https://workspace.google.com/intl/de/pricing",
+   "tipp": "In Workspace ist Gemini schon enthalten. Zahlen Sie daneben noch ein zweites KI-Abo?"
   },
   {
    "waehrung": "€",
@@ -874,7 +878,8 @@
    "vergleich": 1,
    "empfehlen": 1,
    "euText": "Beim Anbieter klären",
-   "hinweis": "Eigenständig ohne Workspace, ausgewählte Verbindungen zu anderen Programmen"
+   "hinweis": "Eigenständig ohne Workspace, ausgewählte Verbindungen zu anderen Programmen",
+   "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten."
   },
   {
    "waehrung": "€",
@@ -897,7 +902,8 @@
    "vergleich": 0,
    "empfehlen": 0,
    "euText": "Datenresidenz wählbar",
-   "hinweis": "Alle Verbindungen, eigene Agenten"
+   "hinweis": "Alle Verbindungen, eigene Agenten",
+   "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten."
   },
   {
    "id": "claude",
@@ -921,7 +927,8 @@
    "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
    "geprueft": "2026-12-31",
    "url": "https://claude.com/pricing",
-   "bestaetigt": "2026-12-31"
+   "bestaetigt": "2026-12-31",
+   "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs."
   },
   {
    "id": "claude-premium",
@@ -945,7 +952,8 @@
    "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
    "geprueft": "2026-12-31",
    "url": "https://claude.com/pricing",
-   "bestaetigt": "2026-12-31"
+   "bestaetigt": "2026-12-31",
+   "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs."
   },
   {
    "waehrung": "$",
@@ -1009,7 +1017,8 @@
    "hinweis": "Modelle mehrerer Anbieter",
    "geprueft": "2026-12-18",
    "url": "https://langdock.com/de/pricing",
-   "bestaetigt": "2026-12-31"
+   "bestaetigt": "2026-12-31",
+   "tipp": "Ab der 51. Lizenz wird jede weitere günstiger."
   },
   {
    "id": "langdock-work",
@@ -1048,7 +1057,8 @@
    "hinweis": "Wie Core, dazu mehr Kontrolle und Workflow-Läufe",
    "geprueft": "2026-12-18",
    "url": "https://langdock.com/de/pricing",
-   "bestaetigt": "2026-12-31"
+   "bestaetigt": "2026-12-31",
+   "tipp": "Ab der 51. Lizenz wird jede weitere günstiger."
   },
   {
    "waehrung": "€",
@@ -1097,7 +1107,8 @@
    "euText": "Daten standardmäßig in der EU",
    "hinweis": "Ein Anbieter: Mistral. Training mit Ihren Daten in den Einstellungen abschalten",
    "geprueft": "2026-12-08",
-   "url": "https://mistral.ai/pricing"
+   "url": "https://mistral.ai/pricing",
+   "tipp": "Mistral darf mit Ihren Daten trainieren, bis ein Admin das abschaltet."
   },
   {
    "id": "innogpt",
@@ -1120,7 +1131,8 @@
    "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
    "hinweis": "Modelle mehrerer Anbieter",
    "geprueft": "2026-09-17",
-   "url": "https://innogpt.de/preis"
+   "url": "https://innogpt.de/preis",
+   "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
   },
   {
    "id": "meingpt",
@@ -1143,7 +1155,8 @@
    "euText": "Plattform in Deutschland, Region je nach Modell",
    "hinweis": "Modelle mehrerer Anbieter",
    "geprueft": "2026-09-17",
-   "url": "https://meingpt.com/preise"
+   "url": "https://meingpt.com/preise",
+   "tipp": "9 € davon sind Modellbudget. Prüfen Sie, ob Ihr Team es ausschöpft."
   },
   {
    "id": "anderes",

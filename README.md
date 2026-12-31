@@ -1,4 +1,4 @@
-# Tokentarif
+# CostKoala
 
 Preisvergleich für KI-Modelle. Die Preise werden stündlich geprüft.
 

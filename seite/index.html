@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KI-Kostencheck für Firmen | Tokentarif</title>
+<title>CostKoala | Der KI-Kostencheck für Firmen</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Zahlt Ihre Firma zu viel für KI? Aktuelles Tool und Lizenzen eintragen, Jahreskosten, Sparpotenzial und passende Alternativen sofort sehen.">
 <style>
@@ -40,7 +41,7 @@ nav a:hover{background:var(--panel)}
 @media(max-width:900px){nav .opt{display:none}}@media(max-width:560px){header .in{gap:8px}nav a{padding:10px 8px;font-size:14px}nav .opt{display:none}}
 </style>
 <header><div class="in">
-<a class="logo" href="#rechner"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#ffd21f"/><rect x="5" y="14" width="4" height="7" fill="#0b0e16"/><rect x="11" y="9" width="4" height="12" fill="#0b0e16"/><rect x="17" y="5" width="4" height="16" fill="#2453e0"/></svg>Tokentarif</a>
+<a class="logo" href="#rechner"><img src="logo.svg" width="36" height="36" alt="">CostKoala</a>
 <nav aria-label="Bereiche"><a href="#rechner">Kostencheck</a><a class="opt" href="#warum">Warum hier?</a><a href="#teams">Abos</a><a class="opt" href="#vertraege">Firmenverträge</a><a href="#preise">Modelle</a><a class="opt" href="#fragen">So rechnen wir</a></nav>
 </div></header>
 
@@ -83,6 +84,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on);margin:0;display
 .win h2{font-size:clamp(26px,3vw,36px);margin-top:4px}
 .win b.big{font-size:clamp(44px,6vw,68px);margin:16px 0 2px}
 .win ul{list-style:none;margin:16px 0 0;padding:0}.win li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1.5px solid var(--on)}.win li b{white-space:normal;text-align:right;flex:none;max-width:52%}
+.win .tipp{margin-top:14px;font-size:15px}.win .btn{margin-top:16px;border-color:var(--on);background:var(--on);color:#fff}@media print{#frage{display:none}}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 #alts .n{grid-column:1/-1;font-size:14px;color:var(--soft)}
 .nurdruck{display:none}
@@ -94,13 +96,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on);margin:0;display
 <section class="hero" id="rechner" aria-label="Kostenrechner">
 <div class="form">
 <h1>Zahlt Ihre Firma zu viel für KI?</h1>
-<p>Drei Angaben, sofort ein klares Urteil. Ohne Anmeldung.</p>
+<p>CostKoala findet schlafende Lizenzen und zu teure Abos. Sofort und ohne Anmeldung.</p>
 <fieldset><legend>Was nutzen Sie heute?</legend><div class="tiles" id="tools"></div></fieldset>
 <div id="fteam">
 <fieldset id="ftarif"><legend>Welcher Tarif?</legend><div class="pills" id="tarif"></div></fieldset>
 <div class="three">
 <div><label class="lab" for="seats" id="seatlab">Lizenzen</label><input class="f num" id="seats" inputmode="numeric" autocomplete="off"></div>
-<div id="factive"><label class="lab" for="active">Davon genutzt</label><input class="f num" id="active" inputmode="numeric" autocomplete="off"></div>
+<div id="factive"><label class="lab" for="active">Davon genutzt</label><input class="f num" id="active" inputmode="numeric" autocomplete="off" placeholder="?"></div>
 <div><label class="lab" for="price">Preis je Lizenz</label><input class="f num" id="price" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div id="fverb" style="margin-top:14px"><label class="lab" for="verb">Verbrauch im Monat laut Rechnung, in Euro</label><input class="f num" id="verb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
@@ -131,7 +133,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on);margin:0;display
 <a class="peek" href="#ergebnis"><span id="peek"></span><span>Ansehen</span></a>
 </div>
 <div class="res" id="ergebnis" aria-live="polite">
-<p class="nurdruck"><b>KI-Kostencheck</b>, erstellt mit Tokentarif am <span id="druckdat"></span></p>
+<p class="nurdruck"><b>KI-Kostencheck</b>, erstellt mit CostKoala am <span id="druckdat"></span></p>
 <div id="rteam">
 <div class="win" id="urteil"></div>
 <div class="acts"><button class="btn" id="link" type="button">Link zum Teilen kopieren</button><button class="btn" id="pdf" type="button">Als PDF speichern</button></div>
@@ -178,7 +180,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--on);margin:0;display
 <h2>Warum nicht einfach eine KI fragen?</h2>
 <p class="lead">Für eine schnelle Frage reicht ein Chatbot. Wenn es um Firmengeld geht, brauchen Sie Zahlen, die jemand nachprüfen kann.</p>
 <div class="cmp">
-<div><span></span><span>Chatbot</span><span>Tokentarif</span></div>
+<div><span></span><span>Chatbot</span><span>CostKoala</span></div>
 <div><b>Aktuelle Preise</b><span class="ki">In einem <a href="https://conrad.studio/research/hidden-pricing-ai-answers">kleinen Test</a> vom Oktober 2026 enthielten 21 % der Antworten einen veralteten Preis.</span><span class="wir">Modellpreise werden stündlich geprüft. Bei jedem Abo steht das Prüfdatum.</span></div>
 <div><b>Ungenutzte Lizenzen</b><span class="ki">Kommen nur vor, wenn Sie danach fragen.</span><span class="wir">Werden immer mitgerechnet, denn dort steckt oft das meiste Geld.</span></div>
 <div><b>Rechenweg</b><span class="ki">Kann bei jeder Frage anders ausfallen.</span><span class="wir">Immer dieselbe Formel, unten offen erklärt.</span></div>
@@ -274,13 +276,13 @@ td b{font-weight:700}td .small{display:block}
 <section class="band" id="fragen"><div class="in">
 <h2>So rechnen wir</h2>
 <div class="qa">
-<div><h3>Wie entsteht das Urteil?</h3><p>Zuerst rechnen wir ungenutzte Lizenzen heraus. Einen Wechsel empfehlen wir nur, wenn er mindestens 15 % und 200 € im Jahr spart und Ihre Anforderungen erfüllt. Google Workspace und Copilot empfehlen wir nicht von selbst, weil daran Ihre Office-Umgebung hängt. Bei Firmenverträgen raten wir zum Nachverhandeln statt zum Wechsel.</p></div>
+<div><h3>Wie entsteht das Urteil?</h3><p>Zuerst rechnen wir ungenutzte Lizenzen heraus. Einen Wechsel empfehlen wir nur, wenn er mindestens 15 % und 200 € im Jahr spart und Ihre Anforderungen erfüllt. Google Workspace und Copilot empfehlen wir nicht von selbst, weil daran Ihre Office-Umgebung hängt. In der Liste der Alternativen stehen sie trotzdem, im Platz des Preisvergleichs zählen sie nicht mit. Bei Firmenverträgen raten wir zum Nachverhandeln statt zum Wechsel.</p></div>
 <div><h3>Was ist ein Token?</h3><p>KI rechnet in Wortstücken. Wir nehmen 1,6 Token je deutschem Wort an. Die genaue Zahl hängt vom Modell und vom Text ab, neuere Claude-Modelle brauchen laut Anthropic rund 30 % mehr als ältere.</p></div>
 <div><h3>Warum kostet Denken extra?</h3><p>Viele Modelle überlegen, bevor sie antworten. Diese Token sehen Sie oft nicht, bezahlen sie aber wie geschriebenen Text. Die Menge im Rechner ist eine Annahme, die Sie ändern können.</p></div>
 <div><h3>Woher kommen die Klassen?</h3><p>Aus dem Intelligence Index v5.1 von Artificial Analysis, Stand Ende Dezember 2026: Spitze ab 55 Punkten, Stark ab 40, Solide ab 30, darunter Einfach. Er misst die Modelle meist bei höchstem Denkaufwand und vor allem an schwierigen Aufgaben.</p></div>
 <div><h3>Reicht EU-Verarbeitung für die DSGVO?</h3><p>Nein. Sie brauchen auch einen Vertrag zur Auftragsverarbeitung und eine Rechtsgrundlage. Bei US-Anbietern mit EU-Region bleibt zudem ein US-Unternehmen beteiligt. Klären Sie das mit Ihrem Datenschutzbeauftragten.</p></div>
 <div><h3>Was bringt es, warten zu können?</h3><p>Viele Anbieter geben 50 % Rabatt, wenn das Ergebnis erst innerhalb von 24 Stunden da sein muss. DeepSeek halbiert den Preis außerhalb der Stoßzeiten. Wir rechnen den Rabatt nur ein, wo wir ihn belegt gefunden haben.</p></div>
-<div><h3>Verdient Tokentarif daran?</h3><p>Nein. Es gibt keine Provisionen und keine bezahlten Plätze. Sortiert wird nur nach Ihren Kosten. Sollte sich das ändern, steht es an dieser Stelle.</p></div>
+<div><h3>Verdient CostKoala daran?</h3><p>Nein. Es gibt keine Provisionen und keine bezahlten Plätze. Sortiert wird nur nach Ihren Kosten. Sollte sich das ändern, steht es an dieser Stelle.</p></div>
 </div>
 <h3 style="margin-top:48px">Preisquellen</h3><p class="small" id="age"></p>
 <ul class="src" id="src"></ul>
@@ -292,7 +294,7 @@ footer{background:#0b0e16;color:#e8ecf5;padding-block:36px}
 footer .in{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:15px}
 footer p{max-width:62ch}
 </style>
-<footer><div class="in"><p><b>Tokentarif</b><br>Alle Angaben ohne Gewähr. Verbindlich ist immer der Preis auf der Seite des Anbieters.</p><p>Impressum: noch zu ergänzen<br>Datenschutz: noch zu ergänzen</p></div></footer>
+<footer><div class="in"><p><b>CostKoala</b><br>Alle Angaben ohne Gewähr. Verbindlich ist immer der Preis auf der Seite des Anbieters.</p><p>Impressum: noch zu ergänzen<br>Datenschutz: noch zu ergänzen</p></div></footer>
 
 <script>
 (async()=>{
@@ -441,27 +443,30 @@ const abo=()=>A.find(a=>a.id===S.abo)||A[0],api=()=>S.tool===TOOLS.length-2,neu=
 function liste(a,n){let v=0,p=0;for(const [bis,j,m] of a.stufen){const k=Math.min(n,bis)-v;if(k<=0)break;p+=k*(S.bill?m:j);v+=k}const l=a.stufen.at(-1);if(n>v)p+=(n-v)*(S.bill?l[2]:l[1]);return toE(p,a.waehrung)*12}
 const verb=()=>abo().verbrauch?S.verb*12:0,heute=n=>S.preis?S.preis*n*12:liste(abo(),n),maxi=a=>a.stufen.at(-1)[0];
 function check(){
-  const a=abo(),n=S.users,ak=neu()?n:Math.min(S.aktiv,n),frei=n-ak,vt=!neu()&&a.vertrag,h=neu()?0:heute(n)+verb(),nach=neu()?0:heute(Math.max(ak,a.min))+verb(),kurz=h-nach;
+  const a=abo(),n=S.users,weiss=!neu()&&S.fest,ak=weiss?Math.min(S.aktiv,n):n,frei=n-ak,vt=!neu()&&a.vertrag,h=neu()?0:heute(n)+verb(),nach=neu()?0:heute(Math.max(ak,a.min))+verb(),kurz=h-nach;
   const fehlt=x=>NEED.filter(([k])=>S[k]&&!x[k==='eud'?'eu':k]).map(k=>k[1]),V=A.filter(x=>x.vergleich&&(neu()||x.id!==a.id));
   const passt=V.filter(x=>!fehlt(x).length&&ak<=maxi(x)).map(x=>({x,c:liste(x,Math.max(ak,x.min))})).sort((p,q)=>p.c-q.c);
   const t=passt.find(p=>p.x.empfehlen||S.ms&&p.x.ms),spar=t?nach-t.c:0,gut=!neu()&&spar>=Math.max(200,nach*.15),lohnt=gut&&!vt,sum=kurz+(lohnt?spar:0);
+  const jz=!neu()&&S.bill&&!vt&&!S.preis?nach-(()=>{S.bill=0;const v=heute(Math.max(ak,a.min))+verb();S.bill=1;return v})():0;
+  const direkt=passt.filter(p=>p.x.empfehlen||S.ms&&p.x.ms),platz=direkt.filter(p=>p.c<nach-1).length+1,erste=direkt[0];
   const N=x=>(x.tool+' '+x.tarif).trim(),lz=frei===1?'1 Lizenz':n0.format(frei)+' Lizenzen';
   const li=(k,v)=>`<li><span>${k}</span><b class="num">${v}</b></li>`;let u,b,z,e='';
   if(neu()){const w=passt.find(p=>p.x.empfehlen)||passt[0];u=w?`Günstigster passender Einstieg: ${N(w.x)}`:'Kein Abo erfüllt alle Anforderungen';b=w?jahr(w.c):'';z=w?`im Jahr für ${n0.format(n)} Personen. ${w.x.hinweis}.`:'Nehmen Sie eine Anforderung heraus.'}
   else if(a.individuell&&!S.preis){u=vt?'Tragen Sie Ihren Vertragspreis ein':'Tragen Sie Ihren Preis je Lizenz ein';b='';z=(vt?`${N(a)} hat keinen öffentlichen Preis. `:'')+'Er steht auf Ihrer Rechnung oder im Vertrag.'}
   else{
     if(vt)u=(frei&&kurz>0?`${lz} abgeben`:'')+(gut?(frei&&kurz>0?' und nachverhandeln':'Nachverhandeln lohnt sich'):'')||'Ihr Vertrag passt';else u=frei&&kurz>0?(lohnt?`${lz} kündigen und ${N(t.x)} testen`:`Behalten, aber ${lz} kündigen`):lohnt?`${N(t.x)} testen`:'Passt so, bleiben Sie dabei';
-    b=sum>0.5?jahr(sum):jahr(h);z=sum>0.5?`weniger im Jahr, das sind ${Math.round(sum/h*100)}\u00a0% Ihrer KI-Kosten.`:'im Jahr. '+(gut?'Vergleichbare Abos kosten deutlich weniger, enthalten aber oft weniger Kontrolle und Sicherheit.':'Kein passendes Abo ist deutlich günstiger.');
-    e=`<ul>${li(`Heute mit ${N(a)}`,jahr(h)+' im Jahr')}${verb()?li('Davon Verbrauch',jahr(verb())):''}${kurz>0?li(`${lz} ohne Nutzung`,'−'+jahr(kurz)):''}${vt&&gut?li(`Abstand zu ${N(t.x)}`,jahr(spar)):''}${lohnt?li(`Wechsel zu ${N(t.x)}`,'−'+jahr(spar)):''}${sum>.5?li('Danach',jahr(h-sum)+' im Jahr'):''}${li('Echter Preis je aktiver Person',eur(h/12/Math.max(1,ak))+' im Monat')}</ul>`}
-  $('urteil').innerHTML=`<p>${neu()?'Unser Vorschlag':'Unser Urteil'}${S.bsp?' für dieses Beispiel':''}</p><h2>${u}</h2>${b?`<b class="big num">${b}</b>`:''}<p>${z}</p>${e}`;
+    if(!(kurz>0)&&!lohnt&&!vt){u=jz>.5?'Auf jährliche Zahlung umstellen':!direkt.length?'Kein anderes Abo erfüllt alle Anforderungen':platz===1?'Günstigstes vergleichbares Abo':spar>=nach*.05?'Etwas teurer als nötig, ein Wechsel lohnt kaum':'Fairer Preis, bleiben Sie dabei'}
+    b=sum>0.5?jahr(sum):jz>.5?jahr(jz):jahr(h);z=sum>0.5?`weniger im Jahr, das sind ${Math.round(sum/h*100)}\u00a0% Ihrer KI-Kosten.`:jz>.5?'weniger im Jahr bei gleicher Leistung, dafür mit längerer Bindung.':`im Jahr für ${n0.format(n)} ${n===1?'Lizenz':'Lizenzen'} ${N(a)}. `+(gut?'Vergleichbare Abos kosten deutlich weniger, enthalten aber oft weniger Kontrolle und Sicherheit.':'');
+    e=`<ul>${sum>.5||jz>.5||vt?li(`Heute mit ${N(a)}`,jahr(h)+' im Jahr'):''}${verb()?li('Davon Verbrauch',jahr(verb())):''}${kurz>0?li(`${lz} ohne Nutzung`,'−'+jahr(kurz)):''}${vt&&gut?li(`Abstand zu ${N(t.x)}`,jahr(spar)):''}${lohnt?li(`Wechsel zu ${N(t.x)}`,'−'+jahr(spar)):''}${sum>.5?li('Danach',jahr(h-sum)+' im Jahr'):''}${weiss?li('Echter Preis je aktiver Person',eur(h/12/Math.max(1,ak))+' im Monat'):li('Jede ungenutzte Lizenz kostet Sie',jahr(n>a.min?h-heute(n-1)-verb():h/n)+' im Jahr')}${jz>.5?li('Jährlich statt monatlich zahlen','−'+jahr(jz)):''}${direkt.length&&!vt?li('Platz im Preisvergleich',`${platz} von ${direkt.length+1}`):''}${!lohnt&&!vt&&erste&&nach-erste.c>1?li(`Günstigstes vergleichbares: ${N(erste.x)}`,'−'+jahr(nach-erste.c)):''}</ul>`}
+  $('urteil').innerHTML=`<p>${neu()?'Unser Vorschlag':'Unser Urteil'}${S.bsp?' für dieses Beispiel':''}</p><h2>${u}</h2>${b?`<b class="big num">${b}</b>`:''}<p>${z}</p>${e}${!neu()&&a.tipp?`<p class="tipp"><b>Gut zu wissen:</b> ${a.tipp}</p>`:''}${!neu()&&!weiss&&!(a.individuell&&!S.preis)?'<button class="btn" type="button" id="frage">Wie viele nutzen es wirklich? Eintragen</button>':''}`;if($('frage'))$('frage').onclick=()=>$('active').focus();
   const leer=a.individuell&&!S.preis,alle=(neu()||leer?[]:[{x:a,c:nach,ref:1}]).concat(passt),L=S.mehr?alle:alle.slice(0,5),mx=Math.max(1,...L.map(l=>l.c));
-  $('alth').textContent=neu()?`Passende Abos für ${n0.format(n)} Personen`:`Alternativen für ${n0.format(ak)} aktive ${ak===1?'Person':'Personen'}, im Jahr`;
+  $('alth').textContent=neu()?`Passende Abos für ${n0.format(n)} Personen`:`Alternativen für ${n0.format(ak)} ${weiss?'aktive ':''}${ak===1?'Person':'Personen'}, im Jahr`;
   $('alts').innerHTML=L.map(({x,c,ref})=>{const d=Math.round(c-nach);return row(ref?N(x):`<a href="${x.url}">${N(x)}</a>`,ref?(vt?'Ihr Vertrag heute':'Ihr Abo heute'):neu()||leer?`${eur(c/12/Math.max(1,ak))} je Person im Monat`:d<0?`${jahr(-d)} weniger`:d?`${jahr(d)} mehr`:'gleich teuer',c,mx,ref?'ref':'',ref?'':`<span class="n">${x.hinweis}. Preis geprüft am ${tag(x.bestaetigt||x.geprueft)}.</span>`)}).join('');
   $('mehr').hidden=alle.length<=5;$('mehr').textContent=S.mehr?'Weniger anzeigen':`${alle.length-5} weitere anzeigen`;
   const raus=V.filter(x=>fehlt(x).length),gross=V.filter(x=>!fehlt(x).length&&ak>maxi(x));
   $('weg').textContent=(vt?'Diese Abos haben Nutzungsgrenzen und oft weniger Kontrolle als ein Firmenvertrag. Nutzen Sie die Preise als Argument in der Verhandlung. ':'')+(raus.length?`Ausgeblendet, weil eine Anforderung fehlt: ${[...new Set(raus.map(x=>x.tool))].join(', ')}. `:'')+(gross.length?`Listenpreis gilt nicht für so viele Personen: ${gross.map(x=>x.tool).join(', ')}.`:'');
-  $('hint').textContent=neu()?'':vt?(a.geschaetzt&&!S.preis?'60 $ ist ein berichteter Richtwert, OpenAI nennt keinen Preis. Tragen Sie Ihren Vertragspreis ein.':a.verbrauch&&!S.verb?'Kommt bei Ihnen Verbrauch dazu? Der Betrag steht auf der Monatsrechnung.':''):S.bsp?'Beispielwerte. Tragen Sie Ihre eigenen Zahlen ein.':ak===n&&n>1?'Tipp: Wie viele nutzen das Tool wirklich? Das steht meist in der Nutzungsübersicht der Verwaltung.':n>maxi(a)?'Ab dieser Größe gibt es meist individuelle Preise. Tragen Sie Ihren Preis ein.':'';
-  return b?`${sum>.5?'Sparpotenzial ':''}${b} im Jahr`:'Kein Treffer';
+  $('hint').textContent=neu()?'':vt?(a.geschaetzt&&!S.preis?'60 $ ist ein berichteter Richtwert, OpenAI nennt keinen Preis. Tragen Sie Ihren Vertragspreis ein.':a.verbrauch&&!S.verb?'Kommt bei Ihnen Verbrauch dazu? Der Betrag steht auf der Monatsrechnung.':''):S.bsp?'20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.':!weiss?'Die aktive Nutzung steht meist in der Verwaltung Ihres Tools.':n>maxi(a)?'Ab dieser Größe gibt es meist individuelle Preise. Tragen Sie Ihren Preis ein.':'';
+  return b?`${sum>.5||jz>.5?'Sparpotenzial ':'Heute '}${b} im Jahr`:'Kein Treffer';
 }
 function abotab(){[...$('art').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.art));$('abotb').innerHTML=A.filter(a=>a.url&&(!S.art||(S.art===2)===!!a.vertrag)).map(a=>{const [,j,m]=a.stufen[0],w=a.waehrung;return`<tr><td class="name"><b><a href="${a.url}">${a.tool}</a></b><span class="small">${a.tarif}</span></td><td class="r num">${a.individuell?'auf Anfrage':(a.geschaetzt?'ca. ':'')+eur(toE(j,w))}${a.verbrauch&&!a.individuell?'<span class="small">plus Verbrauch</span>':''}</td><td class="r num">${a.vertrag?'nur Jahr':eur(toE(m,w))}</td><td>ab ${a.min}${a.vertrag?', Vertrag':`, Liste bis ${n0.format(maxi(a))}`}${a.stufen.length>1?'<span class="small">wird ab 51 Lizenzen billiger</span>':''}</td><td>${a.multi?'Mehrere Anbieter':'Ein Anbieter'}</td><td>${a.euText}</td><td class="num">${tag(a.bestaetigt||a.geprueft)}</td></tr>`}).join('')}
 const r2q=x=>{const v=10**(1+x/20),e=10**(Math.floor(Math.log10(v))-1);return Math.round(v/e)*e},q2r=v=>Math.round((Math.log10(Math.max(10,v))-1)*20);
@@ -469,7 +474,7 @@ const act=()=>document.activeElement;
 const setv=(id,v)=>{if(act()!==$(id))$(id).value=v};
 function draw(){
   setv('qty',n0.format(S.qty));setv('qtyr',q2r(S.qty));setv('win',n0.format(S.win));setv('wout',n0.format(S.wout));
-  $('think').value=S.think;$('ref').value=S.ref;setv('q',S.q);$('tc').value=S.tc;$('te').value=S.te;$('cur').value=S.cur;setv('seats',n0.format(S.users));setv('active',n0.format(Math.min(S.aktiv,S.users)));$('fverb').hidden=neu()||!abo()?.verbrauch;setv('verb',S.verb?n0.format(S.verb):'');setv('rabatt',S.rabatt||'');setv('abnahme',S.abnahme?n0.format(S.abnahme):'');setv('price',(S.preis||(A.length?liste(abo(),S.users)/12/S.users:0)).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}));
+  $('think').value=S.think;$('ref').value=S.ref;setv('q',S.q);$('tc').value=S.tc;$('te').value=S.te;$('cur').value=S.cur;setv('seats',n0.format(S.users));setv('active',S.fest?n0.format(Math.min(S.aktiv,S.users)):'');$('fverb').hidden=neu()||!abo()?.verbrauch;setv('verb',S.verb?n0.format(S.verb):'');setv('rabatt',S.rabatt||'');setv('abnahme',S.abnahme?n0.format(S.abnahme):'');setv('price',(S.preis||(A.length?liste(abo(),S.users)/12/S.users:0)).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}));
   press('tasks',S.task);press('cls',S.k-1);press('eu',S.eu);press('flex',S.flex);press('bill',S.bill);
   const ap=api(),TT=A.filter(a=>a.tool===TOOLS[S.tool]);
   press('tools',S.tool);$('fteam').hidden=$('rteam').hidden=ap;$('fapi').hidden=$('rapi').hidden=$('hebel').hidden=!ap;
@@ -477,7 +482,7 @@ function draw(){
   if(!$('ftarif').hidden){$('tarif').innerHTML=TT.map(a=>`<button type="button" id="t-${a.id}" aria-pressed="${a.id===S.abo}">${a.tarif}</button>`).join('');TT.forEach(a=>$('t-'+a.id).onclick=()=>{S.abo=a.id;S.preis=S.verb=0;draw();$('t-'+a.id).focus()})}
   NEED.forEach(([k],i)=>$('needs').children[i].setAttribute('aria-pressed',!!S[k]));
   levers(calc());table();abotab();if(!ap&&A.length)$('peek').textContent=check();
-  try{localStorage.setItem('tokentarif3',JSON.stringify(S))}catch{}
+  try{localStorage.setItem('costkoala1',JSON.stringify(S))}catch{}
 }
 pills('tools',TOOLS,'tool');[...$('tools').children].forEach((b,i)=>b.onclick=()=>{
   S.tool=i;const a=A.find(a=>a.tool===TOOLS[i]);if(a){S.abo=a.id;for(const [k] of NEED)S[k]=a[k==='eud'?'eu':k]}S.preis=S.verb=0;draw()});
@@ -489,7 +494,7 @@ pills('tasks',T.map(t=>t[0]),'task');pills('cls',['Einfach','Solide','Stark','Sp
 $('ref').innerHTML=O.map(o=>`<option value="${o.id}">${o.m} (${o.p})</option>`).join('');
 const num=(id,key,min,max)=>{$(id).addEventListener('input',e=>{const v=Math.min(max,parse(e.target.value));if(!v&&key!=='win')return;S[key]=Math.max(min,v);if(key!=='users')S.task=-1;draw()});$(id).addEventListener('blur',()=>{$(id).value=n0.format(S[key])})};
 num('qty','qty',1,1e8);num('win','win',0,60000);num('wout','wout',1,20000);const zahlen=(id,f)=>$(id).addEventListener('input',e=>{const v=parse(e.target.value);if(v||id==='active'){S.bsp=0;f(Math.min(100000,v));draw()}});
-zahlen('seats',v=>{S.users=v;S.aktiv=S.fest?Math.min(S.aktiv,v):v});zahlen('active',v=>{S.aktiv=Math.min(v,S.users);S.fest=1});
+zahlen('seats',v=>{S.users=v;S.aktiv=S.fest?Math.min(S.aktiv,v):v});$('active').addEventListener('input',e=>{const t=e.target.value.trim();S.fest=t?1:0;S.aktiv=t?Math.min(parse(t),S.users):S.users;S.bsp=0;draw()});
 $('price').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(/\./g,'').replace(',','.'));S.preis=v>0&&v<2000?v:0;S.bsp=0;draw()});
 const euroZahl=t=>parseFloat(t.replace(/\./g,'').replace(',','.'))||0;
 $('verb').addEventListener('input',e=>{S.verb=Math.min(1e7,Math.max(0,euroZahl(e.target.value)));S.bsp=0;draw()});
@@ -497,7 +502,7 @@ $('rabatt').addEventListener('input',e=>{S.rabatt=Math.min(90,Math.max(0,euroZah
 $('abnahme').addEventListener('input',e=>{S.abnahme=Math.min(1e8,Math.max(0,euroZahl(e.target.value)));draw()});
 for(const i of['seats','active','price','verb','rabatt','abnahme'])$(i).addEventListener('blur',()=>setTimeout(draw));
 const kurz=(b,t,z)=>{b.textContent=t;setTimeout(()=>b.textContent=z,1800)};
-$('link').onclick=async()=>{const q=new URLSearchParams({a:neu()?'neu':S.abo,l:S.users,n:S.aktiv,b:S.bill,f:NEED.map(([k])=>S[k]?1:0).join('')});if(S.preis)q.set('p',S.preis);if(verb())q.set('v',S.verb);
+$('link').onclick=async()=>{const q=new URLSearchParams({a:neu()?'neu':S.abo,l:S.users,b:S.bill,f:NEED.map(([k])=>S[k]?1:0).join('')});if(S.fest)q.set('n',S.aktiv);if(S.preis)q.set('p',S.preis);if(verb())q.set('v',S.verb);
   try{await navigator.clipboard.writeText(location.origin+location.pathname+'?'+q);kurz($('link'),'Link kopiert','Link zum Teilen kopieren')}catch{kurz($('link'),'Kopieren nicht möglich','Link zum Teilen kopieren')}};
 $('pdf').onclick=()=>window.print();$('druckdat').textContent=now.toLocaleDateString('de-AT');
 $('qtyr').oninput=e=>{S.qty=r2q(+e.target.value);S.task=-1;draw()};
@@ -513,8 +518,8 @@ const alt=(now-new Date(live?.geprueft||'2026-12-31T17:00Z'))/36e5;
 $('age').textContent=(live?`Zuletzt geprüft am ${dat(live.geprueft)} um ${new Date(live.geprueft).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Vienna'})} Uhr. Hoster und Abos prüfen wir einmal am Tag, soweit ihre Preisseiten automatisch lesbar sind.`:'Abgerufen am 31.12.2026.')+(alt>48?' Die Aktualisierung ist überfällig, einzelne Preise können überholt sein.':'');
 $('src').innerHTML=Object.entries(P).map(([n,p])=>`<li><a href="${p.u}">${n}</a>${p.s?' (Zweitquelle)':''}</li>`).join('')+'<li><a href="https://artificialanalysis.ai/models">Artificial Analysis (Klassen)</a></li><li><a href="https://agileelk.com/wissen/ki-modelle-eu-hosting-preise/">Agile Elk (EU-Angebote)</a></li>';
 const merge=o=>{if(o&&typeof o==='object')for(const k in D)if(typeof o[k]===typeof D[k])S[k]=o[k];if(!O[S.ref])S.ref=1;if(!A.some(a=>a.id===S.abo))S.abo='chatgpt';if(!TOOLS[S.tool])S.tool=0};
-const geteilt=()=>{const q=new URLSearchParams(location.search),a=q.get('a');if(!a)return;const x=A.find(y=>y.id===a),z=(k,m)=>Math.min(m,Math.max(0,+q.get(k)||0));if(!x&&a!=='neu')return;S.tool=x?TOOLS.indexOf(x.tool):TOOLS.length-1;if(x)S.abo=x.id;S.users=Math.floor(z('l',100000))||1;S.aktiv=Math.floor(z('n',S.users));S.bill=z('b',1)?1:0;S.preis=z('p',2000);S.verb=z('v',1e7);S.fest=1;S.bsp=0;NEED.forEach(([k],i)=>S[k]=+(q.get('f')?.[i]==='1'))};
-const start=d=>{try{merge(JSON.parse(localStorage.getItem('tokentarif3')))}catch{}merge(d);geteilt();draw()};
+const geteilt=()=>{const q=new URLSearchParams(location.search),a=q.get('a');if(!a)return;const x=A.find(y=>y.id===a),z=(k,m)=>Math.min(m,Math.max(0,+q.get(k)||0));if(!x&&a!=='neu')return;S.tool=x?TOOLS.indexOf(x.tool):TOOLS.length-1;if(x)S.abo=x.id;S.users=Math.floor(z('l',100000))||1;S.aktiv=Math.floor(z('n',S.users));S.bill=z('b',1)?1:0;S.preis=z('p',2000);S.verb=z('v',1e7);S.fest=q.has('n')?1:0;S.bsp=0;NEED.forEach(([k],i)=>S[k]=+(q.get('f')?.[i]==='1'))};
+const start=d=>{try{merge(JSON.parse(localStorage.getItem('costkoala1')))}catch{}merge(d);geteilt();draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data??{});
 })();
