@@ -2,7 +2,7 @@
  "geprueft": "2026-12-31T17:34:46.634Z",
  "kurs": 1.0585,
  "kursDatum": "2026-12-31",
- "seitenGeprueft": "2026-12-31",
+ "seitenGeprueft": "",
  "hinweise": [
   "DeepSeek V4.1 Flash (DeepSeek): 0.3/1.2 $ nicht bestätigt, bitte ansehen: https://api-docs.deepseek.com/quick_start/pricing.md"
  ],
@@ -172,8 +172,8 @@
   {
    "modell": "Gemini 3.8 Flash",
    "anbieter": "Google",
-   "input": 0.825,
-   "output": 4.125,
+   "input": 0.75,
+   "output": 3.75,
    "waehrung": "$",
    "klasse": 2,
    "geschaetzt": 1,
@@ -186,8 +186,7 @@
     "datum": "2027-01-01",
     "input": 1.5,
     "output": 7.5
-   },
-   "geaendert": "2026-12-31"
+   }
   },
   {
    "modell": "Gemini 3.5 Flash-Lite",
@@ -268,11 +267,9 @@
    "rabattEu": 0,
    "denkt": 1,
    "namen": [
-    "deepseek-v4.1-flash",
-    "DeepSeek V4.1 Flash",
-    "DeepSeek-V4.1-Flash",
-    "deepseek-flash"
-   ]
+    "cache miss"
+   ],
+   "fenster": 700
   },
   {
    "modell": "Grok 4.7",

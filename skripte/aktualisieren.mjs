@@ -35,7 +35,13 @@ const or=await versuch('OpenRouter',async()=>{
   if(alle.size<20)throw Error('zu wenige Modelle');
   for(const a of D.angebote.filter(a=>a.openrouter)){
     const m=alle.get(a.openrouter);if(!m){meldung.push(`${a.modell}: Kennung ${a.openrouter} bei OpenRouter nicht gefunden`);continue}
-    setze(a,m.pricing.prompt*1e6,m.pricing.completion*1e6,'OpenRouter')}
+    const i=m.pricing.prompt*1e6,o=m.pricing.completion*1e6,fast=(x,y)=>Math.abs(x/y-1)<.005;
+    // OpenRouter nennt manchmal den Regionalpreis (+10 %). Gibt es den Grundpreis dort noch, bleibt er stehen.
+    if(fast(i,a.input*1.1)&&fast(o,a.output*1.1)){
+      const e=JSON.parse(await hole(`https://openrouter.ai/api/v1/models/${a.openrouter}/endpoints`)).data.endpoints;
+      if(e.some(x=>fast(x.pricing.prompt*1e6,a.input)&&fast(x.pricing.completion*1e6,a.output))){console.log(`${a.modell}: Regionalpreis übergangen`);continue}
+    }
+    setze(a,i,o,'OpenRouter')}
 });
 // 4. Mistral: Europreise aus der offiziellen Preisliste
 const mi=await versuch('Mistral',async()=>{
@@ -54,7 +60,7 @@ if(D.seitenGeprueft!==heute){
       const t=zahl(await hole(url)),kl=t.toLowerCase();
       for(const a of D.angebote.filter(a=>a.anbieter===name)){
         const treffer=(a.namen||[a.modell]).some(n=>{for(let p=-1;(p=kl.indexOf(n.toLowerCase(),p+1))>=0;){
-          const z=[...t.slice(p+n.length,p+n.length+350).matchAll(/\d+\.\d+/g)].map(m=>+m[0]),i=z.findIndex(x=>gleich(x,a.input));
+          const z=[...t.slice(p+n.length,p+n.length+(a.fenster||350)).matchAll(/\d+\.\d+/g)].map(m=>+m[0]),i=z.findIndex(x=>gleich(x,a.input));
           if(i>=0&&z.slice(i+1).some(x=>gleich(x,a.output)))return true}return false});
         if(!treffer)D.hinweise.push(`${a.modell} (${name}): ${a.input}/${a.output} ${a.waehrung} nicht bestätigt, bitte ansehen: ${url}`);else a.bestaetigt=heute}
     });
