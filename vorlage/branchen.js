@@ -1,5 +1,7 @@
 // Branchen mit typischen Aufgaben. Wird vom KI-Finder und beim Bauen der Seiten benutzt.
 // Aufgabe: [Kürzel, Titel, Nutzen, Textvorlage, Art, vorausgewählt]. Art: '' normal, 'b' Besprechung, 't' durchsucht gespeicherte Firmendateien, 'g' enthält geschützte Daten, 's' braucht Spezialsoftware
+// h = 'selten', wenn die Branche KI meist nur ab und zu braucht
+// tipp = Hinweis nur für diese Branche, steht unter der Empfehlung
 // d = üblicher Datenschutzbedarf, g = 1 bei gesetzlicher Schweigepflicht, wer = wessen Daten
 export const BRANCHEN=[
 {id:'handwerk',name:'Handwerk & Bau',fuer:'Handwerk und Bau',koala:'helm',farbe:'#ffe47a',d:'kunden',wer:'Kundendaten',tasks:[
@@ -142,6 +144,37 @@ export const BRANCHEN=[
 ['onboarding','Einschulung planen','Die ersten Wochen gut vorbereiten.','Erstell einen Einschulungsplan für [Beruf] für die ersten vier Wochen: Ziele, Ansprechpartner, Aufgaben je Woche.','',0],
 ['zeugnis','Arbeitszeugnisse entwerfen','Formulierungen aus Stichworten.','Schreib aus diesen Stichworten einen Entwurf für ein Arbeitszeugnis. Mit Platzhalter statt Name: [Stichworte einfügen]','',0],
 ['auswahl','Bewerbungen vorsortieren','Bewerber automatisch bewerten.','','s',0]]},
+{id:'pflege',name:'Pflege & Betreuung',fuer:'Pflegedienste und Pflegeheime',koala:'herz',farbe:'#ffe9e0',d:'heikel',g:1,wer:'Pflegedaten',tasks:[
+['info','Infos für Angehörige','Hausregeln, Aushänge und Briefe in einfacher Sprache.','Schreib diesen Text für Angehörige in einfacher Sprache um. Höchstens 150 Wörter, freundlich und klar: [Text ohne Namen einfügen]','',1],
+['uebersetzen','Für das Team übersetzen','Dienstanweisungen in der Sprache Ihrer Mitarbeiter.','Übersetz diese Dienstanweisung in einfache Sprache und ins [Sprache]. Fachwörter bleiben zusätzlich auf Deutsch stehen: [Text einfügen]','',1],
+['einschulung','Einschulung und Checklisten','Neue Kräfte und Aushilfen schneller einarbeiten.','Mach aus diesen Stichworten eine Checkliste für den ersten Dienst einer neuen Pflegekraft: [Stichworte einfügen]','',1],
+['aktivitaet','Aktivitäten planen','Ideen für Gruppen, Feste und Gedächtnisübungen.','Schlag fünf Aktivitäten für eine Gruppe älterer Menschen vor, zwei davon im Sitzen. Je 30 Minuten, mit Material und Ablauf.','',0],
+['stelle','Pflegekräfte finden','Ehrliche Stellenanzeigen, die auffallen.','Schreib eine Stellenanzeige für eine Pflegekraft in [Ort]. Nenn Dienstzeiten, Team und Gehalt klar, ohne Floskeln: [Angaben einfügen]','',0],
+['doku','Pflegedokumentation','Gesprochenes wird zum Eintrag in der Akte.','','s',0],
+['dienstplan','Dienst- und Tourenplan','Pläne automatisch erstellen.','','s',0]]},
+{id:'verwaltung',name:'Gemeinde & Verwaltung',fuer:'Gemeinden und Behörden',koala:'stempel',farbe:'#dbe7ff',d:'kunden',wer:'Bürgerdaten',tasks:[
+['klar','Schreiben verständlich machen','Aus Amtsdeutsch wird klare Sprache.','Schreib diesen Text in klarer, einfacher Sprache um. Rechtsgrundlagen, Fristen und Beträge bleiben unverändert: [Text ohne Namen einfügen]','',1],
+['mail','Bürgeranfragen beantworten','Freundliche Antworten mit allen nötigen Unterlagen.','Beantworte diese Anfrage freundlich und kurz. Nenn die nötigen Unterlagen als Liste und markiere, was wir noch prüfen müssen: [Anfrage ohne Namen einfügen]','',1],
+['zeitung','Gemeindezeitung und Aushänge','Kurze Meldungen für Zeitung, Website und App.','Mach aus diesen Stichworten eine Meldung mit 100 Wörtern für die Gemeindezeitung und eine Kurzfassung für die App: [Stichworte einfügen]','',1],
+['protokoll','Sitzungen zusammenfassen','Beschlüsse und Aufgaben aus der Mitschrift.','Fasse diese öffentliche Sitzung zusammen: Tagesordnung, Beschlüsse, Abstimmung, offene Punkte. Erfinde nichts: [Mitschrift einfügen]','b',0],
+['foerder','Förderungen prüfen','Bedingungen und Fristen aus Richtlinien ziehen.','Lies diese Förderrichtlinie. Nenn Fördersatz, Fristen, Nachweise und Ausschlussgründe, jeweils mit Seite: [Datei anhängen]','',0],
+['akten','Eigene Unterlagen durchsuchen','Antworten aus Verordnungen und Beschlüssen.','Welche Regeln gelten laut diesen Unterlagen für [Thema]? Nenn jeweils Dokument und Seite: [Datei anhängen]','t',0],
+['chat','Auskunft auf der Website','Ein Chatbot beantwortet Fragen rund um die Uhr.','','s',0]]},
+{id:'verein',name:'Verein & Soziales',fuer:'Vereine und soziale Organisationen',koala:'pokal',farbe:'#ffe47a',d:'kunden',h:'selten',wer:'Mitgliederdaten',tipp:'<b>Gemeinnützig?</b> Dann bekommen Sie Google Workspace samt Gemini gratis und bei ChatGPT und Claude bis zu 75 % Rabatt. Dafür müssen Sie Ihre Gemeinnützigkeit nachweisen. Prüfen Sie das zuerst.',tasks:[
+['einladung','Einladungen und Rundmails','Feste, Sitzungen und Termine ankündigen.','Schreib eine Einladung zu [Anlass] am [Datum] in [Ort] an unsere Mitglieder. Herzlich, höchstens 120 Wörter, mit Bitte um Rückmeldung bis [Datum].','',1],
+['foerder','Förderanträge vorbereiten','Projekte klar beschreiben und Bedingungen prüfen.','Beschreib unser Projekt für einen Förderantrag: Ziel, Zielgruppe, Ablauf, Wirkung und Kosten. Frag nach, wenn etwas fehlt: [Stichworte einfügen]','',1],
+['beitrag','Website und Social Media','Berichte über Turniere, Feste und Projekte.','Mach aus diesen Stichworten einen kurzen Bericht für unsere Website und zwei Beiträge für Social Media: [Stichworte einfügen]','',1],
+['protokoll','Protokolle schreiben','Beschlüsse der Vorstandssitzung festhalten.','Mach aus dieser Mitschrift ein Protokoll: Anwesende, Beschlüsse mit Abstimmung, Aufgaben mit Frist: [Mitschrift einfügen]','b',0],
+['spenden','Spender anschreiben','Danksagungen und Spendenaufrufe.','Schreib einen Dankesbrief an Spender unseres Projekts [Projekt]. Persönlich, ehrlich, höchstens 150 Wörter. Mit Platzhalter für den Namen.','',0],
+['helfer','Helfer einteilen','Dienste und Aufgaben für Feste planen.','Erstell einen Dienstplan für unser Fest von [Uhrzeit] bis [Uhrzeit]: [Anzahl] Helfer, Stationen [Liste], höchstens drei Stunden am Stück.','',0]]},
+{id:'medien',name:'Foto, Film & Events',fuer:'Fotografen, Filmer und Eventagenturen',koala:'kamera',farbe:'#d8f0e4',d:'kunden',wer:'Kundendaten',tasks:[
+['angebot','Angebote und Abläufe','Aus dem Vorgespräch wird ein klares Angebot.','Mach aus diesen Notizen ein Angebot mit Ablauf, Leistungen, Lieferzeit und Nutzungsrechten. Setz keine Preise ein: [Notizen einfügen]','',1],
+['konzept','Konzepte und Drehpläne','Ideen, Szenen und Aufnahmelisten.','Entwirf für [Kunde und Anlass] ein Konzept mit drei Ideen und einer Liste der wichtigsten Aufnahmen. Dauer vor Ort: [Stunden].','',1],
+['mail','Kundenmails beantworten','Anfragen, Terminänderungen und Rückfragen.','Beantworte diese Anfrage freundlich und kurz. Frag nach Datum, Ort, Dauer und Verwendung der Bilder: [Anfrage einfügen]','',1],
+['texte','Portfolio und Social Media','Bildtexte und Beiträge zu Ihren Arbeiten.','Schreib drei kurze Texte zu diesem Projekt für Website und Instagram. Sachlich, ohne Übertreibung: [Angaben einfügen]','',0],
+['untertitel','Untertitel und Übersetzung','Texte für Videos prüfen und übersetzen.','Prüf diese Untertitel auf Fehler und übersetz sie ins Englische. Höchstens 42 Zeichen je Zeile, Zeiten bleiben gleich: [Untertitel einfügen]','',0],
+['vertrag','Verträge verstehen','Nutzungsrechte und Haftung erklärt.','Erklär mir diesen Vertrag in einfachen Worten. Welche Rechte gebe ich ab, wofür hafte ich, was fehlt? [Datei ohne Namen anhängen]','',0],
+['retusche','Bilder und Videos bearbeiten','Freistellen, retuschieren, schneiden.','','s',0]]},
 {id:'andere',name:'Andere Branche',fuer:'alle anderen Betriebe',koala:'liste',farbe:'#dbe7ff',d:'kunden',wer:'Kundendaten',tasks:[
 ['mail','E-Mails und Texte','Schneller formulieren und überarbeiten.','Formuliere aus diesen Stichworten eine freundliche Antwort an einen Kunden, höchstens 120 Wörter: [Stichworte einfügen]','',1],
 ['angebot','Angebote und Berichte','Aus Notizen wird ein gegliederter Entwurf.','Mach aus diesen Notizen einen gegliederten Entwurf für ein Angebot. Frag nach, wenn Angaben fehlen: [Notizen einfügen]','',1],

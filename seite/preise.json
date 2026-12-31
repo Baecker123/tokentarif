@@ -1225,6 +1225,84 @@
       "tipp": "10 € KI-Kontingent je Lizenz und Monat sind enthalten. Danach läuft ein einfaches Modell kostenlos weiter."
     },
     {
+      "id": "chatgpt-plus",
+      "tool": "ChatGPT",
+      "tarif": "Plus (privat)",
+      "name": "ChatGPT Plus",
+      "waehrung": "€",
+      "stufen": [
+        [
+          100000,
+          19.17,
+          19.17
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "privat": "plus",
+      "brutto": 23,
+      "euText": "Kein Vertrag für Kundendaten",
+      "hinweis": "Privates Abo, für Kundendaten nicht geeignet",
+      "geprueft": "2026-12-31",
+      "url": "https://chatgpt.com/de-DE/pricing/"
+    },
+    {
+      "id": "google-aipro",
+      "tool": "Google Gemini",
+      "tarif": "AI Pro (privat)",
+      "name": "Google AI Pro",
+      "waehrung": "€",
+      "stufen": [
+        [
+          100000,
+          18.32,
+          18.32
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "privat": "aipro",
+      "brutto": 21.99,
+      "euText": "Kein Vertrag für Kundendaten",
+      "hinweis": "Privates Abo, für Kundendaten nicht geeignet",
+      "geprueft": "2026-12-31",
+      "url": "https://gemini.google/at/subscriptions/?hl=de"
+    },
+    {
+      "id": "claude-pro",
+      "tool": "Claude",
+      "tarif": "Pro (privat)",
+      "name": "Claude Pro",
+      "waehrung": "€",
+      "stufen": [
+        [
+          100000,
+          17.85,
+          17.85
+        ]
+      ],
+      "min": 1,
+      "multi": 0,
+      "eu": 0,
+      "ms": 0,
+      "vergleich": 0,
+      "empfehlen": 0,
+      "privat": "claude",
+      "brutto": 21.42,
+      "euText": "Kein Vertrag für Kundendaten",
+      "hinweis": "Privates Abo, für Kundendaten nicht geeignet",
+      "geprueft": "2026-12-17",
+      "url": "https://claude.com/pricing"
+    },
+    {
       "id": "anderes",
       "tool": "Anderes Tool",
       "tarif": "",
@@ -1426,5 +1504,17 @@
       "url": "https://www.transkribus.org/de/preise",
       "geprueft": "2026-12-31"
     }
-  ]
+  ],
+  "workspace": {
+    "geprueft": "2026-12-31",
+    "url": "https://workspace.google.com/intl/de/pricing/",
+    "starter": [
+      6.8,
+      8.1
+    ],
+    "standard": [
+      13.6,
+      16.2
+    ]
+  }
 }

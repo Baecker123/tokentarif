@@ -1,6 +1,9 @@
 // Harte Merkmale je Tarif, von Hand auf den Seiten der Anbieter gelesen. Was dort nicht steht, bleibt „nicht angegeben“.
 export const MSTAND='2026-12-31';
 export const MERK={
+'chatgpt-plus':{sso:'Nein',train:'An, bis Sie es abschalten',meet:'Nicht angegeben',test:'Gratis-Zugang'},
+'google-aipro':{sso:'Nein',train:'An, bis Sie es abschalten',meet:'Nicht angegeben',test:'Gratis-Zugang'},
+'claude-pro':{sso:'Nein',train:'In den Einstellungen wählbar',meet:'Nicht angegeben',test:'Gratis-Zugang'},
 'chatgpt':{sso:'Enthalten',train:'Aus',meet:'Aufnahme und Zusammenfassung',test:'Kein Gratis-Test'},
 'chatgpt-premium':{sso:'Enthalten',train:'Aus',meet:'Aufnahme und Zusammenfassung',test:'Kein Gratis-Test'},
 'copilot':{sso:'Mit Microsoft-Konto',train:'Aus',meet:'In Teams',test:'Nur im Paket: 1 Monat'},
