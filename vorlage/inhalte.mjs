@@ -15,7 +15,7 @@ export const TOOLS=[
  weg:'Nehmen Sie die Lizenz der Person weg und verringern Sie dann die Anzahl der gekauften Lizenzen. Bei Jahresverträgen geht das meist erst zur Verlängerung.',
  quellen:[['Copilot-Berichte im Admin Center','https://learn.microsoft.com/en-us/copilot/manage/copilot-admin-reports'],['Nutzungsberichte von Microsoft 365','https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide']]},
 {slug:'google-gemini',tool:'Google Gemini',haupt:'gemini',farbe:'#ffe9e0',kurz:'In Google Workspace schon enthalten, als eigenes Abo auch ohne Workspace.',
- gut:['Im Tarif Workspace Business Standard stecken Gemini, E-Mail und Office-Programme in einem Preis.','Gemini Enterprise Business gibt es auch ohne Workspace.'],
+ gut:['Im Tarif Workspace Business Standard stecken Gemini, E-Mail und Office-Programme in einem Preis.','Gemini Team Standard gibt es auch ohne Workspace.'],
  grenze:['Ein Wechsel zu Workspace betrifft die ganze Office-Umgebung.','Sie bekommen vor allem Modelle von Google.'],
  nimm:'Ihre Firma schon mit Gmail und Google Docs arbeitet',
  finden:['Öffnen Sie die Google-Admin-Konsole, dann „Generative KI“ und „Gemini-Berichte“.','Unter „Nutzung auf Nutzerebene“ sehen Sie, wer Gemini verwendet.','In der Nutzerliste lässt sich außerdem die Spalte „Letzte Gemini-Nutzung“ einblenden.'],
@@ -45,10 +45,10 @@ export const TOOLS=[
  grenze:['Teurer als manche Abos mit nur einem KI-Anbieter.','Der Unterschied zwischen monatlicher und jährlicher Zahlung ist klein.'],
  nimm:'Sie mehrere KI-Modelle zu einem festen Preis je Person möchten',
  weg:'Fragen Sie den Anbieter, ab wann weniger Plätze gelten, besonders bei jährlicher Zahlung.',quellen:[]},
-{slug:'meingpt',tool:'meinGPT',haupt:'meingpt',farbe:'#ffe47a',kurz:'Deutsche Plattform mit mehreren KI-Anbietern und eigenem Modellbudget.',
- gut:['Plattform und Daten liegen auf Servern in Deutschland.','Das Modellbudget macht die Nutzungskosten sichtbar.'],
- grenze:['Lizenz und Modellbudget kosten getrennt.','Der hier gezeigte Preis gilt nur bis 50 Personen.'],
- nimm:'Ihnen Server in Deutschland und ein getrenntes Nutzungsbudget wichtig sind',
+{slug:'meingpt',tool:'meinGPT',haupt:'meingpt',farbe:'#ffe47a',kurz:'Deutsche Plattform mit mehreren KI-Anbietern und KI-Kontingent im Preis.',
+ gut:['Plattform und Daten liegen auf Servern in Deutschland.','10 € KI-Kontingent je Lizenz und Monat sind enthalten.'],
+ grenze:['Ist das KI-Kontingent verbraucht, läuft nur ein einfaches Modell kostenlos weiter.','Der hier gezeigte Preis gilt nur bis 50 Personen.'],
+ nimm:'Ihnen ein Server in Deutschland und ein festes KI-Kontingent wichtig sind',
  weg:'Fragen Sie den Anbieter, ab wann weniger Plätze gelten, besonders bei jährlicher Zahlung.',quellen:[]}];
 // Datum der letzten inhaltlichen Überarbeitung aller Unterseiten
 export const INHALT='2026-12-31';

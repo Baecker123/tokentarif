@@ -853,56 +853,56 @@
    "empfehlen": 0,
    "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
    "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
-   "geprueft": "2026-12-26",
+   "geprueft": "2026-12-31",
    "url": "https://workspace.google.com/intl/de/pricing",
    "tipp": "In Workspace ist Gemini schon enthalten. Zahlen Sie daneben noch ein zweites KI-Abo?"
   },
   {
-   "waehrung": "€",
+   "waehrung": "$",
    "min": 1,
    "multi": 0,
    "eu": 0,
    "ms": 0,
-   "geprueft": "2026-12-15",
-   "url": "https://www.gminds.cloud/ki-kosten-vergleich",
+   "geprueft": "2026-12-31",
+   "url": "https://cloud.google.com/gemini/pricing",
    "tool": "Google Gemini",
    "id": "gemini-business",
-   "tarif": "Enterprise Business",
+   "tarif": "Team Standard",
    "stufen": [
     [
-     500,
-     18,
-     21
+     200,
+     20,
+     25
     ]
    ],
    "vergleich": 1,
    "empfehlen": 1,
    "euText": "Beim Anbieter klären",
-   "hinweis": "Eigenständig ohne Workspace, ausgewählte Verbindungen zu anderen Programmen",
+   "hinweis": "Eigenständig ohne Workspace, Listenpreis in Dollar. 30 Tage Test für bis zu 5 Personen",
    "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten."
   },
   {
-   "waehrung": "€",
+   "waehrung": "$",
    "min": 1,
    "multi": 0,
    "eu": 0,
    "ms": 0,
-   "geprueft": "2026-12-15",
-   "url": "https://www.gminds.cloud/ki-kosten-vergleich",
+   "geprueft": "2026-12-31",
+   "url": "https://cloud.google.com/gemini/pricing",
    "tool": "Google Gemini",
    "id": "gemini-standard",
-   "tarif": "Enterprise Standard",
+   "tarif": "Enterprise",
    "stufen": [
     [
      5000,
-     26,
-     30
+     30,
+     35
     ]
    ],
    "vergleich": 0,
    "empfehlen": 0,
    "euText": "Datenresidenz wählbar",
-   "hinweis": "Alle Verbindungen, eigene Agenten",
+   "hinweis": "Preis ab, Verkauf über den Vertrieb. Mehr Kontrolle und wählbarer Speicherort",
    "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten."
   },
   {
@@ -1106,7 +1106,7 @@
    "empfehlen": 1,
    "euText": "Daten standardmäßig in der EU",
    "hinweis": "Ein Anbieter: Mistral. Training mit Ihren Daten in den Einstellungen abschalten",
-   "geprueft": "2026-12-08",
+   "geprueft": "2026-12-31",
    "url": "https://mistral.ai/pricing",
    "tipp": "Mistral darf mit Ihren Daten trainieren, bis ein Admin das abschaltet."
   },
@@ -1161,12 +1161,12 @@
   {
    "id": "meingpt",
    "tool": "meinGPT",
-   "tarif": "mit 9 € Modellbudget",
+   "tarif": "Business",
    "waehrung": "€",
    "stufen": [
     [
      50,
-     27,
+     23.2,
      29
     ]
    ],
@@ -1178,9 +1178,9 @@
    "empfehlen": 1,
    "euText": "Plattform in Deutschland, Region je nach Modell",
    "hinweis": "Modelle mehrerer Anbieter",
-   "geprueft": "2026-12-11",
+   "geprueft": "2026-12-31",
    "url": "https://meingpt.com/preise",
-   "tipp": "9 € davon sind Modellbudget. Prüfen Sie, ob Ihr Team es ausschöpft."
+   "tipp": "10 € KI-Kontingent je Lizenz und Monat sind enthalten. Danach läuft ein einfaches Modell kostenlos weiter."
   },
   {
    "id": "anderes",
