@@ -153,3 +153,8 @@ table{border-collapse:collapse;width:100%;font-size:16px}.text .scroll{border:2p
 .bauer .in{display:grid;gap:30px 70px;align-items:end}.bauer svg{width:min(280px,64vw);margin:0 auto calc(-1*clamp(52px,7vw,92px));display:block}@media(min-width:900px){.bauer .in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.bauer svg{width:340px}}
 .mehrki{margin-top:22px}.mehrki summary{font-weight:700;cursor:pointer;padding:12px 0;font-size:18px}
 .alts details+details{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.win .noten{margin-top:18px;background:#fff;border-radius:16px;padding:6px 16px}.win .noten li{display:block;border-top:1px solid var(--line);padding:11px 0;font-size:16px}.win .noten li:first-child{border-top:0}.noten li>div{display:flex;justify-content:space-between;gap:14px}.win .noten li b{max-width:none;text-align:left}.noten i{display:block;height:8px;border-radius:9px;margin:6px 0 5px}.noten i.g,.p.g{background:#3f9270}.noten i.m,.p.m{background:var(--em)}.noten i.s,.p.s{background:#e58f79}.win .noten p{font-size:15px;line-height:1.4;color:var(--soft);max-width:none}
+.win .lang{font-weight:500;font-size:15.5px;text-align:right}
+.p{display:inline-block;min-width:44px;padding:3px 8px;border-radius:8px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.p.g{color:#fff}.wertung3 .sieg{background:#fffbe6}.wertung3 .sieg th{font-weight:800}.wertung3 th[scope=row]{min-width:132px}.wertung3 .r{min-width:74px}.wertung3 thead .r{text-align:right}
+.win li.block{display:block}.win li.block p{margin-top:4px;font-size:16px;max-width:none}.wertung3 thead th:first-child{padding-left:0}
+.noten li>div b:first-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}.noten li>div .num{flex:none}

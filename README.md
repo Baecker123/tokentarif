@@ -30,7 +30,7 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 - `vorlage/app.js` zeigt alles an: Preis je Person im Vergleich, Preis der eigenen Vorgaben, Wege, Punkt für Punkt, Wert der Nutzung, Wachstum, mehrere Tools, Bericht, Excel-Tabelle und Mail.
 - `vorlage/merkmale.js` enthält die Merkmale je Tarif (Anmeldung, Training, Besprechungen, Test) mit Lesedatum `MSTAND`.
 - `vorlage/starten.js` enthält „So starten Sie“ je Firmentarif.
-- `vorlage/privat.js` enthält die privaten Themen (zwei Gruppen: Alltag und „Selber machen“) und die privaten KIs. `rat()` entscheidet für ein Thema, `paket()` rechnet für mehrere Themen die kleinste passende Kombination aus. `vorlage/privatui.js` zeigt beides an, dazu den privaten Abo-Check.
-- `vorlage/code.js` und `vorlage/codeui.js`: Programmier-Finder unter `/privat/programmieren/` mit Eignung, Ausdauer, Preis und Kosten je Abend aus den stündlichen Modellpreisen.
+- `vorlage/privat.js` enthält die privaten Themen (zwei Gruppen: Alltag und „Selber machen“) und die privaten KIs. `PUNKTE` bewertet je KI jede Fähigkeit mit 0 bis 10 und einem Satz, `GEW` gewichtet sie je Thema. `wahl()` liefert immer genau eine KI. Bei einem einzelnen Thema muss der Sieger zu `ki` in `ZWECKE` passen. `vorlage/privatui.js` zeigt beides an, dazu den privaten Abo-Check.
+- `vorlage/code.js` und `vorlage/codeui.js`: Programmier-Finder unter `/privat/programmieren/` mit Punkten je Vorhaben und Erfahrung (`fit`, `wie`), genau einer Empfehlung (`wahl()`) und Kosten je Abend aus den stündlichen Modellpreisen.
 - `vorlage/pp.js` entsteht beim Bauen aus `seite/preise.json` (Feld `privat`) und liegt nicht im Repo. Private Preise nur dort ändern. `nurpreis: 1` heißt: erscheint nicht im Abo-Check.
 - Preise stehen nur in `seite/preise.json`: `abos` (Firmen), `m365` (Microsoft 365 mit und ohne Copilot) und `privat` (private Abos). Die Texte zu Gratis-Grenzen stehen in `vorlage/limits.js` und `vorlage/privat.js`.
