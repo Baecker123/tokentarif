@@ -7,6 +7,7 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 - `vorlage/`: Aussehen (`stil.css`), Koalas (`koala.js`), Rechner (`kostencheck.html`, `app.js`), Texte der Unterseiten (`inhalte.mjs`), KI-Finder (`finder.js`), Branchen mit Aufgaben und Vorlagen (`branchen.js`, `branchen-texte.mjs`)
 - `skripte/aktualisieren.mjs`: holt die Preise
 - `skripte/bauen.mjs`: baut alle Seiten nach `dist/`
+- `vorlage/kauf.js`: Links zu den Anbietern, später Partnerlinks
 - `konfig.json`: Adresse der Website und Schalter `live`
 
 ## Domain und Freigabe für Google
