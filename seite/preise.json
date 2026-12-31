@@ -1,11 +1,9 @@
 {
- "geprueft": "2026-12-31T17:34:46.634Z",
+ "geprueft": "2026-12-31T17:36:18.574Z",
  "kurs": 1.0585,
  "kursDatum": "2026-12-31",
- "seitenGeprueft": "",
- "hinweise": [
-  "DeepSeek V4.1 Flash (DeepSeek): 0.3/1.2 $ nicht bestätigt, bitte ansehen: https://api-docs.deepseek.com/quick_start/pricing.md"
- ],
+ "seitenGeprueft": "2026-12-31",
+ "hinweise": [],
  "seiten": {
   "IONOS": "https://cloud.ionos.de/preise",
   "STACKIT": "https://stackit.com/de/produkte/data-ai/stackit-ai-model-serving",
@@ -269,7 +267,8 @@
    "namen": [
     "cache miss"
    ],
-   "fenster": 700
+   "fenster": 700,
+   "bestaetigt": "2026-12-31"
   },
   {
    "modell": "Grok 4.7",
