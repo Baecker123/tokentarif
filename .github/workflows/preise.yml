@@ -53,9 +53,11 @@ jobs:
             if [ -z "$nr" ]; then gh issue create --title "Preise prüfen" --body-file meldung.md
             else gh issue edit "$nr" --body-file meldung.md; fi
           elif [ -n "$nr" ]; then gh issue close "$nr" --comment "Alles wieder in Ordnung."; fi
+      - name: Website bauen
+        run: node skripte/bauen.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: seite
+          path: dist
       - id: pages
         uses: actions/deploy-pages@v5

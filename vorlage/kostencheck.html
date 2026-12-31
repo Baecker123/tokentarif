@@ -1,0 +1,65 @@
+<section class="werk" id="kostencheck" aria-label="KI-Kostencheck"><div class="in"><noscript><p class="antwort" style="margin-bottom:18px">Der Rechner braucht JavaScript. Alle Preise und Vergleiche finden Sie auch ohne unter „Abos“.</p></noscript><div class="werkzeug"><div class="form">
+<fieldset><legend><span class="schritt">1</span>Was nutzen Sie heute?</legend><div class="tiles" id="tools"><!--KACHELN--></div></fieldset>
+<div id="fteam">
+<fieldset id="ftarif"><legend><span class="schritt">2</span>Welcher Tarif?</legend><div class="pills" id="tarif"><!--TARIFE--></div></fieldset>
+<div class="three">
+<div><label class="lab" for="seats" id="seatlab">Lizenzen</label><input class="f num" id="seats" value="20" inputmode="numeric" autocomplete="off"></div>
+<div id="factive"><label class="lab" for="active">Davon genutzt</label><input class="f num" id="active" inputmode="numeric" autocomplete="off" placeholder="?"></div>
+<div><label class="lab" for="price">Preis je Lizenz</label><input class="f num" id="price" value="<!--PREIS-->" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div id="fverb" hidden style="margin-top:14px"><label class="lab" for="verb">Verbrauch im Monat laut Rechnung, in Euro</label><input class="f num" id="verb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+<p class="hint" id="hint">20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.</p>
+<fieldset><legend><span class="schritt">3</span>Was brauchen Sie wirklich?</legend><div class="pills" id="needs"><!--BEDARF--></div></fieldset>
+<fieldset><legend>Zahlungsweise</legend><div class="pills" id="bill"><!--ZAHLUNG--></div></fieldset>
+</div>
+<div id="fapi" hidden>
+<fieldset><legend>Wofür brauchen Sie KI?</legend><div class="pills" id="tasks"></div></fieldset>
+<div style="margin-top:22px"><label class="lab" for="qty">Wie oft im Monat?</label>
+<input class="f num" id="qty" inputmode="numeric" autocomplete="off"><input type="range" id="qtyr" min="0" max="100" step="1" aria-label="Menge pro Monat einstellen"></div>
+<div class="two" style="margin-top:8px">
+<div><label class="lab" for="win">Wörter, die KI liest</label><input class="f num" id="win" inputmode="numeric" autocomplete="off"></div>
+<div><label class="lab" for="wout">Wörter, die KI schreibt</label><input class="f num" id="wout" inputmode="numeric" autocomplete="off"></div>
+</div>
+<fieldset><legend>Wie schwierig ist die Aufgabe?</legend><div class="pills" id="cls"></div></fieldset>
+<fieldset><legend>Wo dürfen die Daten verarbeitet werden?</legend><div class="pills" id="eu"></div></fieldset>
+<fieldset><legend>Wie schnell muss die Antwort da sein?</legend><div class="pills" id="flex"></div></fieldset>
+<div class="two">
+<div><label class="lab" for="think">Denkaufwand je Anfrage</label><select class="f" id="think"><option value="100">Gering, 100 Token</option><option value="600">Mittel, 600 Token</option><option value="3000">Hoch, 3.000 Token</option></select></div>
+<div><label class="lab" for="ref">Welches Modell läuft heute?</label><select class="f" id="ref"></select></div>
+</div>
+<div class="two">
+<div><label class="lab" for="rabatt">Verhandelter Rabatt in %</label><input class="f num" id="rabatt" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+<div><label class="lab" for="abnahme">Mindestabnahme im Monat, €</label><input class="f num" id="abnahme" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+</div>
+</div>
+<a class="peek" href="#ergebnis"><span id="peek"></span><span>Ansehen</span></a>
+</div>
+<div class="res" id="ergebnis" aria-live="polite">
+<p class="nurdruck"><img src="logo.svg" width="40" height="40" alt="" style="vertical-align:middle;margin-right:10px"><b>CostKoala KI-Kostencheck</b>, erstellt am <span id="druckdat"></span></p>
+<div id="rteam">
+<div class="guck" id="guck" aria-hidden="true"><!--GUCK--></div>
+<div class="win" id="urteil"><!--BEISPIEL--></div>
+<div class="acts"><button class="btn" id="link" type="button">Link zum Teilen kopieren</button><button class="btn" id="pdf" type="button">Als PDF speichern</button></div>
+</div>
+<div id="rapi" hidden>
+<div class="win" id="winner"></div>
+<div class="rh"><h3 id="lh"></h3><button class="btn" id="copy" type="button">Ergebnis kopieren</button></div>
+<ol class="bars" id="list"></ol>
+<p class="small" style="margin-top:14px">Netto, <span id="kurs">zum EZB-Kurs vom 31.12.2026 (1 € = 1,0585 $)</span>. Billiger heißt nicht automatisch gleich gut: Testen Sie vor einem Wechsel mit rund 20 eigenen Beispielen.</p>
+</div>
+</div>
+<div class="alts" id="alles"><h3 id="alth">Abos für 20 Personen, im Jahr</h3>
+<ol class="bars" id="alts"><!--ALTERNATIVEN--></ol>
+<button class="btn" id="mehr" type="button" hidden style="margin-top:10px"></button>
+<p class="small" id="weg" style="margin-top:12px"></p>
+<p class="small" style="margin-top:12px">Listenpreise, meist netto. Lizenzen aus Jahresverträgen lassen sich oft erst zur Verlängerung kündigen. Vor einem Wechsel mit ein paar Kollegen testen.</p>
+</div>
+</div>
+<p class="small" style="margin-top:24px"><span id="age"></span> <a href="<!--QUELLEN-->">So rechnen wir</a></p></div></section>
+<section class="band" id="hebel" hidden><div class="in">
+<h2>Vier Stellschrauben senken Ihre Rechnung</h2>
+<p class="lead" id="levlead"></p>
+<div class="split">
+<div><h3 style="margin-bottom:12px">Was Sie im Monat sparen können</h3><ul class="lev" id="lev"></ul></div>
+<div><h3 style="margin-bottom:12px">Was mehr Qualität kostet</h3><p class="small">Günstigstes Modell je Klasse für Ihre Aufgabe</p><ol class="bars" id="ladder"></ol></div>
+</div></div><div class="in"><p><a class="btn" href="<!--MODELLE-->">Alle Modellpreise ansehen</a></p></div></section>
