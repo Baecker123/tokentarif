@@ -729,7 +729,7 @@
    "empfehlen": 1,
    "euText": "Speicherregion wählbar, Verarbeitung in der EU erst ab Enterprise",
    "hinweis": "Ein Anbieter: OpenAI",
-   "geprueft": "2026-12-12",
+   "geprueft": "2026-12-28",
    "url": "https://chatgpt.com/de-DE/pricing/?type=business",
    "tipp": "Premium brauchen meist nur einzelne Vielnutzer, nicht das ganze Team."
   },
@@ -853,7 +853,7 @@
    "empfehlen": 0,
    "euText": "Speicherort EU wählbar, Verarbeitung in der EU erst ab Enterprise Plus",
    "hinweis": "Ganze Office-Umgebung mit E-Mail, ein Wechsel betrifft alle Programme",
-   "geprueft": "2026-09-17",
+   "geprueft": "2026-12-26",
    "url": "https://workspace.google.com/intl/de/pricing",
    "tipp": "In Workspace ist Gemini schon enthalten. Zahlen Sie daneben noch ein zweites KI-Abo?"
   },
@@ -1130,7 +1130,31 @@
    "empfehlen": 1,
    "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
    "hinweis": "Modelle mehrerer Anbieter",
-   "geprueft": "2026-09-17",
+   "geprueft": "2026-12-31",
+   "url": "https://innogpt.de/preis",
+   "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
+  },
+  {
+   "id": "innogpt-203",
+   "tool": "innoGPT",
+   "tarif": "§ 203-Lizenz",
+   "waehrung": "€",
+   "stufen": [
+    [
+     1000,
+     25,
+     25
+    ]
+   ],
+   "min": 1,
+   "multi": 1,
+   "eu": 1,
+   "ms": 0,
+   "vergleich": 0,
+   "empfehlen": 0,
+   "euText": "Plattform in Frankfurt, EU-Modelle wählbar",
+   "hinweis": "Eigene Lizenz für Berufe mit Schweigepflicht. Bei 1 bis 20 Lizenzen nur jährliche Zahlung",
+   "geprueft": "2026-11-11",
    "url": "https://innogpt.de/preis",
    "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos."
   },
@@ -1154,7 +1178,7 @@
    "empfehlen": 1,
    "euText": "Plattform in Deutschland, Region je nach Modell",
    "hinweis": "Modelle mehrerer Anbieter",
-   "geprueft": "2026-09-17",
+   "geprueft": "2026-12-11",
    "url": "https://meingpt.com/preise",
    "tipp": "9 € davon sind Modellbudget. Prüfen Sie, ob Ihr Team es ausschöpft."
   },
