@@ -1,9 +1,9 @@
-<section class="werk" id="kostencheck" aria-label="KI-Kostencheck"><div class="in"><noscript><p class="antwort" style="margin-bottom:18px">Der Rechner braucht JavaScript. Alle Preise und Vergleiche finden Sie auch ohne unter „Abos“.</p></noscript><div class="wahl" role="group" aria-label="Was trifft auf Sie zu?"><button type="button" id="w-check" aria-pressed="true"><b>Wir nutzen schon KI</b><span>Kosten prüfen</span></button><button type="button" id="w-finder" aria-pressed="false"><b>Wir haben noch keine KI</b><span>Passende KI finden</span></button></div><div class="werkzeug" id="check"><div class="form">
+<section class="werk" id="kostencheck" aria-label="KI-Kostencheck"><div class="in"><noscript><p class="antwort" style="margin-bottom:18px">Der Rechner braucht JavaScript. Alle Preise und Vergleiche finden Sie auch ohne unter „Abos“.</p></noscript><div class="wahl" role="group" aria-label="Was trifft auf Sie zu?"><button type="button" id="w-check" aria-pressed="true"><b>Wir nutzen schon KI</b><span>Kosten prüfen</span></button><button type="button" id="w-finder" aria-pressed="false"><b>Wir haben noch keine KI</b><span>Passende KI finden</span></button></div><div class="werkzeug ohne" id="check"><div class="form">
 <fieldset><legend><span class="schritt">1</span>Was nutzen Sie heute?</legend><div class="tiles" id="tools"><!--KACHELN--></div><p class="hint" id="viele">Mehrere Tools? Einfach nacheinander anklicken. Wir zählen alles zusammen.</p><div id="korb" class="korb" hidden></div></fieldset>
-<div id="fteam">
+<div id="fteam" hidden>
 <fieldset id="ftarif"><legend><span class="schritt">2</span>Welcher Tarif?</legend><div class="pills" id="tarif"><!--TARIFE--></div><button type="button" class="kopie" id="zweit" hidden>Zweiten Tarif dazunehmen</button></fieldset>
 <div class="vier" id="mengen">
-<div><label class="lab" for="seats" id="seatlab">Bezahlte Lizenzen</label><input class="f num" id="seats" value="20" inputmode="numeric" autocomplete="off"></div>
+<div><label class="lab" for="seats" id="seatlab">Bezahlte Lizenzen</label><input class="f num" id="seats" placeholder="z. B. 20" inputmode="numeric" autocomplete="off"></div>
 <div><label class="lab" for="price">Preis je Lizenz</label><input class="f num" id="price" value="<!--PREIS-->" inputmode="decimal" autocomplete="off"></div>
 <div id="ftgl"><label class="lab" for="tgl">Täglich genutzt</label><input class="f num" id="tgl" inputmode="numeric" autocomplete="off" placeholder="?"></div>
 <div id="fsel"><label class="lab" for="sel">Ab und zu</label><input class="f num" id="sel" inputmode="numeric" autocomplete="off" placeholder="?"></div>
@@ -13,10 +13,10 @@
 <div id="fbis"><label class="lab" for="bis">Vertrag läuft bis</label><select class="f" id="bis"><option value="">Weiß ich nicht</option></select></div>
 <div id="fverb" hidden><label class="lab" for="verb">Verbrauch im Monat, in Euro</label><input class="f num" id="verb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
 </div>
-<p class="hint" id="hint">20 Lizenzen sind ein Beispiel. Tragen Sie Ihre Zahlen ein.</p>
+<p class="hint" id="hint"></p>
 <fieldset id="fbuero"><legend><span class="schritt">3</span>Womit arbeiten Sie im Büro?</legend><div class="pills" id="buero"></div><div id="fm" class="unter" hidden><p class="lab">Welcher Microsoft-365-Tarif?</p><div class="pills" id="m365"></div></div><div id="fg" class="unter" hidden><p class="lab">Welcher Workspace-Tarif?</p><div class="pills" id="wsp"></div></div></fieldset>
-<fieldset id="fneeds"><legend><span class="schritt">4</span>Was muss dabei sein?</legend><div class="pills" id="needs"><!--BEDARF--></div></fieldset>
-<fieldset><legend>Wie groß ist Ihre Firma?</legend><div class="pills" id="gross"><button type="button" aria-pressed="true">Bis 300 Personen</button><button type="button" aria-pressed="false">Mehr als 300</button></div></fieldset>
+<fieldset id="fneeds"><legend><span class="schritt">4</span>Was muss dabei sein?</legend><div class="pills" id="needs"><!--BEDARF--></div><p class="hint">Übernommen von Ihrem heutigen Tarif. Klicken Sie weg, was Sie nicht brauchen.</p></fieldset>
+<fieldset><legend>Wie groß ist Ihre Firma?</legend><div class="pills" id="gross"><button type="button" aria-pressed="false">Bis 300 Personen</button><button type="button" aria-pressed="false">Mehr als 300</button></div></fieldset>
 <fieldset><legend>Zahlungsweise</legend><div class="pills" id="bill"><!--ZAHLUNG--></div></fieldset>
 </div>
 <div id="fapi" hidden>
@@ -46,7 +46,7 @@
 <div id="rteam">
 <div class="guck" id="guck" aria-hidden="true"><!--GUCK--></div>
 <div class="win urteil" id="urteil"><!--BEISPIEL--></div>
-<div class="acts"><button class="btn" id="link" type="button">Link zum Teilen kopieren</button><button class="btn" id="pdf" type="button">Als PDF speichern</button></div>
+<div class="acts weg"><button class="btn" id="link" type="button">Link zum Teilen kopieren</button><button class="btn" id="pdf" type="button">Als PDF speichern</button></div>
 </div>
 <div id="rapi" hidden>
 <div class="win" id="winner"></div>
@@ -56,13 +56,13 @@
 </div>
 </div>
 <div class="alts summe" id="summe" hidden></div>
-<div class="alts" id="alles"><h3 id="alth">Was kostet eine Person bei wem?</h3><p class="small" id="altz">Preis je Person und Monat bei 20 Personen</p>
+<div class="alts" id="alles" hidden><h3 id="alth">Was kostet eine Person bei wem?</h3><p class="small" id="altz">Preis je Person und Monat bei 20 Personen</p>
 <ol class="bars" id="alts"><!--ALTERNATIVEN--></ol>
 <button class="btn" id="mehr" type="button" hidden style="margin-top:10px"></button>
 <p class="small" id="weg" style="margin-top:12px"></p></div>
 <div class="alts" id="wege"></div>
 <div class="alts" id="punkte"></div>
-<div class="alts" id="wert"><h3>Was ist Ihre Nutzung wirklich wert?</h3><p class="small">Jede Frage an eine KI kostet den Anbieter Rechenleistung. Den Preis dafür kennen wir und prüfen ihn stündlich. So sehen Sie, wie viel Sie im Abo dafür zahlen.</p><div class="wertung"><div><label class="lab" for="fragen">Fragen je Person am Arbeitstag: <b id="fragenz">15</b></label><input type="range" id="fragen" min="1" max="100" value="15"></div><div id="wertz"></div></div><p class="small" id="wertn"></p></div>
+<div class="alts" id="wert" hidden><h3>Was ist Ihre Nutzung wirklich wert?</h3><p class="small">Jede Frage an eine KI kostet den Anbieter Rechenleistung. Den Preis dafür kennen wir und prüfen ihn stündlich. So sehen Sie, wie viel Sie im Abo dafür zahlen.</p><div class="wertung"><div><label class="lab" for="fragen">Fragen je Person am Arbeitstag: <b id="fragenz">15</b></label><input type="range" id="fragen" min="1" max="100" value="15"></div><div id="wertz"></div></div><p class="small" id="wertn"></p></div>
 <div class="alts" id="wachsen"></div>
 <div class="alts weiter" id="weiter" hidden></div>
 </div><!--FINDER--><div id="bericht"></div>
