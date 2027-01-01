@@ -1,6 +1,6 @@
 {
  "adresse": "https://costkoala.com",
- "live": false,
+ "live": true,
  "feedback": {
   "mail": "hello@costkoala.com",
   "url": "https://formspree.io/f/xpprnvng"

@@ -13,7 +13,7 @@ KI-Finder für Privatpersonen, KI nach Branche und Kostencheck für Firmen. Die 
 ## Domain und Freigabe für Google
 1. Erledigt am 1. Jänner 2027: Die Seite läuft unter https://costkoala.com (DNS bei World4You: vier A-Einträge auf GitHub, `www` als CNAME auf baecker123.github.io). Die Domain steht in GitHub unter Settings → Pages und in `konfig.json` als `adresse`. Mail-Einträge (MX, SPF, DMARC) nie mitändern.
 2. Impressum und Datenschutz stehen in `skripte/bauen.mjs` (Abschnitt „Impressum und Datenschutz“). Bei neuen Diensten, Partnerlinks, Besucherzählung oder einem Gewerbe dort mitändern.
-3. Erst dann `live` auf `true` setzen. Damit verschwindet der Testhinweis, und Google und KI-Suchen dürfen die Seite aufnehmen.
+3. Erledigt am 1. Jänner 2027: `live` steht auf `true`. Damit verschwindet der Testhinweis, und Google und KI-Suchen dürfen die Seite aufnehmen.
 
 ## Feedback
 Das Formular liegt unter `/feedback/`. Wohin es geht, steht in `konfig.json` unter `feedback`:
