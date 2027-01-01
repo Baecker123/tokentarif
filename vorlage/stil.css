@@ -163,3 +163,4 @@ table{border-collapse:collapse;width:100%;font-size:16px}.text .scroll{border:2p
 .fuerwen{margin:4px 0 12px!important}@media(min-width:900px){.fuerwen{display:none}}
 #fi-form,#pr-form{scroll-margin-top:80px}
 .bento [style*="#2453e0"] .q{opacity:1;color:#e9eeff}
+@media(max-width:400px){.peek{padding:14px 18px;font-size:15.5px;white-space:nowrap}}
