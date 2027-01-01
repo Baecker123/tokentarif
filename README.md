@@ -16,6 +16,9 @@ KI-Finder für Privatpersonen, KI nach Branche und Kostencheck für Firmen. Die 
 3. Erledigt am 1. Jänner 2027: `live` steht auf `true`. Damit verschwindet der Testhinweis, und Google und KI-Suchen dürfen die Seite aufnehmen.
 4. Google Search Console ist eingerichtet (Domain bestätigt, `sitemap.xml` eingereicht am 1. Jänner 2027). Den TXT-Eintrag `google-site-verification` bei World4You nicht löschen.
 
+## Empfehlung für Privatpersonen
+`vorlage/privat.js`: KIs (`KI`), Punkte je Fähigkeit (`PUNKTE`), Gewichte je Thema (`GEW`), Rechnung (`wahl`). `vorlage/genau.js`: genaue Aufgaben je Thema („Was genau hast du vor?“) mit eigenen Gewichten und Suchmustern. Neue KI: Eintrag in `KI`, `PUNKTE` und `LEICHT`. Nimmt man dort keine eigenen Fragen an (Apps), zusätzlich in `STUMM` in `privatui.js`.
+
 ## Feedback
 Das Formular liegt unter `/feedback/`. Wohin es geht, steht in `konfig.json` unter `feedback`:
 - `mail`: Mailadresse. Beim Absenden öffnet sich das Mailprogramm mit fertigem Text.
