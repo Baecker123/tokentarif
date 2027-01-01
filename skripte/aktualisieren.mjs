@@ -1,6 +1,7 @@
 // Holt Preise und Wechselkurs, prüft sie und schreibt seite/preise.json.
 // Kleine Änderungen gehen automatisch online, große Sprünge nur nach Freigabe.
 import {readFileSync,writeFileSync,appendFileSync,existsSync} from 'node:fs';
+import {verfolge} from './verlauf.mjs';
 const DATEI='seite/preise.json',VERLAUF='seite/verlauf.csv',GRENZE=.3,FREI=process.env.FREIGEBEN==='true';
 const jetzt=new Date(),heute=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna'}).format(jetzt);
 const D=JSON.parse(readFileSync(DATEI,'utf8')),meldung=[],verlauf=[];let geaendert=false;
@@ -76,6 +77,9 @@ if(D.seitenGeprueft!==heute){
   D.seitenGeprueft=heute;geaendert=true}
 if(or&&mi&&ezb)D.geprueft=jetzt.toISOString();
 writeFileSync(DATEI,JSON.stringify(D,null,1)+'\n');
+// 6. Verlauf: jede Preisänderung mit Datum festhalten, auch bei Abos
+const PV='seite/preisverlauf.json',V=JSON.parse(readFileSync(PV,'utf8')),punkte=verfolge(D,V,heute);
+if(punkte){writeFileSync(PV,JSON.stringify(V,null,1).replace(/\[\s+("[\d-]+"),\s+\[\s+([^\]]+?)\s+\](,\s+"\w+")?\s+\]/g,(m,d,w,q)=>`[${d}, [${w.replace(/\s+/g,' ')}]${(q||'').replace(/\s+/g,' ')}]`)+'\n');geaendert=true}
 if(verlauf.length){if(!existsSync(VERLAUF))writeFileSync(VERLAUF,'datum;modell;anbieter;input_alt;output_alt;input_neu;output_neu;waehrung\n');appendFileSync(VERLAUF,verlauf.join('\n')+'\n')}
 const alles=[...meldung,...D.hinweise];
 writeFileSync('meldung.md',alles.length?`Diese Preise bitte prüfen:\n\n${alles.map(x=>'- '+x).join('\n')}\n\nStimmt ein großer Sprung? Dann unter Actions → Preise aktualisieren → Run workflow das Häkchen bei der Freigabe setzen. Andere Preise änderst du in seite/preise.json.\n`:'');

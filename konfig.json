@@ -1,1 +1,8 @@
-{"adresse":"https://baecker123.github.io/tokentarif","live":false}
+{
+ "adresse": "https://baecker123.github.io/tokentarif",
+ "live": false,
+ "feedback": {
+  "mail": "",
+  "url": ""
+ }
+}

@@ -1,0 +1,574 @@
+{
+ "start": "2026-12-31",
+ "preise": {
+  "p:go": {
+   "name": "ChatGPT Go",
+   "waehrung": "€",
+   "p": [
+    ["2026-01-15", [7.99], "vodafone"]
+   ]
+  },
+  "p:plus": {
+   "name": "ChatGPT Plus",
+   "waehrung": "€",
+   "p": [
+    ["2026-01-15", [23], "vodafone"]
+   ]
+  },
+  "p:aiplus": {
+   "name": "Google AI Plus",
+   "waehrung": "€",
+   "p": [
+    ["2026-05-20", [7.99], "gwb"],
+    ["2026-06-10", [4.99], "t3n"]
+   ]
+  },
+  "p:aipro": {
+   "name": "Google AI Pro",
+   "waehrung": "€",
+   "p": [
+    ["2026-05-20", [21.99], "gwb"]
+   ]
+  },
+  "p:claude": {
+   "name": "Claude Pro",
+   "waehrung": "€",
+   "p": [
+    ["2026-09-16", [21.42], "ssd"]
+   ]
+  },
+  "p:perplexity": {
+   "name": "Perplexity Pro",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [20]]
+   ]
+  },
+  "p:mistral": {
+   "name": "Mistral Pro",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [17]]
+   ]
+  },
+  "p:ghcopilot": {
+   "name": "GitHub Copilot Pro",
+   "waehrung": "$",
+   "p": [
+    ["2026-06-01", [10], "cloudzero"]
+   ]
+  },
+  "p:grok": {
+   "name": "Grok Build Plus",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [8]]
+   ]
+  },
+  "p:lovable": {
+   "name": "Lovable Pro",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [25]]
+   ]
+  },
+  "p:suno": {
+   "name": "Suno Pro",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [10]]
+   ]
+  },
+  "p:gamma": {
+   "name": "Gamma Plus",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [10]]
+   ]
+  },
+  "p:bolt": {
+   "name": "Bolt Pro",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [25]]
+   ]
+  },
+  "p:deepl": {
+   "name": "DeepL Individual",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [7.49]]
+   ]
+  },
+  "p:meshy": {
+   "name": "Meshy Starter",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [10]]
+   ]
+  },
+  "p:transkribus": {
+   "name": "Transkribus Scholar",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [8.25]]
+   ]
+  },
+  "f:ChatGPT Business Standard": {
+   "name": "ChatGPT Business Standard",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [21, 26]]
+   ]
+  },
+  "f:ChatGPT Business Premium": {
+   "name": "ChatGPT Business Premium",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [105, 130]]
+   ]
+  },
+  "f:Microsoft Copilot Business": {
+   "name": "Microsoft Copilot Business",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [18.2, 21.84]]
+   ]
+  },
+  "f:Microsoft Copilot Paket mit Microsoft 365": {
+   "name": "Microsoft Copilot Paket mit Microsoft 365",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [20.36, 24.43]]
+   ]
+  },
+  "f:Google Gemini Workspace Standard": {
+   "name": "Google Gemini Workspace Standard",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [13.6, 16.2]]
+   ]
+  },
+  "f:Google Gemini Team Standard": {
+   "name": "Google Gemini Team Standard",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [20, 25]]
+   ]
+  },
+  "f:Google Gemini Enterprise": {
+   "name": "Google Gemini Enterprise",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [30, 35]]
+   ]
+  },
+  "f:Claude Team Standard": {
+   "name": "Claude Team Standard",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [20, 25]]
+   ]
+  },
+  "f:Claude Team Premium": {
+   "name": "Claude Team Premium",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [100, 125]]
+   ]
+  },
+  "f:Langdock Core": {
+   "name": "Langdock Core",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [23.2, 29]]
+   ]
+  },
+  "f:Langdock Work": {
+   "name": "Langdock Work",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [31.2, 39]]
+   ]
+  },
+  "f:Mistral Vibe Team": {
+   "name": "Mistral Vibe Team",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [19.99, 24.99]]
+   ]
+  },
+  "f:innoGPT Business": {
+   "name": "innoGPT Business",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [22.92, 25]]
+   ]
+  },
+  "f:innoGPT § 203-Lizenz": {
+   "name": "innoGPT § 203-Lizenz",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [25, 25]]
+   ]
+  },
+  "f:meinGPT Business": {
+   "name": "meinGPT Business",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [23.2, 29]]
+   ]
+  },
+  "m:OpenAI GPT-6.3 Astra": {
+   "name": "GPT-6.3 Astra",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-11", [8, 40], "acb"]
+   ]
+  },
+  "m:OpenAI GPT-6.2 Sol": {
+   "name": "GPT-6.2 Sol",
+   "waehrung": "$",
+   "p": [
+    ["2026-11-17", [2, 10], "acb"]
+   ]
+  },
+  "m:OpenAI GPT-6.1 Terra": {
+   "name": "GPT-6.1 Terra",
+   "waehrung": "$",
+   "p": [
+    ["2026-10-26", [1, 5], "acb"]
+   ]
+  },
+  "m:OpenAI GPT-6 Luna": {
+   "name": "GPT-6 Luna",
+   "waehrung": "$",
+   "p": [
+    ["2026-09-22", [0.1, 0.5], "acb"]
+   ]
+  },
+  "m:Anthropic Claude Fable 5.2": {
+   "name": "Claude Fable 5.2",
+   "waehrung": "$",
+   "p": [
+    ["2026-11-09", [8, 40], "acb"]
+   ]
+  },
+  "m:Anthropic Claude Opus 5.6": {
+   "name": "Claude Opus 5.6",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-21", [4, 20], "acb"]
+   ]
+  },
+  "m:Anthropic Claude Sonnet 5.6": {
+   "name": "Claude Sonnet 5.6",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-21", [2, 10], "acb"]
+   ]
+  },
+  "m:Anthropic Claude Haiku 5.5": {
+   "name": "Claude Haiku 5.5",
+   "waehrung": "$",
+   "p": [
+    ["2026-10-07", [0.1, 0.5], "acb"]
+   ]
+  },
+  "m:Google Gemini 4 Carbon": {
+   "name": "Gemini 4 Carbon",
+   "waehrung": "$",
+   "p": [
+    ["2026-11-10", [2, 10], "acb"],
+    ["2026-12-01", [4, 20], "acb"]
+   ]
+  },
+  "m:Google Gemini 4 Neon": {
+   "name": "Gemini 4 Neon",
+   "waehrung": "$",
+   "p": [
+    ["2026-11-18", [3, 15], "acb"]
+   ]
+  },
+  "m:Google Gemini 4 Hydrogen": {
+   "name": "Gemini 4 Hydrogen",
+   "waehrung": "$",
+   "p": [
+    ["2026-11-12", [1.5, 7.5], "acb"]
+   ]
+  },
+  "m:Google Gemini 3.8 Flash": {
+   "name": "Gemini 3.8 Flash",
+   "waehrung": "$",
+   "p": [
+    ["2026-09-02", [0.75, 3.75], "acb"],
+    ["2027-01-01", [1.5, 7.5]]
+   ]
+  },
+  "m:Google Gemini 3.5 Flash-Lite": {
+   "name": "Gemini 3.5 Flash-Lite",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [0.3, 2.5]]
+   ]
+  },
+  "m:Mistral Mistral Large 4": {
+   "name": "Mistral Large 4",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.595, 1.785]]
+   ]
+  },
+  "m:Mistral Mistral 5 Flash": {
+   "name": "Mistral 5 Flash",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.1785, 0.51]]
+   ]
+  },
+  "m:Mistral Mistral 5 Nano": {
+   "name": "Mistral 5 Nano",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.0892, 0.255]]
+   ]
+  },
+  "m:Mistral Mistral Small 4": {
+   "name": "Mistral Small 4",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.1275, 0.51]]
+   ]
+  },
+  "m:DeepSeek DeepSeek V4.1 Flash": {
+   "name": "DeepSeek V4.1 Flash",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-02", [0.3, 1.2], "atc"]
+   ]
+  },
+  "m:SpaceXSI Grok 4.7": {
+   "name": "Grok 4.7",
+   "waehrung": "$",
+   "p": [
+    ["2026-09-21", [2, 6], "acb"]
+   ]
+  },
+  "m:Moonshot Kimi K3.1 Pro": {
+   "name": "Kimi K3.1 Pro",
+   "waehrung": "$",
+   "p": [
+    ["2026-10-24", [2, 10], "acb"]
+   ]
+  },
+  "m:Alibaba Qwen4-Max": {
+   "name": "Qwen4-Max",
+   "waehrung": "$",
+   "p": [
+    ["2026-12-31", [1.425, 4.275]]
+   ]
+  },
+  "m:IONOS gpt-oss-120b": {
+   "name": "gpt-oss-120b",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.15, 0.65]]
+   ]
+  },
+  "m:IONOS Llama 3.3 70B": {
+   "name": "Llama 3.3 70B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.65, 0.65]]
+   ]
+  },
+  "m:IONOS Mistral Small 24B": {
+   "name": "Mistral Small 24B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.1, 0.3]]
+   ]
+  },
+  "m:IONOS Qwen3.5-9B": {
+   "name": "Qwen3.5-9B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.1, 0.15]]
+   ]
+  },
+  "m:IONOS Qwen3.8-27B": {
+   "name": "Qwen3.8-27B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.4, 2.7]]
+   ]
+  },
+  "m:IONOS Qwen3.5-397B": {
+   "name": "Qwen3.5-397B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.6, 3.6]]
+   ]
+  },
+  "m:STACKIT gpt-oss-120b": {
+   "name": "gpt-oss-120b",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.45, 0.65]]
+   ]
+  },
+  "m:STACKIT Llama 3.3 70B": {
+   "name": "Llama 3.3 70B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.45, 0.65]]
+   ]
+  },
+  "m:STACKIT Qwen3.8-27B": {
+   "name": "Qwen3.8-27B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.45, 0.65]]
+   ]
+  },
+  "m:Hetzner GLM 5.3 Flash": {
+   "name": "GLM 5.3 Flash",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.1, 0.4]]
+   ]
+  },
+  "m:Hetzner GLM 5.3": {
+   "name": "GLM 5.3",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.63, 2.52]]
+   ]
+  },
+  "m:Hetzner Qwen4-35B": {
+   "name": "Qwen4-35B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.055, 0.33]]
+   ]
+  },
+  "m:OVHcloud gpt-oss-120b": {
+   "name": "gpt-oss-120b",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.08, 0.4]]
+   ]
+  },
+  "m:OVHcloud Mistral Small 24B": {
+   "name": "Mistral Small 24B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.09, 0.28]]
+   ]
+  },
+  "m:OVHcloud Qwen3.5-9B": {
+   "name": "Qwen3.5-9B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.1, 0.15]]
+   ]
+  },
+  "m:OVHcloud DeepSeek V4.1 Flash": {
+   "name": "DeepSeek V4.1 Flash",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.27, 1.08]]
+   ]
+  },
+  "m:Scaleway gpt-oss-120b": {
+   "name": "gpt-oss-120b",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.15, 0.6]]
+   ]
+  },
+  "m:Scaleway Llama 3.3 70B": {
+   "name": "Llama 3.3 70B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.9, 0.9]]
+   ]
+  },
+  "m:Scaleway Mistral Small 24B": {
+   "name": "Mistral Small 24B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.15, 0.35]]
+   ]
+  },
+  "m:Scaleway Qwen3.8-27B": {
+   "name": "Qwen3.8-27B",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.6, 3.3]]
+   ]
+  },
+  "m:Scaleway GLM 5.3": {
+   "name": "GLM 5.3",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [1.8, 5.5]]
+   ]
+  },
+  "m:Scaleway DeepSeek V4.1 Flash": {
+   "name": "DeepSeek V4.1 Flash",
+   "waehrung": "€",
+   "p": [
+    ["2026-12-31", [0.6, 1.8]]
+   ]
+  }
+ },
+ "chronik": [
+  {
+   "art": "p",
+   "name": "Google AI Ultra, USA",
+   "waehrung": "$",
+   "datum": "2026-05-19",
+   "alt": [250],
+   "neu": [200],
+   "quelle": "cloudzero"
+  },
+  {
+   "art": "m",
+   "name": "GPT-5.6 Sol",
+   "waehrung": "$",
+   "datum": "2026-12-02",
+   "alt": [4, 20],
+   "neu": [5, 30],
+   "quelle": "acb"
+  },
+  {
+   "art": "m",
+   "name": "DeepSeek V4-Pro",
+   "waehrung": "$",
+   "datum": "2026-08-16",
+   "alt": [0.435, 0.87],
+   "neu": [1.32, 3.96],
+   "quelle": "acb"
+  },
+  {
+   "art": "m",
+   "name": "GPT-6 Sol, Nachfolger von GPT-5.6 Sol",
+   "waehrung": "$",
+   "datum": "2026-09-22",
+   "alt": [4, 20],
+   "neu": [2, 10],
+   "quelle": "acb"
+  }
+ ],
+ "quellen": {
+  "vodafone": ["Vodafone, Stand 15. Jänner 2026", "https://www.vodafone.de/featured/digital-life/chatgpt-abo-kosten-vergleich/"],
+  "gwb": ["GoogleWatchBlog, 20. Mai 2026", "https://www.googlewatchblog.de/2026/05/google-one-upgrade-fuer-die-drei-ki-abos-youtube-premium-neues-paket-und-preissenkung-google-ai/"],
+  "t3n": ["t3n, 10. Juni 2026", "https://t3n.de/news/?p=1746819"],
+  "ssd": ["SSD Nodes, 16. September 2026", "https://www.ssdnodes.com/learn/lang/de/claude-pro-and-max-in-germany-what-you-pay"],
+  "cloudzero": ["CloudZero, Chronik 2026", "https://www.cloudzero.com/blog/ai-pricing-changes/"],
+  "tutkit": ["TutKit, Stand 14. November 2026", "https://www.tutkit.com/de/magazin/1085-ki-abos-vergleich-chatgpt-claude-gemini-copilot"],
+  "acb": ["AICostBudget, Daten unter CC BY 4.0", "https://github.com/aicostbudget/ai-api-pricing-data"],
+  "atc": ["AI Token Cost, 2. Dezember 2026", "https://aitokencost.dev/ai-api-price-changes/"]
+ }
+}

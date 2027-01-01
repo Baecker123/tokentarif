@@ -1,6 +1,6 @@
 # CostKoala
 
-Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach baut sich die ganze Website neu.
+KI-Finder für Privatpersonen, KI nach Branche und Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach baut sich die ganze Website neu.
 
 ## Wo was liegt
 - `seite/`: Preise (`preise.json`), Verlauf, Logo, Schrift und Vorschaubild
@@ -15,7 +15,20 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 2. Impressum und Datenschutz ergänzen.
 3. Erst dann `live` auf `true` setzen. Damit verschwindet der Testhinweis, und Google und KI-Suchen dürfen die Seite aufnehmen.
 
+## Feedback
+Das Formular liegt unter `/feedback/`. Wohin es geht, steht in `konfig.json` unter `feedback`:
+- `mail`: Mailadresse. Beim Absenden öffnet sich das Mailprogramm mit fertigem Text.
+- `url`: Adresse eines Formulardienstes. Dann kommt die Nachricht direkt an, ohne Mailprogramm. `url` geht vor `mail`.
+- Beides leer: Der Text lässt sich nur kopieren.
+
+## Preisverlauf
+`seite/preisverlauf.json` enthält jeden Preis mit Datum. `skripte/verlauf.mjs` vergleicht bei jedem Lauf die heutigen Preise mit dem letzten Eintrag und hängt Änderungen an, auch bei Abos. Daraus entstehen `/preisverlauf/`, `preisverlauf.csv` und der Feed `preisverlauf.xml`.
+- **Echte Preisänderung:** nur `seite/preise.json` ändern, der Verlauf ergänzt sich selbst.
+- **Eigener Fehler korrigiert:** zusätzlich den letzten Wert in `seite/preisverlauf.json` auf denselben Preis setzen. Sonst steht dort eine Änderung, die es nie gab.
+- `chronik` sind Änderungen bei Tarifen, die wir nicht laufend verfolgen. Jeder ältere Eintrag braucht eine Quelle aus `quellen`.
+
 ## Was automatisch läuft
+- **Zweimal je Stunde gestartet:** GitHub lässt geplante Läufe manchmal aus. Schlägt das Veröffentlichen fehl, wird es nach 45 und nach 120 Sekunden noch einmal versucht.
 - **Stündlich:** große Modelle über OpenRouter, Mistral über die offizielle Preisliste, Wechselkurs der EZB.
 - **Täglich:** Abgleich der Hoster und Abos, soweit deren Preisseiten lesbar sind. Diese Preise werden nur gemeldet, nicht automatisch geändert.
 - Sprünge über 30 % warten auf Freigabe. Hinweise stehen im Issue „Preise prüfen“.
@@ -37,5 +50,5 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 - Private Abos im Kostencheck (`abos` mit Feld `privat`) bekommen ihren Preis beim Bauen aus dem Feld `privat`, geteilt durch 1,2. Preis also nur dort ändern. Auf Vergleichsseiten erscheinen sie nicht.
 - Neue Branche: Aufgaben in `vorlage/branchen-mehr.js`, Texte in `vorlage/branchen-mehr-texte.mjs`, Gruppe in `BGR` und Suchwörter in `BSUCH` (`vorlage/branchen.js`), Koala in `DING` (`vorlage/koala.js`).
 - Neues privates Thema: Eintrag in `ZWECKE`, Gewichte in `GEW`, Gruppe in `GRP`, Suchwörter in `SUCH` (`vorlage/privat.js`), Kurzname in `KURZ` (`vorlage/privatui.js`). Der Sieger muss gleich `ki` sein.
-- `vorlage/suche.js`: Suche über Themen und Branchen. „Als Bild teilen“ (`teilen` in `vorlage/privatui.js`) zeichnet das Ergebnis im Browser als Story-Bild.
+- `vorlage/suche.js`: Suche über Themen und Branchen. Versteht ganze Sätze und Tippfehler. Enter führt direkt zur Empfehlung. `SUCH` enthält die Wörter je Thema, Einträge mit Bindestrich sind Wendungen (alle Teile müssen vorkommen), `WENDUNG` feste Regeln, `SONDER` heikle Anfragen (Krise, Notfall, Verbotenes). „Als Bild teilen“ (`teilen` in `vorlage/privatui.js`) zeichnet das Ergebnis im Browser als Story-Bild.
 - Anrede: Privatbereich (`/`, `/privat/…`, `/ueber-uns/`) mit „du“, Branchen und Firmen mit „Sie“.
