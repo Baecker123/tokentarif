@@ -38,3 +38,4 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 - Neue Branche: Aufgaben in `vorlage/branchen-mehr.js`, Texte in `vorlage/branchen-mehr-texte.mjs`, Gruppe in `BGR` und Suchwörter in `BSUCH` (`vorlage/branchen.js`), Koala in `DING` (`vorlage/koala.js`).
 - Neues privates Thema: Eintrag in `ZWECKE`, Gewichte in `GEW`, Gruppe in `GRP`, Suchwörter in `SUCH` (`vorlage/privat.js`), Kurzname in `KURZ` (`vorlage/privatui.js`). Der Sieger muss gleich `ki` sein.
 - `vorlage/suche.js`: Suche über Themen und Branchen. „Als Bild teilen“ (`teilen` in `vorlage/privatui.js`) zeichnet das Ergebnis im Browser als Story-Bild.
+- Anrede: Privatbereich (`/`, `/privat/…`, `/ueber-uns/`) mit „du“, Branchen und Firmen mit „Sie“.
