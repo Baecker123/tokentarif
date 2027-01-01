@@ -12,7 +12,7 @@ KI-Finder für Privatpersonen, KI nach Branche und Kostencheck für Firmen. Die 
 
 ## Domain und Freigabe für Google
 1. In `konfig.json` die `adresse` auf die neue Domain ändern.
-2. Impressum und Datenschutz ergänzen.
+2. Impressum und Datenschutz stehen in `skripte/bauen.mjs` (Abschnitt „Impressum und Datenschutz“). Bei neuen Diensten, Partnerlinks, Besucherzählung oder einem Gewerbe dort mitändern.
 3. Erst dann `live` auf `true` setzen. Damit verschwindet der Testhinweis, und Google und KI-Suchen dürfen die Seite aufnehmen.
 
 ## Feedback
