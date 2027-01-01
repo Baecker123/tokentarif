@@ -1,8 +1,8 @@
 {
- "geprueft": "2026-12-31T23:50:41.885Z",
+ "geprueft": "2027-01-01T23:15:45.974Z",
  "kurs": 1.0585,
  "kursDatum": "2026-12-31",
- "seitenGeprueft": "2027-01-01",
+ "seitenGeprueft": "2027-01-02",
  "hinweise": [],
  "seiten": {
   "IONOS": "https://cloud.ionos.de/preise",
@@ -264,7 +264,7 @@
     "cache miss"
    ],
    "fenster": 700,
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Grok 4.7",
@@ -325,7 +325,7 @@
     "gpt-oss-120b",
     "GPT oss 120b"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Llama 3.3 70B",
@@ -344,7 +344,7 @@
     "llama-3.3-70b",
     "Llama-3_3-70B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Mistral Small 24B",
@@ -363,7 +363,7 @@
     "mistral-small-3.2",
     "Mistral-Small-3.2"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen3.5-9B",
@@ -377,7 +377,7 @@
    "rabatt": 0,
    "rabattEu": 0,
    "denkt": 1,
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen3.8-27B",
@@ -395,7 +395,7 @@
     "Qwen3.8-27B",
     "Qwen3.8 27B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen3.5-397B",
@@ -413,7 +413,7 @@
     "Qwen3.5-397B-A17B",
     "Qwen3.5-397B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "gpt-oss-120b",
@@ -431,7 +431,7 @@
     "gpt-oss-120b",
     "GPT oss 120b"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Llama 3.3 70B",
@@ -450,7 +450,7 @@
     "llama-3.3-70b",
     "Llama-3_3-70B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen3.8-27B",
@@ -468,7 +468,7 @@
     "Qwen3.8-27B",
     "Qwen3.8 27B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "GLM 5.3 Flash",
@@ -482,7 +482,7 @@
    "rabatt": 0,
    "rabattEu": 0,
    "denkt": 1,
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "GLM 5.3",
@@ -500,7 +500,7 @@
     "GLM 5.3",
     "glm-5.3"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen4-35B",
@@ -518,7 +518,7 @@
     "Qwen4 35B",
     "Qwen4-35B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "gpt-oss-120b",
@@ -536,7 +536,7 @@
     "gpt-oss-120b",
     "GPT oss 120b"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Mistral Small 24B",
@@ -555,7 +555,7 @@
     "mistral-small-3.2",
     "Mistral-Small-3.2"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen3.5-9B",
@@ -569,7 +569,7 @@
    "rabatt": 0,
    "rabattEu": 0,
    "denkt": 1,
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "DeepSeek V4.1 Flash",
@@ -589,7 +589,7 @@
     "DeepSeek-V4.1-Flash",
     "deepseek-flash"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "gpt-oss-120b",
@@ -607,7 +607,7 @@
     "gpt-oss-120b",
     "GPT oss 120b"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Llama 3.3 70B",
@@ -626,7 +626,7 @@
     "llama-3.3-70b",
     "Llama-3_3-70B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Mistral Small 24B",
@@ -645,7 +645,7 @@
     "mistral-small-3.2",
     "Mistral-Small-3.2"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "Qwen3.8-27B",
@@ -663,7 +663,7 @@
     "Qwen3.8-27B",
     "Qwen3.8 27B"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "GLM 5.3",
@@ -681,7 +681,7 @@
     "GLM 5.3",
     "glm-5.3"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "modell": "DeepSeek V4.1 Flash",
@@ -701,7 +701,7 @@
     "DeepSeek-V4.1-Flash",
     "deepseek-flash"
    ],
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   }
  ],
  "abos": [
@@ -804,7 +804,7 @@
    "hinweis": "Microsoft-365-Lizenz kommt dazu",
    "geprueft": "2026-12-25",
    "url": "https://www.microsoft.com/de-de/copilot/pricing/business",
-   "bestaetigt": "2027-01-01",
+   "bestaetigt": "2027-01-02",
    "tipp": "Copilot Business gibt es nur für Firmen bis 300 Nutzer.",
    "firmaMax": 300
   },
@@ -832,7 +832,7 @@
    "euText": "EU-Datengrenze mit Ausnahmen",
    "hinweis": "Microsoft 365 Business Standard und Copilot in einem Preis",
    "geprueft": "2026-12-31",
-   "bestaetigt": "2027-01-01",
+   "bestaetigt": "2027-01-02",
    "url": "https://www.microsoft.com/de-de/microsoft-365/business/microsoft-365-business-standard-with-copilot",
    "tipp": "Wer Copilot kaum nutzt, braucht nur Business Standard ohne Copilot."
   },
@@ -911,7 +911,7 @@
    "euText": "Beim Anbieter klären",
    "hinweis": "Eigenständig ohne Workspace, Listenpreis in Dollar. 30 Tage Test für bis zu 5 Personen",
    "tipp": "Haben Sie schon Google Workspace, ist Gemini dort bereits enthalten.",
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "waehrung": "$",
@@ -960,7 +960,7 @@
    "hinweis": "Ein Anbieter: Anthropic, Listenpreis in Dollar",
    "geprueft": "2026-12-31",
    "url": "https://claude.com/pricing",
-   "bestaetigt": "2027-01-01",
+   "bestaetigt": "2027-01-02",
    "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs."
   },
   {
@@ -985,7 +985,7 @@
    "hinweis": "Höhere Nutzungsgrenzen, Listenpreis in Dollar",
    "geprueft": "2026-12-31",
    "url": "https://claude.com/pricing",
-   "bestaetigt": "2027-01-01",
+   "bestaetigt": "2027-01-02",
    "tipp": "Der Listenpreis gilt in Dollar und schwankt für Sie mit dem Wechselkurs.",
    "klasse": "premium",
    "basis": "claude"
@@ -1053,7 +1053,7 @@
    "hinweis": "Modelle mehrerer Anbieter",
    "geprueft": "2026-12-18",
    "url": "https://langdock.com/de/pricing",
-   "bestaetigt": "2027-01-01",
+   "bestaetigt": "2027-01-02",
    "tipp": "Ab der 51. Lizenz wird jede weitere günstiger."
   },
   {
@@ -1093,7 +1093,7 @@
    "hinweis": "Wie Core, dazu mehr Kontrolle und Workflow-Läufe",
    "geprueft": "2026-12-18",
    "url": "https://langdock.com/de/pricing",
-   "bestaetigt": "2027-01-01",
+   "bestaetigt": "2027-01-02",
    "tipp": "Ab der 51. Lizenz wird jede weitere günstiger.",
    "klasse": "plus",
    "basis": "langdock-core"
@@ -1196,7 +1196,7 @@
    "geprueft": "2026-11-11",
    "url": "https://innogpt.de/preis",
    "tipp": "Reicht Ihnen ein einzelner KI-Anbieter? Schalten Sie die Anforderung ab, dann erscheinen günstigere Abos.",
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "id": "meingpt",
@@ -1221,7 +1221,7 @@
    "geprueft": "2026-12-31",
    "url": "https://meingpt.com/preise",
    "tipp": "10 € KI-Kontingent je Lizenz und Monat sind enthalten. Danach läuft ein einfaches Modell kostenlos weiter.",
-   "bestaetigt": "2027-01-01"
+   "bestaetigt": "2027-01-02"
   },
   {
    "id": "chatgpt-plus",
