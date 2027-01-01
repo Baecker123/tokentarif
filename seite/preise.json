@@ -1351,10 +1351,10 @@
    "id": "go",
    "tool": "ChatGPT",
    "tarif": "Go",
-   "preis": 7.99,
+   "preis": 8,
    "stufe": 1,
    "url": "https://chatgpt.com/de-DE/pricing/",
-   "geprueft": "2026-12-31"
+   "geprueft": "2026-12-20"
   },
   {
    "id": "plus",
