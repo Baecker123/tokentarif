@@ -25,7 +25,7 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 
 ## Zwei Welten: Firmen und Privat
 
-- `/` und alle bisherigen Seiten sind für Firmen, `/privat/` und alles darunter für Privatpersonen. Der Umschalter steht oben in der Kopfzeile (`huelle` in `skripte/bauen.mjs`).
+- `/` ist die Startseite für Privatpersonen (KI-Finder), `/privat/<thema>/` die Themen. `/branchen/` enthält alle Berufe, `/firmen/` den Kostencheck. Die drei Reiter und Menüs stehen in `huelle` in `skripte/bauen.mjs` (`welt`, `nav`, `reiter`). `/privat/` und alte Kostencheck-Links auf `/` leiten weiter.
 - `vorlage/urteil.js` rechnet den Kostencheck (ohne Anzeige, prüfbar). Das Team hat drei Gruppen: täglich, ab und zu, nie. `wege()` baut alle Wege mit Kosten, `anteile()` trennt die Ersparnis in günstigeren Preis, Gratis-Zugang und ungenutzte Lizenzen. Empfohlen wird ein Wechsel erst ab 15 % und 200 € Vorteil gegenüber dem besten Weg ohne Wechsel.
 - `vorlage/app.js` zeigt alles an: Preis je Person im Vergleich, Preis der eigenen Vorgaben, Wege, Punkt für Punkt, Wert der Nutzung, Wachstum, mehrere Tools, Bericht, Excel-Tabelle und Mail.
 - `vorlage/merkmale.js` enthält die Merkmale je Tarif (Anmeldung, Training, Besprechungen, Test) mit Lesedatum `MSTAND`.
@@ -35,3 +35,6 @@ Der KI-Kostencheck für Firmen. Die Preise werden stündlich geprüft, danach ba
 - `vorlage/pp.js` entsteht beim Bauen aus `seite/preise.json` (Feld `privat`) und liegt nicht im Repo. Private Preise nur dort ändern. `nurpreis: 1` heißt: erscheint nicht im Abo-Check.
 - Preise stehen nur in `seite/preise.json`: `abos` (Firmen), `m365` (Microsoft 365 mit und ohne Copilot), `workspace` (Google Workspace Starter und Standard) und `privat` (private Abos). Die Texte zu Gratis-Grenzen stehen in `vorlage/limits.js` und `vorlage/privat.js`.
 - Private Abos im Kostencheck (`abos` mit Feld `privat`) bekommen ihren Preis beim Bauen aus dem Feld `privat`, geteilt durch 1,2. Preis also nur dort ändern. Auf Vergleichsseiten erscheinen sie nicht.
+- Neue Branche: Aufgaben in `vorlage/branchen-mehr.js`, Texte in `vorlage/branchen-mehr-texte.mjs`, Gruppe in `BGR` und Suchwörter in `BSUCH` (`vorlage/branchen.js`), Koala in `DING` (`vorlage/koala.js`).
+- Neues privates Thema: Eintrag in `ZWECKE`, Gewichte in `GEW`, Gruppe in `GRP`, Suchwörter in `SUCH` (`vorlage/privat.js`), Kurzname in `KURZ` (`vorlage/privatui.js`). Der Sieger muss gleich `ki` sein.
+- `vorlage/suche.js`: Suche über Themen und Branchen. „Als Bild teilen“ (`teilen` in `vorlage/privatui.js`) zeichnet das Ergebnis im Browser als Story-Bild.

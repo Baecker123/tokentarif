@@ -1,0 +1,310 @@
+// Weitere Branchen, gleicher Aufbau wie in branchen.js. Dort steht auch die Erklärung der Felder.
+export const MEHR=[
+// ---------- Bauen und Handwerk
+{id:'bau',name:'Baufirma',fuer:'Bauunternehmen',koala:'ziegel',farbe:'#ffe9e0',d:'kunden',wer:'Projektdaten',tasks:[
+['protokoll','Baubesprechungen festhalten','Aus der Mitschrift wird eine Liste mit Aufgaben und Fristen.','Mach aus dieser Mitschrift ein Baustellenprotokoll: Beschluss, zuständig, Frist, offene Mängel. Erfinde nichts: [Mitschrift einfügen]','b',1],
+['behinderung','Behinderungen anzeigen','Sachliche Schreiben an Auftraggeber und Planer.','Schreib eine sachliche Behinderungsanzeige. Ursache: [einfügen]. Betroffene Arbeiten: [einfügen]. Seit: [Datum]. Ohne rechtliche Bewertung.','',1],
+['lv','Leistungsverzeichnisse lesen','Risiken und Lücken vor der Kalkulation finden.','Lies dieses Leistungsverzeichnis. Nenn unklare Positionen, ungewöhnliche Vorgaben und Fragen an den Auftraggeber, jeweils mit Positionsnummer: [Datei anhängen]','',1],
+['nach','Nachträge begründen','Mehrleistungen nachvollziehbar beschreiben.','Formulier aus diesen Notizen eine Begründung für einen Nachtrag: Was war vereinbart, was kam dazu, warum? Setz keine Preise ein: [Notizen einfügen]','',0],
+['einweisung','Einweisung in vielen Sprachen','Sicherheitsregeln für gemischte Trupps.','Übersetz diese Sicherheitsregeln in einfaches Deutsch, [Polnisch] und [Rumänisch]. Kurze Sätze, nummeriert: [Regeln einfügen]','',0],
+['plan','Pläne und Mengen auslesen','Mengen direkt aus Bauplänen ermitteln.','','s',0]]},
+{id:'elektro',name:'Elektriker',fuer:'Elektriker und Elektrotechnik',koala:'blitz',farbe:'#ffe47a',d:'kunden',wer:'Kundendaten',tasks:[
+['angebot','Angebote aus Notizen','Die Begehung wird zum verständlichen Angebot.','Mach aus diesen Notizen einen Angebotstext für eine Elektroinstallation, gegliedert nach Räumen. Keine Preise, fehlende Angaben am Ende auflisten: [Notizen einfügen]','',1],
+['erklaeren','Technik für Kunden erklären','Warum ein neuer Verteiler nötig ist, in einfachen Worten.','Erklär einem Kunden ohne Vorwissen in 100 Wörtern, warum [sein Verteilerkasten erneuert werden muss]. Sachlich, ohne Angst zu machen.','',1],
+['foerder','Förderungen finden','Zuschüsse für Ladestation, Speicher und Photovoltaik.','Welche Förderungen gibt es derzeit in [Bundesland] für [Wallbox und Speicher] in einem [Einfamilienhaus]? Nenn Frist, Höhe und offizielle Quelle.','',1],
+['anleitung','Anleitungen durchsuchen','Die richtige Stelle im Herstellerhandbuch finden.','Wo steht in dieser Anleitung, wie ich [den Wechselrichter in Betrieb nehme]? Nenn Seite und Reihenfolge der Schritte: [PDF anhängen]','',0],
+['uebergabe','Übergabe und Wartung','Kurze Bedienhinweise für Hausbesitzer.','Schreib eine Bedienanleitung auf einer Seite für [Smart-Home-Anlage]. Für Menschen ohne Technikwissen, mit Hilfe bei drei häufigen Problemen.','',0],
+['pruef','Prüfprotokolle','Messwerte erfassen und dokumentieren.','','s',0]]},
+{id:'sanitaer',name:'Installateur & Heizung',fuer:'Installateure und Heizungsbauer',koala:'hahn',farbe:'#dbe7ff',d:'kunden',wer:'Kundendaten',tasks:[
+['anfrage','Notfälle und Anfragen sortieren','Die richtigen Rückfragen vor der Anfahrt.','Beantworte diese Kundenanfrage freundlich. Frag nach Hersteller, Baujahr, Fehlermeldung und Foto vom Typenschild. Sag dazu, was der Kunde bis dahin tun soll: [Anfrage einfügen]','',1],
+['vergleich','Heizsysteme vergleichen','Wärmepumpe, Pellets oder Fernwärme verständlich gegenübergestellt.','Stell für ein [Einfamilienhaus, Baujahr 1985, 150 m²] Wärmepumpe und Pelletheizung gegenüber: Platz, Lärm, Wartung, Voraussetzungen. Keine Preise, offene Fragen am Ende.','',1],
+['angebot','Angebotstexte schreiben','Badumbau und Heizungstausch klar beschreiben.','Schreib aus diesen Notizen einen Angebotstext für [einen Badumbau] mit Ablauf in Wochen. Keine Preise: [Notizen einfügen]','',1],
+['wartung','Wartungskunden anschreiben','Erinnerungen, die nicht nach Werbung klingen.','Schreib eine kurze Erinnerung an die jährliche [Thermenwartung]. Nenn den Nutzen, zwei Terminvorschläge und unsere Telefonnummer als Platzhalter.','',0],
+['foerder','Förderunterlagen zusammenstellen','Welche Nachweise der Kunde braucht.','Lies diese Förderrichtlinie und mach eine Checkliste für unseren Kunden: Was muss vor dem Auftrag passieren, was danach? [Datei anhängen]','',0],
+['telefon','Anrufe annehmen','Ein Telefonassistent nimmt Störungen auf.','','s',0]]},
+{id:'tischler',name:'Tischlerei & Holzbau',fuer:'Tischlereien und Holzbaubetriebe',koala:'saege',farbe:'#ffe9e0',d:'kunden',wer:'Kundendaten',tasks:[
+['idee','Entwürfe zeigen','Erste Bilder für das Kundengespräch.','Zeig dieses [Vorzimmer] mit einem eingebauten Schrank aus [heller Eiche, grifflos, bis zur Decke]. Wände, Tür und Boden bleiben gleich. [Foto anhängen]','',1],
+['angebot','Angebote beschreiben','Material, Oberfläche und Montage in klaren Worten.','Schreib einen Angebotstext für [eine Küche aus Eiche]. Beschreib Material, Oberfläche, Beschläge und Montage. Keine Preise: [Notizen einfügen]','',1],
+['pflege','Pflegehinweise','Ein Blatt für jedes Möbelstück.','Schreib eine Pflegeanleitung für [eine geölte Eichenplatte]. Was mache ich bei Flecken, Kratzern und einmal im Jahr? Höchstens eine Seite.','',1],
+['web','Projekte für die Website','Aus Fotos und Stichworten wird eine Referenz.','Schreib zu diesem Projekt einen Text mit 120 Wörtern für unsere Website: Wunsch, Lösung, Material. Ohne Superlative: [Stichworte einfügen]','',0],
+['lehrling','Lehrlinge gewinnen','Ehrliche Einblicke in den Beruf.','Schreib drei kurze Beiträge für Instagram, die zeigen, wie ein Tag als Lehrling in unserer Tischlerei aussieht: [Stichworte einfügen]','',0],
+['cnc','Zuschnitt und CNC','Platten sparen und Programme erzeugen.','','s',0]]},
+{id:'maler',name:'Maler & Bodenleger',fuer:'Maler und Bodenleger',koala:'roller',farbe:'#dbe7ff',d:'kunden',wer:'Kundendaten',tasks:[
+['farbe','Farben am Foto zeigen','Der Kunde sieht sein Wohnzimmer schon fertig.','Zeig dieses Zimmer mit [salbeigrüner Wand hinter dem Sofa], die anderen Wände bleiben weiß. Möbel und Licht unverändert. [Foto anhängen]','',1],
+['angebot','Angebote schreiben','Flächen, Vorarbeiten und Anstriche ordnen.','Mach aus diesen Aufmaß-Notizen einen Angebotstext: je Raum Fläche, Vorarbeit, Anzahl der Anstriche. Keine Preise, Rechnungen zur Kontrolle zeigen: [Notizen einfügen]','',1],
+['ablauf','Kunden vorbereiten','Was muss vor dem ersten Tag weggeräumt sein?','Schreib eine kurze Nachricht an den Kunden: Was er vor Beginn am [Datum] ausräumen soll, wie lange es dauert und wann er die Räume wieder nutzen kann.','',1],
+['reklamation','Reklamationen beantworten','Ruhig und lösungsorientiert.','Beantworte diese Beschwerde freundlich. Zeig Verständnis, schlag einen Besichtigungstermin vor und gib noch keine Schuld zu: [Text ohne Namen einfügen]','',0],
+['stoff','Gefahrstoffe verstehen','Sicherheitsdatenblätter kurz zusammengefasst.','Fass dieses Sicherheitsdatenblatt zusammen: Schutzausrüstung, Lüftung, Entsorgung, Erste Hilfe. Mit Abschnittsnummer: [Datei anhängen]','',0]]},
+{id:'dach',name:'Dachdecker & Spengler',fuer:'Dachdecker und Spengler',koala:'dachl',farbe:'#ffe47a',d:'kunden',wer:'Kundendaten',tasks:[
+['bericht','Schadensberichte','Aus Fotos und Stichworten wird ein Bericht für Kunde und Versicherung.','Schreib aus diesen Notizen einen sachlichen Schadensbericht nach einem [Hagel]: Ort, Zustand, Schaden, nötige Sofortmaßnahme. Keine Schuldfrage, keine Preise: [Notizen einfügen]','',1],
+['angebot','Angebote verständlich machen','Aufbau und Dämmung ohne Fachsprache.','Erklär einem Hausbesitzer diesen Dachaufbau in einfachen Worten und warum [die Dämmung stärker sein muss]. Höchstens 120 Wörter: [Aufbau einfügen]','',1],
+['termin','Wetter und Termine','Freundlich verschieben, wenn es regnet.','Schreib eine kurze Nachricht: Wegen [Regen] verschieben wir den Termin vom [Datum] auf [Datum]. Erklär kurz, warum das für das Dach wichtig ist.','',1],
+['foerder','Sanierungsförderung','Bedingungen und Fristen heraussuchen.','Welche Förderungen gibt es derzeit in [Bundesland] für [Dachdämmung]? Nenn Bedingungen, Frist und offizielle Quelle.','',0],
+['drohne','Dach aus der Luft vermessen','Flächen aus Drohnenbildern berechnen.','','s',0]]},
+{id:'metall',name:'Metallbau & Schlosserei',fuer:'Metallbau und Schlossereien',koala:'mutter',farbe:'#dbe7ff',d:'kunden',wer:'Kundendaten',tasks:[
+['anfrage','Technische Anfragen prüfen','Fehlende Maße und Angaben sofort erkennen.','Prüf diese Anfrage für [ein Geländer]. Welche Angaben fehlen uns für ein Angebot? Schreib eine freundliche Rückfrage mit nummerierter Liste: [Anfrage einfügen]','',1],
+['anweisung','Arbeitsanweisungen','Schritt für Schritt für die Werkstatt.','Mach aus diesen Stichworten eine Arbeitsanweisung für [das Schweißen von Rahmen]: Material, Vorbereitung, Schritte, Prüfung. Lücken markieren: [Stichworte einfügen]','',1],
+['doku','Dokumentation für Kunden','Wartungsanleitung und Übergabe.','Schreib eine Wartungsanleitung auf einer Seite für [ein Schiebetor]. Was prüft der Kunde selbst, was die Fachfirma?','',1],
+['norm','Normen nachschlagen','Den richtigen Abschnitt in eigenen Unterlagen finden.','In welchem Abschnitt dieser Unterlagen steht etwas zu [Geländerhöhe]? Zitier den Satz und nenn die Seite: [Datei anhängen]','',0],
+['englisch','Lieferanten im Ausland','Anfragen auf Englisch und Italienisch.','Schreib diese Anfrage auf [Italienisch]. Technische Begriffe zusätzlich auf Deutsch in Klammern: [Text einfügen]','',0]]},
+{id:'reinigung',name:'Reinigung',fuer:'Reinigungsfirmen',koala:'eimer',farbe:'#d8f0e4',d:'kunden',wer:'Kundendaten',tasks:[
+['plan','Reinigungspläne','Aufgaben nach Raum und Häufigkeit ordnen.','Mach einen Reinigungsplan für [eine Arztpraxis mit 6 Räumen]: täglich, wöchentlich, monatlich. Als Tabelle mit Feld zum Abzeichnen.','',1],
+['sprache','Anweisungen übersetzen','Klare Regeln in der Sprache des Teams.','Übersetz diese Anweisung in einfaches Deutsch, [Serbisch] und [Arabisch]. Warnhinweise zuerst, kurze Sätze: [Text einfügen]','',1],
+['angebot','Angebote für Objekte','Leistungen je Fläche klar beschreiben.','Schreib ein Angebot für die Unterhaltsreinigung von [800 m² Büro, 3-mal pro Woche]. Leistungen als Liste, keine Preise, offene Fragen am Ende.','',1],
+['beschwerde','Beschwerden klären','Freundlich antworten und Lösung anbieten.','Beantworte diese Beschwerde: Verständnis, Nachreinigung bis [Datum], Ansprechperson. Höchstens 80 Wörter: [Text einfügen]','',0],
+['stelle','Personal finden','Anzeigen in einfacher Sprache.','Schreib eine Stellenanzeige für [Reinigungskraft, 20 Stunden, abends] in einfachem Deutsch. Nenn Lohn, Ort und Bewerbung per WhatsApp.','',0]]},
+{id:'garten',name:'Gartenbau & Landschaft',fuer:'Gartenbau und Landschaftspflege',koala:'baum',farbe:'#d8f0e4',d:'kunden',wer:'Kundendaten',tasks:[
+['entwurf','Gartenideen zeigen','Vorher und nachher auf einem Foto.','Zeig diesen Garten mit [einer Holzterrasse, Gräsern und einer Hecke]. Haus und Nachbargrundstück bleiben gleich. [Foto anhängen]','',1],
+['pflanzen','Pflanzlisten erstellen','Passend zu Boden, Licht und Pflege.','Schlag zehn Pflanzen für ein Beet vor: [Halbschatten, lehmiger Boden, pflegeleicht, bienenfreundlich]. Als Tabelle mit Höhe, Blütezeit und Abstand.','',1],
+['pflege','Pflegepläne für Kunden','Was ist in welchem Monat zu tun?','Mach einen Pflegekalender von März bis November für [Rasen, Hecke und Rosen]. Je Monat höchstens drei Aufgaben.','',1],
+['angebot','Angebote schreiben','Erdarbeiten, Pflanzung und Pflege ordnen.','Mach aus diesen Notizen einen Angebotstext mit Positionen für Erdarbeiten, Material, Pflanzung und Pflege. Keine Preise: [Notizen einfügen]','',0],
+['bestimmen','Krankheiten erkennen','Erste Einschätzung nach Foto.','Welche Krankheit oder welcher Schädling könnte das an dieser [Buche] sein? Nenn zwei Möglichkeiten und wie ich sie unterscheide. [Foto anhängen]','',0]]},
+// ---------- Handel
+{id:'onlineshop',name:'Onlineshop',fuer:'Onlineshops',koala:'wagen',farbe:'#ffe47a',d:'kunden',wer:'Kundendaten',tasks:[
+['produkt','Produkttexte in Serie','Einheitliche Texte für viele Artikel.','Schreib zu jeder Zeile dieser Tabelle einen Titel mit höchstens 60 Zeichen und eine Beschreibung mit 80 Wörtern. Nur Angaben aus der Tabelle verwenden: [Tabelle anhängen]','',1],
+['service','Kundenmails vorbereiten','Lieferung, Rückgabe und Gutscheine.','Schreib fünf Antwortvorlagen für die häufigsten Fragen: Lieferzeit, Rückgabe, falsche Größe, defekter Artikel, Gutschein. Unsere Regeln: [einfügen]','',1],
+['werbung','Anzeigen und Newsletter','Varianten zum Testen.','Schreib acht Anzeigentexte für [Produkt]: je vier mit Nutzen und vier mit Frage. Überschrift höchstens 30 Zeichen, Text höchstens 90 Zeichen.','',1],
+['suche','Besser gefunden werden','Kategorietexte und häufige Fragen.','Schreib für die Kategorie [Wanderschuhe] eine Einleitung mit 80 Wörtern und fünf echte Kundenfragen mit kurzer Antwort. Erfinde keine Testergebnisse.','',0],
+['retoure','Rücksendungen auswerten','Gründe erkennen und Texte verbessern.','Werte diese Rücksendegründe aus. Welche drei Probleme kommen am häufigsten vor, bei welchen Artikeln? Zeig die Zahlen: [Tabelle ohne Namen anhängen]','',0],
+['chat','Chat und Suche im Shop','Ein Assistent berät direkt auf der Seite.','','s',0]]},
+{id:'grosshandel',name:'Großhandel',fuer:'Großhändler',koala:'kisten',farbe:'#ffe9e0',d:'kunden',wer:'Kundendaten',tasks:[
+['bestell','Bestellungen aus Mails lesen','Artikel und Mengen als Tabelle.','Lies diese Bestellung und mach eine Tabelle mit Artikelnummer, Bezeichnung, Menge und Liefertermin. Unklare Zeilen markieren: [Mail ohne Namen einfügen]','',1],
+['preis','Preiserhöhungen ankündigen','Klar und respektvoll.','Schreib eine Mitteilung an Kunden: Ab [Datum] steigen die Preise für [Warengruppe] um [x] %. Grund: [einfügen]. Nenn, was gleich bleibt.','',1],
+['vergleich','Lieferanten vergleichen','Angebote nebeneinander stellen.','Vergleich diese drei Angebote in einer Tabelle: Preis, Mindestmenge, Lieferzeit, Zahlungsziel. Nenn Lücken, gib keine Empfehlung: [Dateien anhängen]','',1],
+['daten','Artikeldaten vereinheitlichen','Schreibweisen und Maße angleichen.','Bring diese Artikelliste in ein einheitliches Format: Name, Größe in cm, Gewicht in kg, Farbe. Ändere keine Werte und markiere Widersprüche: [Tabelle anhängen]','',0],
+['aussen','Besuche vorbereiten','Kurzes Blatt für den Außendienst.','Fass diese Notizen zu einem Kunden auf einer halben Seite zusammen: letzte Themen, offene Punkte, drei Fragen für den Besuch: [Notizen ohne Namen einfügen]','',0],
+['bestand','Bestand vorhersagen','Nachbestellen, bevor etwas fehlt.','','s',0]]},
+{id:'baeckerei',name:'Bäckerei & Fleischerei',fuer:'Bäckereien und Fleischereien',koala:'brot',farbe:'#ffe9e0',d:'allgemein',wer:'Kundendaten',tasks:[
+['angebot','Wochenangebote','Tafel, Aushang und Instagram in einem.','Schreib aus dieser Liste ein Wochenangebot: kurz für die Tafel, mit einem Satz je Produkt für den Aushang und locker für Instagram: [Liste einfügen]','',1],
+['rezept','Mengen umrechnen','Rezepte für andere Stückzahlen.','Rechne dieses Rezept von [50] auf [180] Stück um. Zeig den Rechenweg und runde auf ganze 5 Gramm: [Rezept einfügen]','',1],
+['allergen','Produktschilder','Einheitliche Schilder für die Theke.','Mach aus diesen Angaben einheitliche Schilder: Name, ein Satz, Zutaten, Allergene. Übernimm die Allergene genau und ergänze nichts: [Angaben einfügen]','',1],
+['stelle','Lehrlinge finden','Ehrlich über frühes Aufstehen.','Schreib eine Anzeige für [Bäckerlehrling]. Sprich die Arbeitszeiten offen an und nenn, was dafür gut ist: freie Nachmittage, [weitere Punkte].','',0],
+['dienst','Dienstpläne','Filialen und Schichten verteilen.','Mach einen Wochenplan für [6] Personen und [2] Filialen. Öffnungszeiten: [einfügen]. Wünsche: [einfügen]. Zeig, wo jemand fehlt.','',0],
+['menge','Backmengen vorhersagen','Weniger Ware am Abend übrig.','','s',0]]},
+{id:'apotheke',name:'Apotheke',fuer:'Apotheken',koala:'kreuz',farbe:'#d8f0e4',d:'heikel',g:1,wer:'Gesundheitsdaten',tasks:[
+['info','Infoblätter in einfacher Sprache','Einnahme und Lagerung verständlich erklärt.','Schreib dieses Infoblatt zu [richtiger Inhalation] in einfacher Sprache um. Dosierungen und Warnhinweise bleiben unverändert: [Text einfügen]','',1],
+['aushang','Aushänge und Aktionen','Notdienst, Impfungen, Kosmetik.','Schreib einen Aushang zu unserer Aktion [Blutdruckmessung im März]. Höchstens 60 Wörter, keine Heilversprechen.','',1],
+['schulung','Team schulen','Kurze Fälle zum Üben.','Erstell fünf Übungsfälle für das Beratungsgespräch zu [Erkältungsmitteln] mit Musterfragen. Die Lösungen prüft unsere Apothekerin.','',1],
+['uebersetzen','Übersetzen am Tresen','Einfache Sätze in anderen Sprachen.','Übersetz diese allgemeinen Hinweise ins [Ukrainische] und [Türkische], dazu die Aussprache: [Hinweise ohne Patientenbezug einfügen]','',0],
+['rundmail','Rückrufe zusammenfassen','Lange Rundschreiben auf einen Blick.','Fass dieses Rundschreiben zusammen: betroffene Produkte, Chargen, was ist bis wann zu tun? Übernimm Nummern genau: [Datei anhängen]','',0],
+['wechsel','Wechselwirkungen prüfen','Nur mit geprüfter Datenbank.','','s',0]]},
+{id:'mode',name:'Mode & Boutique',fuer:'Modegeschäfte und Boutiquen',koala:'buegel',farbe:'#ffe9e0',d:'kunden',wer:'Kundendaten',tasks:[
+['post','Neue Ware zeigen','Texte für Instagram und Schaufenster.','Schreib drei Instagram-Texte zu dieser neuen Ware: einen kurzen, einen mit Styling-Tipp und einen mit Frage an die Kundinnen. [Stichworte einfügen]','',1],
+['newsletter','Stammkunden einladen','Persönlich, nicht wie eine Werbemail.','Schreib eine Einladung zum [Herbst-Abend] am [Datum] an unsere Stammkunden. Herzlich, höchstens 90 Wörter, mit Bitte um Anmeldung.','',1],
+['schild','Pflege und Material erklären','Kleine Kärtchen zu Stoffen.','Erklär in zwei Sätzen, was [Merinowolle] besonders macht und wie man sie wäscht. Für ein Kärtchen am Regal.','',1],
+['aktion','Aktionen planen','Kalender für das ganze Jahr.','Schlag für ein kleines Modegeschäft in [Ort] zwölf Aktionen vor, eine je Monat. Aufwand gering, je ein Satz zur Umsetzung.','',0],
+['zahlen','Verkäufe verstehen','Größen und Farben auswerten.','Welche Größen und Farben verkaufen sich in dieser Liste am besten, welche bleiben liegen? Zeig die Zahlen: [Tabelle anhängen]','',0]]},
+{id:'blumen',name:'Floristik',fuer:'Blumengeschäfte und Floristen',koala:'blume',farbe:'#ffe9e0',d:'allgemein',wer:'Kundendaten',tasks:[
+['karte','Kartentexte','Hochzeit, Geburt und Trauer.','Schreib fünf kurze Texte für eine Karte zu [einem Trauerkranz, von den Arbeitskollegen]. Würdevoll, höchstens 15 Wörter, ohne Zitate.','',1],
+['angebot','Hochzeitsangebote','Aus dem Gespräch wird ein Konzept.','Mach aus diesen Notizen ein Angebot für den Blumenschmuck einer Hochzeit: Brautstrauß, Kirche, Tische, Ablauf. Keine Preise: [Notizen einfügen]','',1],
+['post','Beiträge zur Saison','Ideen für jeden Monat.','Gib mir acht Ideen für Beiträge im [Februar], passend zu Valentinstag und Frühblühern. Je ein Satz Text und ein Vorschlag für das Foto.','',1],
+['pflege','Pflegetipps zum Mitgeben','Damit der Strauß länger hält.','Schreib Pflegetipps für [Tulpen] in vier kurzen Punkten zum Ausdrucken. Für Kunden ohne Vorwissen.','',0],
+['plan','Einkauf planen','Mengen für Feiertage schätzen.','Hier sind unsere Verkäufe zum Muttertag der letzten drei Jahre. Welche Menge erscheint heuer sinnvoll? Zeig Rechenweg und Unsicherheit: [Zahlen einfügen]','',0]]},
+// ---------- Gesundheit und Tiere
+{id:'zahnarzt',name:'Zahnarztpraxis',fuer:'Zahnarztpraxen und Kieferorthopädie',koala:'zahn',farbe:'#dbe7ff',d:'heikel',g:1,wer:'Patientendaten',tasks:[
+['aufklaerung','Behandlungen erklären','Verständliche Texte für Angstpatienten.','Erklär [eine Wurzelbehandlung] in einfacher, beruhigender Sprache: Ablauf, Dauer, danach. Höchstens 150 Wörter, ohne etwas zu verharmlosen.','',1],
+['erinnerung','Erinnerungen an die Kontrolle','Freundlich und kurz.','Schreib eine Erinnerung an die halbjährliche Kontrolle und die Mundhygiene. Als SMS mit höchstens 160 Zeichen und als Mail.','',1],
+['web','Texte für die Website','Leistungen ohne Fachsprache.','Schreib einen Text für unsere Website zu [Zahnimplantaten], 150 Wörter, sachlich, ohne Erfolgsversprechen und ohne Vergleich mit anderen Praxen.','',1],
+['team','Abläufe im Team','Checklisten für Zimmer und Hygiene.','Mach aus diesen Stichworten eine Checkliste für [das Vorbereiten des Behandlungszimmers]: [Stichworte einfügen]','',0],
+['bewertung','Auf Bewertungen antworten','Ohne die Schweigepflicht zu verletzen.','Antworte freundlich auf diese Online-Bewertung, ohne zu bestätigen, dass die Person bei uns in Behandlung war: [Bewertung ohne Namen einfügen]','',0],
+['roentgen','Röntgenbilder auswerten','Nur mit zugelassener Medizinsoftware.','','s',0]]},
+{id:'therapie',name:'Physio- & Ergotherapie',fuer:'Physiotherapie und Ergotherapie',koala:'ball',farbe:'#d8f0e4',d:'heikel',g:1,wer:'Patientendaten',tasks:[
+['uebung','Übungsblätter','Heimübungen in klaren Worten.','Schreib zu diesen Übungen ein Übungsblatt in einfacher Sprache: Ausgangsposition, Bewegung, Wiederholungen, worauf achten. Ändere keine Angaben: [Übungen einfügen]','',1],
+['info','Praxisinformationen','Absagen, Verordnung und erste Stunde.','Schreib eine Information für neue Patienten: Was mitbringen, wie absagen, wie läuft die erste Stunde ab? Höchstens 120 Wörter.','',1],
+['gruppe','Kurse ankündigen','Rückenkurs, Yoga oder Sturzvorbeugung.','Schreib eine Ankündigung für unseren Kurs [Starker Rücken, 8 Abende]. Für wen, was bringt es, was mitbringen? Keine Heilversprechen.','',1],
+['bericht','Berichte vorbereiten','Textbausteine ohne Personenbezug.','Formulier aus diesen Stichworten einen sachlichen Therapiebericht mit Platzhaltern für alle persönlichen Angaben: [Stichworte ohne Namen einfügen]','',0],
+['fortbildung','Studien verstehen','Das Wichtigste aus Fachartikeln.','Fass diese Studie zusammen: Fragestellung, Teilnehmer, Ergebnis, Schwächen. Was heißt das für die Praxis? [PDF anhängen]','',0],
+['bewegung','Bewegungsanalyse','Gang und Haltung per Kamera messen.','','s',0]]},
+{id:'psychotherapie',name:'Psychotherapie & Beratung',fuer:'Psychotherapie und psychosoziale Beratung',koala:'reden',farbe:'#ffe9e0',d:'heikel',g:1,wer:'Klientendaten',tasks:[
+['web','Website in klarer Sprache','Menschen in Not schnell Orientierung geben.','Schreib einen Text für meine Website: Für wen bin ich da, wie läuft das Erstgespräch ab, was kostet es? Ruhig und einladend, 150 Wörter: [Angaben einfügen]','',1],
+['anfrage','Auf Anfragen antworten','Auch wenn gerade kein Platz frei ist.','Schreib eine einfühlsame Absage, weil derzeit kein Platz frei ist. Nenn die Warteliste und Platzhalter für Notrufnummern in [Österreich].','',1],
+['uebung','Arbeitsblätter','Übungen für zwischen den Stunden.','Erstell ein Arbeitsblatt zum Thema [Gedankenprotokoll] mit kurzer Erklärung und drei Feldern zum Ausfüllen. Ohne Diagnose-Begriffe.','',1],
+['artikel','Artikel und Vorträge','Fachwissen verständlich machen.','Gliedere einen Vortrag von 30 Minuten über [Schlaf und Sorgen] für [Eltern]. Mit drei Beispielen ohne echte Fälle.','',0],
+['studie','Literatur lesen','Studien zusammenfassen.','Fass diesen Fachartikel zusammen: Frage, Methode, Ergebnis, Grenzen. Nenn jeweils die Seite: [PDF anhängen]','',0],
+['notiz','Sitzungsnotizen','Nur mit eigener, geprüfter Fachsoftware.','','s',0]]},
+{id:'tierarzt',name:'Tierarztpraxis',fuer:'Tierarztpraxen und Tierkliniken',koala:'pfote',farbe:'#d8f0e4',d:'kunden',g:1,wer:'Kunden- und Behandlungsdaten',tasks:[
+['merkblatt','Merkblätter für Tierhalter','Nach der Operation, bei Parasiten, zum Futter.','Schreib ein Merkblatt für Halter nach [einer Kastration bei der Katze]: erste 24 Stunden, Wunde, Futter, wann anrufen? In einfacher Sprache.','',1],
+['erinnerung','Impf-Erinnerungen','Freundlich und mit Namen des Tieres.','Schreib eine Erinnerung an die jährliche Impfung mit Platzhaltern für Name des Tieres und Termin. Höchstens 60 Wörter.','',1],
+['post','Beiträge zur Jahreszeit','Zecken, Hitze, Silvester.','Schreib drei kurze Beiträge zum Thema [Hund und Hitze] für Facebook. Sachlich, mit je einem Tipp und einem Warnzeichen.','',1],
+['befund','Befunde erklären','Fachsprache für Halter übersetzen.','Erklär diese Laborwerte einer [Katze] in einfachen Worten. Keine Diagnose, sondern was die Werte messen: [Werte ohne Namen einfügen]','',0],
+['studie','Fachartikel lesen','Neues aus der Tiermedizin in Kürze.','Fass diesen Artikel zusammen: Ergebnis, Tierart, Anzahl der Tiere, Bedeutung für die Praxis: [PDF anhängen]','',0]]},
+{id:'optik',name:'Optiker & Hörakustik',fuer:'Optiker und Hörakustiker',koala:'sehtest',farbe:'#dbe7ff',d:'heikel',wer:'Gesundheitsdaten',tasks:[
+['erklaeren','Produkte erklären','Gleitsicht und Hörgeräte ohne Fachwörter.','Erklär einem Kunden mit 65 Jahren den Unterschied zwischen [drei Arten von Gleitsichtgläsern]. Mit Beispielen aus dem Alltag, höchstens 150 Wörter.','',1],
+['eingewoehnen','Tipps zur Eingewöhnung','Zum Mitgeben nach der Anpassung.','Schreib Tipps für die ersten zwei Wochen mit [einem neuen Hörgerät]. Fünf Punkte, aufmunternd, mit Hinweis, wann man wiederkommen soll.','',1],
+['werbung','Aktionen bewerben','Sehtest-Wochen und neue Fassungen.','Schreib eine Anzeige und zwei Beiträge für unsere Aktion [Sehtest im Oktober]. Keine Heilversprechen.','',1],
+['anspruch','Zuschüsse erklären','Was zahlt die Kasse?','Welche Zuschüsse gibt es derzeit in [Österreich] für [Hörgeräte]? Nenn Voraussetzungen und offizielle Quelle.','',0],
+['termin','Termine nachfassen','Kunden nach zwei Jahren einladen.','Schreib eine Einladung zum Sehtest für Kunden, deren letzter Test zwei Jahre her ist. Freundlich, 60 Wörter, mit Platzhaltern.','',0]]},
+// ---------- Körper und Freizeit
+{id:'kosmetik',name:'Kosmetik & Nagelstudio',fuer:'Kosmetikstudios und Nagelstudios',koala:'lippe',farbe:'#ffe9e0',d:'kunden',wer:'Kundendaten',tasks:[
+['post','Beiträge und Ideen','Jede Woche etwas Neues zeigen.','Gib mir zehn Ideen für Videos unter 30 Sekunden aus einem [Nagelstudio]. Je mit erstem Satz und was man sieht.','',1],
+['beschreibung','Behandlungen beschreiben','Klar, was passiert und wie lange es dauert.','Beschreib die Behandlung [Mikrodermabrasion] in 80 Wörtern für unsere Preisliste: Ablauf, Dauer, für wen nicht geeignet. Keine Heilversprechen.','',1],
+['nachricht','Termine und Absagen','Vorlagen für WhatsApp.','Schreib vier kurze Vorlagen: Terminbestätigung, Erinnerung, Absage durch uns, Hinweis auf Ausfallgebühr. Freundlich, je höchstens 40 Wörter.','',1],
+['pflege','Pflege für zu Hause','Zettel nach der Behandlung.','Schreib Pflegetipps nach [einer Wimpernverlängerung] in fünf Punkten, mit Hinweis, wann man zum Arzt soll.','',0],
+['gutschein','Aktionen und Gutscheine','Für Muttertag und Weihnachten.','Schlag fünf Gutschein-Aktionen für [Weihnachten] vor, mit Text für das Schaufenster und für Instagram.','',0],
+['buchen','Termine online buchen','Buchungssystem mit Assistent.','','s',0]]},
+{id:'fitness',name:'Fitness & Sport',fuer:'Fitnessstudios und Trainer',koala:'hantel',farbe:'#ffe47a',d:'kunden',wer:'Mitgliederdaten',tasks:[
+['plan','Trainingspläne vorbereiten','Ein Entwurf, den der Trainer anpasst.','Mach einen Entwurf für einen Trainingsplan: [Anfänger, 3-mal pro Woche, Ziel Kraft]. Übungen, Sätze, Pausen. Ich prüfe und passe ihn an.','',1],
+['kurs','Kurse ankündigen','Texte für Aushang und App.','Schreib eine Ankündigung für [Pilates am Dienstag]. Für wen, was bringt es, was mitbringen? Einmal 30 und einmal 80 Wörter.','',1],
+['mitglied','Mitglieder zurückholen','Freundlich nach langer Pause.','Schreib eine Nachricht an Mitglieder, die seit acht Wochen nicht da waren. Kein Druck, ein konkretes Angebot: [Angebot einfügen]','',1],
+['video','Ideen für kurze Videos','Übungen für TikTok und Instagram.','Gib mir zehn Ideen für Videos unter 30 Sekunden zu [häufigen Fehlern bei Kniebeugen]. Je mit erstem Satz.','',0],
+['kuendigung','Kündigungen beantworten','Fair und ohne Tricks.','Beantworte diese Kündigung: Bestätigung, Enddatum [Datum], Dank und ein freiwilliges Angebot zur Pause. Höchstens 80 Wörter.','',0]]},
+{id:'reisebuero',name:'Reisebüro & Busreisen',fuer:'Reisebüros und Reiseveranstalter',koala:'flieger',farbe:'#dbe7ff',d:'kunden',wer:'Reisedaten',tasks:[
+['route','Reisen entwerfen','Ein erster Ablauf für das Gespräch.','Entwirf eine Reise für [zwei Erwachsene, 10 Tage Portugal im Mai, wenig Auto fahren]. Tag für Tag, mit Fahrzeiten. Keine Preise, Unsicheres markieren.','',1],
+['beschreibung','Reisetexte','Kataloge, Website und Aushang.','Schreib eine Beschreibung für unsere Busreise [Südtirol, 4 Tage]. Sachlich und einladend, 120 Wörter, Leistungen als Liste: [Angaben einfügen]','',1],
+['mail','Kundenfragen beantworten','Gepäck, Visum, Umbuchung.','Beantworte diese Frage freundlich nach unseren Bedingungen. Weise darauf hin, dass für Einreise die Angaben des Außenministeriums gelten: [Frage und Bedingungen einfügen]','',1],
+['wetter','Programm bei Schlechtwetter','Ersatz für jeden Tag.','Schlag für dieses Programm je einen Ersatz bei Regen vor, höchstens 30 Minuten Fahrt entfernt: [Programm einfügen]','',0],
+['bewertung','Rückmeldungen auswerten','Was Gäste loben und kritisieren.','Fass diese Rückmeldungen zusammen: drei Stärken, drei Schwächen, je ein Zitat: [Texte ohne Namen einfügen]','',0]]},
+// ---------- Geld, Recht, Beratung
+{id:'bank',name:'Bank & Finanzberatung',fuer:'Banken und Finanzberater',koala:'sparschwein',farbe:'#ffe47a',d:'heikel',wer:'Kunden- und Kontodaten',tasks:[
+['erklaeren','Produkte verständlich machen','Ohne Fachwörter und ohne Versprechen.','Erklär [einen Bausparvertrag] in 120 Wörtern für jemanden ohne Vorwissen. Nenn auch Nachteile. Keine Empfehlung, keine Renditeversprechen.','',1],
+['regel','Neue Vorschriften zusammenfassen','Rundschreiben auf einen Blick.','Fass dieses Rundschreiben zusammen: Was ändert sich, ab wann, für wen, was müssen wir tun? Mit Randnummern: [Datei anhängen]','',1],
+['protokoll','Interne Besprechungen','Beschlüsse und Aufgaben festhalten.','Mach aus dieser Mitschrift ein Protokoll mit Beschlüssen, Zuständigen und Fristen. Ohne Kundennamen: [Mitschrift einfügen]','b',1],
+['brief','Kundenbriefe vereinfachen','Aus Bankdeutsch wird Klartext.','Schreib diesen Brief in klarer Sprache um. Beträge, Zinssätze, Fristen und rechtliche Hinweise bleiben unverändert: [Brief ohne Namen einfügen]','',0],
+['suche','Interne Richtlinien finden','Antworten aus eigenen Dokumenten.','Was sagen unsere Richtlinien zu [Vollmachten]? Nenn Dokument, Abschnitt und Datum: [Dateien anhängen]','t',0],
+['betrug','Betrug und Risiko erkennen','Nur mit geprüften Systemen.','','s',0]]},
+{id:'coaching',name:'Coaches & Trainer',fuer:'Coaches und Trainer',koala:'ziel',farbe:'#ffe9e0',d:'kunden',wer:'Klientendaten',tasks:[
+['konzept','Workshops planen','Ablauf mit Zeiten und Übungen.','Plane einen Workshop von [3 Stunden] zum Thema [Feedback geben] für [12 Führungskräfte]. Mit Zeiten, Übungen und Material.','',1],
+['angebot','Angebote schreiben','Ziele und Nutzen auf den Punkt.','Schreib aus diesen Gesprächsnotizen ein Angebot: Ausgangslage, Ziel, Ablauf, Ergebnis. Kein Preis, keine Erfolgsgarantie: [Notizen ohne Namen einfügen]','',1],
+['content','Beiträge für LinkedIn','Aus einer Idee werden mehrere Texte.','Mach aus diesem Gedanken drei LinkedIn-Beiträge: eine Geschichte, eine Liste und eine Frage. Kein Werbeton: [Gedanken einfügen]','',1],
+['fragen','Fragen vorbereiten','Passend zu Thema und Ziel.','Gib mir 15 offene Coaching-Fragen zum Thema [Jobwechsel], von leicht bis tief. Keine Ratschläge in den Fragen.','',0],
+['unterlagen','Unterlagen gestalten','Handout und Arbeitsblatt.','Mach aus diesen Stichworten ein Handout mit einer Seite und ein Arbeitsblatt mit drei Übungen: [Stichworte einfügen]','',0]]},
+{id:'uebersetzer',name:'Übersetzer & Texter',fuer:'Übersetzer und Texter',koala:'sprache',farbe:'#dbe7ff',d:'kunden',wer:'Kundentexte',tasks:[
+['roh','Rohfassung erstellen','Schneller Start, die Feinarbeit bleibt bei Ihnen.','Übersetz diesen Text ins [Englische, britisch]. Ton: [sachlich]. Diese Begriffe sind fix: [Liste]. Markiere Stellen, bei denen du unsicher bist: [Text einfügen]','',1],
+['pruefen','Gegenlesen lassen','Fehler, Lücken und Zahlen prüfen.','Vergleich Original und Übersetzung. Nenn nur Fehler bei Sinn, Zahlen, Namen und Auslassungen, mit Zitat: [beide Texte einfügen]','',1],
+['begriffe','Begriffslisten aufbauen','Einheitliche Fachwörter je Kunde.','Zieh aus diesen Texten alle Fachbegriffe heraus und mach eine Tabelle: Deutsch, [Englisch], Beispielsatz: [Texte einfügen]','',1],
+['varianten','Varianten texten','Überschriften und Slogans zum Auswählen.','Schreib 15 Überschriften für [Thema] in drei Richtungen: sachlich, frech, emotional. Keine Wortspiele mit dem Firmennamen.','',0],
+['angebot','Kunden gewinnen','Kurze, persönliche Anschreiben.','Schreib eine kurze Mail an [eine Agentur in Graz], in der ich mich als [Übersetzerin für Technik] vorstelle. Höchstens 90 Wörter.','',0]]},
+// ---------- Industrie, Technik, Energie
+{id:'maschinenbau',name:'Maschinenbau',fuer:'Maschinenbauer',koala:'maul',farbe:'#dbe7ff',d:'kunden',wer:'Kunden- und Konstruktionsdaten',tasks:[
+['anleitung','Betriebsanleitungen','Verständlich und einheitlich.','Überarbeite dieses Kapitel der Betriebsanleitung: ein Schritt je Satz, Warnhinweis vor dem Schritt, einheitliche Begriffe. Werte nicht ändern: [Text einfügen]','',1],
+['service','Serviceberichte','Aus Technikernotizen wird ein Bericht.','Mach aus diesen Notizen einen Servicebericht: Maschine, Fehler, Ursache, Arbeit, Teile, Empfehlung. Lücken markieren: [Notizen einfügen]','',1],
+['uebersetzen','Technik übersetzen','Angebote und Anleitungen für den Export.','Übersetz diesen Text ins [Spanische]. Verwende diese Begriffsliste und lass Maße und Normen unverändert: [Liste und Text einfügen]','',1],
+['anfrage','Lastenhefte auswerten','Muss-Kriterien und offene Fragen.','Lies dieses Lastenheft und mach eine Tabelle: Anforderung, Muss oder Kann, Seite, offene Frage: [Datei anhängen]','',0],
+['wissen','Wissen im Betrieb finden','Alte Projekte und Lösungen wiederfinden.','Gab es in diesen Unterlagen schon einmal das Problem [Vibration am Förderband]? Nenn Projekt, Lösung und Dokument: [Dateien anhängen]','t',0],
+['cad','Konstruktion und Wartung','Bauteile entwerfen, Ausfälle vorhersagen.','','s',0]]},
+{id:'ingenieur',name:'Ingenieurbüro',fuer:'Ingenieurbüros',koala:'zirkel',farbe:'#ffe47a',d:'kunden',wer:'Projektdaten',tasks:[
+['bericht','Technische Berichte','Gliederung und klare Sprache.','Gliedere aus diesen Notizen einen technischen Bericht: Aufgabe, Grundlagen, Vorgehen, Ergebnis, Empfehlung. Fehlende Werte markieren: [Notizen einfügen]','',1],
+['protokoll','Planungsbesprechungen','Beschlüsse und offene Punkte.','Mach aus dieser Mitschrift ein Protokoll mit Nummer, Beschluss, zuständig und Frist: [Mitschrift einfügen]','b',1],
+['norm','Vorgaben finden','Die richtige Stelle in langen Unterlagen.','Welche Anforderungen an [den Brandschutz] stehen in diesen Unterlagen? Zitier den Satz und nenn Dokument und Seite: [Dateien anhängen]','',1],
+['rechnen','Rechenwege prüfen lassen','Eine zweite Meinung, kein Nachweis.','Prüf diesen Rechenweg auf Einheiten, Vorzeichen und Annahmen. Rechne nicht neu, sondern nenn mögliche Fehler mit Zeile: [Rechnung einfügen]','',0],
+['skript','Kleine Programme','Messdaten automatisch auswerten.','Schreib ein Python-Skript, das diese Messdaten einliest, Ausreißer markiert und ein Diagramm zeichnet. Erklär jeden Abschnitt: [Beispielzeilen einfügen]','',0]]},
+{id:'energie',name:'Energie & Solar',fuer:'Energiebetriebe und Solarfirmen',koala:'solar',farbe:'#ffe47a',d:'kunden',wer:'Kunden- und Verbrauchsdaten',tasks:[
+['beratung','Beratung vorbereiten','Ein Blatt je Kunde.','Mach aus diesen Angaben ein Beratungsblatt für [Photovoltaik mit Speicher]: Dach, Verbrauch, offene Fragen, nächste Schritte. Keine Ertragsversprechen: [Angaben ohne Namen einfügen]','',1],
+['foerder','Förderungen im Blick','Fristen und Bedingungen mit Quelle.','Welche Förderungen gelten derzeit in [Österreich] für [Photovoltaik bis 20 kWp]? Nenn Höhe, Frist, Bedingungen und offizielle Quelle.','',1],
+['mail','Kundenfragen beantworten','Netzanschluss, Rechnung, Störung.','Beantworte diese Frage zu [Einspeisung und Abrechnung] in einfachen Worten. Nenn den nächsten Schritt: [Frage ohne Namen einfügen]','',1],
+['doku','Übergabemappen','Anleitung und Wartung für Hausbesitzer.','Schreib eine Kurzanleitung für unsere Kunden: App, Fehlermeldungen, Reinigung, wen anrufen? Höchstens eine Seite: [Angaben zur Anlage einfügen]','',0],
+['bericht','Verbrauchsdaten verstehen','Auffälligkeiten in Lastgängen.','Werte diesen Lastgang aus: höchste Spitze, Grundlast in der Nacht, auffällige Tage. Zeig die Zahlen: [Tabelle anhängen]','',0],
+['prognose','Erzeugung vorhersagen','Wetter und Netz in Echtzeit.','','s',0]]},
+{id:'pharma',name:'Chemie & Pharma',fuer:'Chemie und Pharma',koala:'kolben',farbe:'#d8f0e4',d:'kunden',wer:'Rezepturen und Studiendaten',tasks:[
+['sop','Arbeitsvorschriften','Einheitlich und gut lesbar.','Überarbeite diese Arbeitsvorschrift: ein Schritt je Zeile, Warnungen zuerst, einheitliche Begriffe. Mengen und Zeiten bleiben gleich: [Text einfügen]','',1],
+['literatur','Literatur auswerten','Studien in einer Tabelle vergleichen.','Vergleich diese Artikel in einer Tabelle: Frage, Methode, Anzahl, Ergebnis, Schwächen. Mit Seitenangabe: [PDFs anhängen]','',1],
+['uebersetzen','Dokumente übersetzen','Deutsch und Englisch mit festen Begriffen.','Übersetz diesen Abschnitt ins Englische. Verwende die Begriffsliste und ändere keine Zahlen: [Liste und Text einfügen]','',1],
+['abweichung','Abweichungen beschreiben','Sachlich und vollständig.','Mach aus diesen Notizen eine Abweichungsmeldung: Was, wann, wo, Auswirkung, Sofortmaßnahme. Lücken markieren, keine Ursache vermuten: [Notizen einfügen]','',0],
+['schulung','Schulungen und Tests','Fragen zu Vorschriften.','Erstell zehn Fragen mit je vier Antworten zu dieser Vorschrift. Nenn zu jeder Lösung den Abschnitt: [Datei anhängen]','',0],
+['wirkstoff','Forschung mit KI','Moleküle und Verfahren berechnen.','','s',0]]},
+{id:'druck',name:'Druckerei & Werbetechnik',fuer:'Druckereien und Werbetechnik',koala:'drucker',farbe:'#ffe9e0',d:'kunden',wer:'Kundendaten',tasks:[
+['anfrage','Anfragen vervollständigen','Papier, Auflage und Termin klären.','Prüf diese Druckanfrage. Welche Angaben fehlen zu Format, Papier, Farben, Auflage, Termin? Schreib eine freundliche Rückfrage: [Anfrage einfügen]','',1],
+['daten','Druckdaten erklären','Kunden verstehen Beschnitt und Auflösung.','Erklär einem Kunden ohne Vorwissen, warum seine Datei [zu wenig Auflösung und keinen Beschnitt] hat und was er tun soll. Höchstens 100 Wörter.','',1],
+['text','Texte für Flyer','Kurz und klar für Kunden ohne Texter.','Schreib einen Flyertext für [eine Autowerkstatt, Reifenwechsel-Aktion]. Überschrift, drei Punkte, Aufforderung. Höchstens 50 Wörter.','',1],
+['idee','Entwürfe skizzieren','Richtungen für das erste Gespräch.','Zeig drei verschiedene Ideen für [die Beschriftung eines Lieferwagens einer Gärtnerei]. Ohne echte Marken und ohne fertigen Text.','',0],
+['termin','Lieferverzug mitteilen','Ehrlich und mit Lösung.','Schreib eine Mail: Der Auftrag verschiebt sich von [Datum] auf [Datum], Grund [einfügen]. Biete eine Teillieferung an.','',0]]},
+{id:'forschung',name:'Forschung & Labor',fuer:'Forschung und Labore',koala:'atom',farbe:'#dbe7ff',d:'kunden',wer:'Forschungsdaten',tasks:[
+['literatur','Literatur sichten','Viele Artikel schnell einordnen.','Ordne diese Zusammenfassungen nach Relevanz für meine Frage [Frage]. Begründe je in einem Satz und nenn Lücken: [Texte einfügen]','',1],
+['antrag','Förderanträge','Klar für Gutachter ohne Spezialwissen.','Überarbeite diesen Abschnitt für Gutachter aus einem anderen Fach. Kürzer, ohne Übertreibung, Fachbegriffe beim ersten Mal erklären: [Text einfügen]','',1],
+['auswertung','Daten auswerten','Skripte für Statistik und Diagramme.','Schreib ein Skript in [R], das diese Daten einliest, [eine Varianzanalyse] rechnet und die Voraussetzungen prüft. Erklär jeden Schritt: [Beispielzeilen einfügen]','',1],
+['englisch','Englisch verbessern','Papers sprachlich glätten.','Verbessere das Englisch in diesem Absatz. Inhalt, Zahlen und Zitate nicht ändern. Liste danach deine Änderungen: [Absatz einfügen]','',0],
+['presse','Ergebnisse erklären','Für Medien und Öffentlichkeit.','Erklär dieses Ergebnis in 150 Wörtern für eine Tageszeitung. Sag auch, was die Studie nicht zeigt: [Zusammenfassung einfügen]','',0],
+['geraet','Messgeräte und Bilder','Automatische Auswertung im Labor.','','s',0]]},
+// ---------- Verkehr und Sicherheit
+{id:'taxi',name:'Taxi, Bus & Mietwagen',fuer:'Taxi-, Bus- und Mietwagenfirmen',koala:'taxi',farbe:'#ffe47a',d:'kunden',wer:'Fahrgastdaten',tasks:[
+['anfrage','Fahrten anbieten','Gruppen, Flughafen und Krankentransport.','Beantworte diese Anfrage für [einen Flughafentransfer, 6 Personen]. Frag nach Gepäck, Abholort und Flugnummer. Kein Preis: [Anfrage einfügen]','',1],
+['einsatz','Einsatzpläne','Schichten und Fahrzeuge verteilen.','Mach einen Wochenplan für [5] Fahrer und [3] Autos. Ruhezeiten von mindestens [11] Stunden einhalten. Zeig Lücken: [Wünsche einfügen]','',1],
+['sprache','Mit Fahrgästen verständigen','Die wichtigsten Sätze in fünf Sprachen.','Übersetz diese zehn Sätze ins Englische, Italienische, Französische, Spanische und Arabische, mit einfacher Aussprache: [Sätze einfügen]','',1],
+['beschwerde','Beschwerden beantworten','Sachlich und freundlich.','Beantworte diese Beschwerde über [eine verspätete Abholung]. Entschuldigung, kurze Erklärung, nächster Schritt. Höchstens 80 Wörter: [Text ohne Namen einfügen]','',0],
+['stelle','Fahrer finden','Anzeigen, die ehrlich sind.','Schreib eine Anzeige für [Busfahrer, Vollzeit]. Nenn Dienstzeiten, Lohn und ob wir den Führerschein bezahlen.','',0],
+['dispo','Fahrten automatisch verteilen','Aufträge in Echtzeit zuordnen.','','s',0]]},
+{id:'fahrschule',name:'Fahrschule',fuer:'Fahrschulen',koala:'lenkrad',farbe:'#dbe7ff',d:'kunden',wer:'Schülerdaten',tasks:[
+['erklaeren','Regeln einfach erklären','Vorrang, Anhalteweg und Technik.','Erklär [die Rechtsregel] für Fahrschüler mit drei Beispielen aus dem Alltag. Es geht um [Österreich]. Ich prüfe die Angaben.','',1],
+['uebung','Übungsfragen','Passend zum Thema der Stunde.','Erstell zehn Verständnisfragen zu [Anhalteweg und Bremsen] mit Lösung und kurzer Begründung. Keine amtlichen Prüfungsfragen.','',1],
+['info','Informationen für Eltern und Schüler','Ablauf, Unterlagen, Kosten.','Schreib eine Übersicht für neue Schüler: Anmeldung, Unterlagen, Ablauf, Prüfungen. Kurze Sätze, höchstens eine Seite: [Angaben einfügen]','',1],
+['video','Videos für TikTok','Typische Fehler in 20 Sekunden.','Gib mir zehn Ideen für kurze Videos zu Fehlern bei der Fahrprüfung. Je mit erstem Satz und Auflösung.','',0],
+['plan','Fahrstunden einteilen','Lehrer, Autos und Wünsche.','Verteil diese Wünsche auf [3] Fahrlehrer und die Woche ab [Datum]. Zeig, was sich nicht ausgeht: [Wünsche ohne Nachnamen einfügen]','',0]]},
+{id:'sicherheit',name:'Sicherheitsdienst',fuer:'Sicherheitsdienste',koala:'schutz',farbe:'#dbe7ff',d:'heikel',wer:'Personen- und Vorfallsdaten',tasks:[
+['bericht','Wachberichte','Aus Stichworten wird ein sachlicher Bericht.','Mach aus diesen Stichworten einen sachlichen Wachbericht: Zeit, Ort, Beobachtung, Maßnahme. Ohne Namen und ohne Vermutungen: [Stichworte einfügen]','',1],
+['konzept','Konzepte für Veranstaltungen','Gliederung und Checkliste.','Erstell eine Gliederung für ein Sicherheitskonzept: [Stadtfest, 2.000 Gäste, abends]. Nenn Punkte, die mit Behörde und Rettung zu klären sind.','',1],
+['anweisung','Dienstanweisungen','Klar und in mehreren Sprachen.','Schreib diese Dienstanweisung in einfacher Sprache um und übersetz sie ins [Englische]: [Text einfügen]','',1],
+['schulung','Schulungsfälle','Gespräche und Deeskalation üben.','Erstell fünf kurze Übungsfälle zum Thema [Deeskalation am Eingang], mit Fragen für die Gruppe.','',0],
+['video','Kameras auswerten','Nur mit Rechtsgrundlage und Spezialsoftware.','','s',0]]},
+// ---------- Bildung und Glaube
+{id:'kita',name:'Kindergarten & Kita',fuer:'Kindergärten und Kitas',koala:'kloetze',farbe:'#ffe9e0',d:'heikel',wer:'Daten von Kindern und Familien',tasks:[
+['ideen','Spiele und Projekte','Passend zu Alter und Jahreszeit.','Schlag fünf Spiele für [15 Kinder, 3 bis 5 Jahre] zum Thema [Herbst] vor. Mit Material, Dauer und was die Kinder dabei lernen.','',1],
+['elternbrief','Elternbriefe','Freundlich und auch in anderen Sprachen.','Schreib einen Elternbrief zum [Ausflug am 12. Mai]: Treffpunkt, Kleidung, Jause, Rückkehr. Dann in einfachem Deutsch und auf [Türkisch].','',1],
+['geschichte','Geschichten erfinden','Zum Vorlesen im Morgenkreis.','Erzähl eine Geschichte für Kinder ab 4 über [einen Igel, der nicht schlafen will]. Fünf Minuten, mit Stellen zum Mitmachen.','',1],
+['konzept','Konzepte überarbeiten','Verständlich für Eltern und Träger.','Überarbeite diesen Abschnitt unseres Konzepts: kürzer, klar, ohne Fachwörter: [Text einfügen]','',0],
+['dienst','Dienstpläne','Betreuung auch bei Krankenstand.','Mach einen Wochenplan für [8] Betreuende mit mindestens [2] Personen je Gruppe. Zeig Lücken: [Zeiten ohne Nachnamen einfügen]','',0]]},
+{id:'kirche',name:'Kirche & Pfarre',fuer:'Pfarren und Kirchengemeinden',koala:'kirche',farbe:'#dbe7ff',d:'heikel',wer:'Daten von Gemeindemitgliedern',tasks:[
+['pfarrblatt','Pfarrbrief und Website','Kurze Meldungen und Einladungen.','Mach aus diesen Stichworten drei Meldungen für den Pfarrbrief, je 60 Wörter, und eine Kurzfassung für die Website: [Stichworte einfügen]','',1],
+['termine','Feste planen','Aufgaben für Helfer verteilen.','Mach eine Aufgabenliste für unser [Pfarrfest mit 200 Gästen]: sechs Wochen, eine Woche und einen Tag vorher.','',1],
+['gruppe','Gruppenstunden','Für Kinder, Firmlinge und Senioren.','Plane eine Gruppenstunde von 60 Minuten für [Kinder von 8 bis 10] zum Thema [Teilen]. Mit Spiel, Gespräch und Abschluss.','',1],
+['uebersetzen','Mehrsprachige Gemeinde','Einladungen in vielen Sprachen.','Übersetz diese Einladung ins [Kroatische], [Polnische] und [Englische]: [Text einfügen]','',0],
+['antrag','Förderanträge','Projekte verständlich beschreiben.','Beschreib unser Projekt [Kirchendach-Sanierung] für einen Förderantrag: Anlass, Bedeutung für den Ort, Kostenplan als Platzhalter.','',0]]},
+// ---------- Natur
+{id:'wein',name:'Weinbau & Winzer',fuer:'Winzer und Weingüter',koala:'traube',farbe:'#ffe9e0',d:'allgemein',wer:'Kundendaten',tasks:[
+['beschreibung','Weinbeschreibungen','Ehrlich und ohne Floskeln.','Schreib zu diesem Wein drei Texte: 20 Wörter für das Etikett, 60 für die Preisliste, 120 für die Website. Nur diese Angaben verwenden: [Angaben einfügen]','',1],
+['export','Kunden im Ausland','Anfragen auf Englisch und Dänisch.','Schreib eine Mail an [einen Importeur in Dänemark] auf Englisch. Stell unser Weingut in drei Sätzen vor und biete Musterflaschen an.','',1],
+['fest','Hoffeste und Verkostungen','Einladung, Ablauf und Aushang.','Schreib eine Einladung zur [Jungweinverkostung am 15. November] für Mail, Aushang und Instagram: [Angaben einfügen]','',1],
+['aufzeichnung','Aufzeichnungen ordnen','Notizen aus dem Weingarten.','Mach aus diesen gesprochenen Notizen eine Tabelle: Datum, Riede, Arbeit, Mittel, Menge, Wetter. Unklares markieren: [Notizen einfügen]','',0],
+['foerder','Förderungen verstehen','Bedingungen und Fristen.','Welche Auflagen und Fristen stehen in dieser Richtlinie zur [Umstellung auf Bio]? Mit Seite: [Datei anhängen]','',0]]},
+{id:'forst',name:'Forst & Jagd',fuer:'Forstbetriebe und Jagd',koala:'tanne',farbe:'#d8f0e4',d:'allgemein',wer:'Eigentümerdaten',tasks:[
+['foerder','Förderungen und Auflagen','Was gilt für Aufforstung und Wege?','Welche Förderungen gibt es derzeit in [Steiermark] für [Aufforstung nach Borkenkäfer]? Nenn Bedingungen, Frist und offizielle Quelle.','',1],
+['bericht','Berichte schreiben','Schäden und Begehungen festhalten.','Mach aus diesen Notizen einen Bericht über [Windwurf]: Ort, Fläche, Baumarten, geschätzte Menge, nächste Schritte. Schätzungen kennzeichnen: [Notizen einfügen]','',1],
+['info','Waldbesucher informieren','Tafeln und Sperren freundlich erklären.','Schreib einen Text für eine Hinweistafel: Der Weg ist bis [Datum] wegen [Holzarbeiten] gesperrt. Freundlich, mit Grund, 40 Wörter.','',1],
+['angebot','Holz anbieten','Losbeschreibungen für Käufer.','Schreib aus diesen Daten ein Verkaufsangebot mit Baumart, Menge, Qualität, Lagerplatz und Zufahrt: [Daten einfügen]','',0],
+['satellit','Schäden aus der Luft erkennen','Satellit und Drohne.','','s',0]]},
+// ---------- Medien und Kunst
+{id:'verlag',name:'Verlag & Journalismus',fuer:'Verlage und Redaktionen',koala:'zeitung',farbe:'#dbe7ff',d:'kunden',wer:'Quellen und Autorendaten',tasks:[
+['titel','Titel und Vorspann','Varianten für Print, Web und Newsletter.','Schreib zu diesem Artikel acht Titel und drei Vorspänne. Nichts behaupten, was nicht im Text steht: [Artikel einfügen]','',1],
+['unterlagen','Lange Dokumente sichten','Berichte und Protokolle auswerten.','Was steht in diesem Bericht zu [Thema]? Liste alle Stellen mit Zitat und Seite auf: [Datei anhängen]','',1],
+['interview','Interviews vorbereiten','Fragen und Nachfragen.','Gib mir 15 Fragen für ein Interview mit [Funktion der Person] über [Thema]. Dazu je eine kritische Nachfrage.','',1],
+['abschrift','Interviews abschreiben','Aus Ton wird Text mit Sprechern.','Gliedere diese Abschrift nach Themen und markiere die zehn stärksten Zitate mit Zeitangabe. Nichts umformulieren: [Abschrift einfügen]','b',0],
+['lektorat','Lektorat unterstützen','Wiederholungen und Brüche finden.','Lies dieses Kapitel. Nenn Wiederholungen, unklare Stellen und Widersprüche mit Zitat. Schreib nichts um: [Kapitel einfügen]','',0]]},
+{id:'musik',name:'Musik & Kunst',fuer:'Musiker und Künstler',koala:'note',farbe:'#ffe47a',d:'allgemein',wer:'Kundendaten',tasks:[
+['bio','Biografie und Pressetext','In drei Längen.','Schreib meine Künstlerbiografie in 30, 80 und 200 Wörtern. In der dritten Person, ohne Superlative: [Stichworte einfügen]','',1],
+['booking','Auftritte anfragen','Kurze Mails an Veranstalter.','Schreib eine Anfrage an [ein Kulturhaus] für einen Auftritt im [Herbst]. Besetzung, Dauer, Hörbeispiel als Link, höchstens 100 Wörter: [Angaben einfügen]','',1],
+['foerder','Förderungen und Stipendien','Ausschreibungen verstehen.','Lies diese Ausschreibung. Passt mein Projekt? Nenn Bedingungen, Frist, Unterlagen und Ausschlussgründe: [Ausschreibung und Projekt einfügen]','',1],
+['post','Beiträge planen','Rund um ein Konzert oder eine Ausstellung.','Plane zehn Beiträge für die drei Wochen vor [meiner Ausstellung]. Je mit Idee für Bild oder Video und einem Satz.','',0],
+['vertrag','Verträge verstehen','Rechte und Honorar erklärt.','Erklär mir diesen Vertrag einfach: Welche Rechte gebe ich ab, wie lange, wofür bekomme ich Geld? [Text ohne Namen einfügen]','',0]]},
+// ---------- Büro und Vertrieb
+{id:'kundenservice',name:'Kundenservice & Callcenter',fuer:'Kundenservice und Callcenter',koala:'telefon',farbe:'#d8f0e4',d:'kunden',wer:'Kundendaten',tasks:[
+['antwort','Antworten vorschlagen','Nach festen Regeln und im richtigen Ton.','Beantworte diese Anfrage nach unseren Regeln. Ist etwas nicht geregelt, sag das und schlag eine Rückfrage vor. Regeln: [einfügen]. Anfrage: [ohne Namen einfügen]','',1],
+['vorlagen','Vorlagen verbessern','Klarer, kürzer, freundlicher.','Überarbeite diese Vorlagen: höchstens 90 Wörter, zuerst die Antwort, dann die Erklärung. Inhalt nicht ändern: [Vorlagen einfügen]','',1],
+['gruende','Gründe auswerten','Warum melden sich Kunden?','Ordne diese Anfragen nach Grund und zähl sie. Welche drei Gründe ließen sich durch bessere Informationen vermeiden? [Liste ohne Namen anhängen]','',1],
+['wissen','Wissensdatenbank pflegen','Aus gelösten Fällen werden Artikel.','Mach aus diesem gelösten Fall einen Hilfeartikel: Problem, Ursache, Lösung in Schritten. Ohne Kundendaten: [Fall einfügen]','t',0],
+['training','Neue Leute schulen','Gespräche üben.','Spiel einen verärgerten Kunden, dessen [Lieferung fehlt]. Ich antworte, du reagierst. Nach fünf Runden gibst du mir eine Rückmeldung.','',0],
+['bot','Chatbot und Sprachbot','Antwortet selbst rund um die Uhr.','','s',0]]},
+{id:'sekretariat',name:'Büro & Assistenz',fuer:'Sekretariat und Assistenz',koala:'kalender',farbe:'#dbe7ff',d:'kunden',wer:'Firmen- und Kontaktdaten',tasks:[
+['mail','Mails formulieren','Vom Stichwort zur fertigen Antwort.','Schreib aus diesen Stichworten eine höfliche Mail. Ton: förmlich, aber nicht steif. Höchstens 100 Wörter: [Stichworte einfügen]','',1],
+['protokoll','Protokolle','Beschlüsse und Aufgaben auf einer Seite.','Mach aus dieser Mitschrift ein Protokoll: Teilnehmer, Beschlüsse, Aufgaben mit Name und Frist: [Mitschrift einfügen]','b',1],
+['reise','Dienstreisen planen','Ablauf mit Puffer.','Plane eine Dienstreise von [Graz] nach [Hamburg] für einen Termin am [Datum, 10 Uhr]. Zwei Varianten mit Bahn und Flug. Zeiten muss ich noch prüfen.','',1],
+['tabelle','Listen aufräumen','Doppelte und Lücken finden.','Räum diese Liste auf: einheitliche Schreibweise, doppelte Zeilen markieren, Lücken nennen. Nichts löschen: [Tabelle ohne private Daten anhängen]','',0],
+['praesi','Präsentationen vorbereiten','Gliederung und Folientext.','Mach aus diesem Bericht eine Präsentation mit acht Folien: je Überschrift und höchstens drei Punkte: [Bericht einfügen]','',0]]},
+{id:'vertrieb',name:'Vertrieb & Außendienst',fuer:'Vertrieb und Außendienst',koala:'krawatte',farbe:'#ffe47a',d:'kunden',wer:'Kundendaten',tasks:[
+['nachfass','Nachfassen','Freundlich erinnern, ohne zu drängen.','Schreib eine Nachricht an einen Interessenten, der seit [zwei Wochen] nicht auf unser Angebot geantwortet hat. Kurz, mit einer konkreten Frage.','',1],
+['vorbereiten','Gespräche vorbereiten','Öffentliche Informationen auf einen Blick.','Was macht die Firma [Name] laut ihrer Website? Fass es in fünf Punkten zusammen und nenn drei Fragen, die zu unserem Produkt [Produkt] passen. Mit Quellen.','',1],
+['notiz','Besuchsnotizen','Diktat wird zum Eintrag.','Mach aus diesem Diktat eine Besuchsnotiz: Thema, Bedarf, Einwände, nächster Schritt mit Datum: [Diktat ohne Namen einfügen]','',1],
+['einwand','Einwände üben','Rollenspiel vor dem Termin.','Spiel einen skeptischen Einkäufer, dem [der Preis zu hoch] ist. Reagiere auf meine Antworten und gib mir am Ende drei Tipps.','',0],
+['angebot','Angebote anpassen','Nutzen für genau diesen Kunden.','Schreib die Einleitung dieses Angebots so um, dass sie auf diese Ziele des Kunden eingeht: [Ziele und Angebot einfügen]','',0],
+['crm','Kundendatenbank mit KI','Abschlüsse vorhersagen.','','s',0]]},
+{id:'startup',name:'Start-ups & Gründer',fuer:'Start-ups und Gründer',koala:'rakete',farbe:'#ffe9e0',d:'kunden',wer:'Firmen- und Nutzerdaten',tasks:[
+['idee','Ideen prüfen','Schwachstellen finden, bevor es Geld kostet.','Meine Idee: [beschreiben]. Nenn die fünf größten Risiken und je einen billigen Test, mit dem ich es in einer Woche herausfinde. Sei kritisch.','',1],
+['pitch','Pitch und Businessplan','Klar in zwei Minuten.','Mach aus diesen Stichworten einen Pitch für zwei Minuten: Problem, Lösung, Markt, Geld, Bitte. Markiere Behauptungen ohne Beleg: [Stichworte einfügen]','',1],
+['markt','Mitbewerber ansehen','Mit Quellen statt Bauchgefühl.','Welche Anbieter gibt es in [Österreich und Deutschland] für [Thema]? Tabelle mit Angebot, Preis und Link zur Quelle.','',1],
+['web','Website und App-Prototyp','Zum Zeigen an einem Nachmittag.','Bau eine einfache Startseite für [Idee]: Überschrift, drei Vorteile, Formular für Interessenten. Ruhiges Design, eine Farbe.','',0],
+['foerder','Förderungen finden','AWS, FFG, KfW und Co.','Welche Förderungen gibt es derzeit für Gründer in [Wien] im Bereich [Software]? Nenn Höhe, Bedingungen, Frist und offizielle Quelle.','',0]]},
+{id:'bestattung',name:'Bestattung',fuer:'Bestatter',koala:'kerze',farbe:'#d8f0e4',d:'kunden',wer:'Daten von Angehörigen',tasks:[
+['trauer','Traueranzeigen und Parten','Würdevolle Vorschläge zum Auswählen.','Schreib drei Vorschläge für eine Traueranzeige: [85 Jahre, Lehrerin, Familie, Garten]. Ruhig, würdevoll, mit Platzhaltern für Namen und Termine.','',1],
+['rede','Trauerreden vorbereiten','Aus Erinnerungen wird eine Gliederung.','Mach aus diesen Erinnerungen eine Gliederung für eine Trauerrede von zehn Minuten. Nichts dazuerfinden: [Erinnerungen ohne Nachnamen einfügen]','',1],
+['ablauf','Angehörige informieren','Schritt für Schritt in einfacher Sprache.','Schreib eine Übersicht für Angehörige: Was ist in den ersten drei Tagen zu tun, was hat Zeit? Ruhiger Ton, für [Österreich]. Ich prüfe die Angaben.','',1],
+['web','Website überarbeiten','Hilfreich statt werblich.','Überarbeite diesen Text für unsere Website: einfühlsam, klar, ohne Werbesprache: [Text einfügen]','',0],
+['uebersetzen','Für Familien übersetzen','Informationen in der Muttersprache.','Übersetz diese Informationen ins [Serbische] und [Türkische]. Respektvoller Ton: [Text einfügen]','',0]]}
+];

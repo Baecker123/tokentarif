@@ -2,7 +2,9 @@
 const DES=['Destatis, aufbereitet von statistiken-aktuell.de','https://statistiken-aktuell.de/digitalisierung-in-unternehmen/'],AT=['Statistik Austria, aufbereitet von QUASA','https://quasa.io/de/media/48-prozent-der-oesterreichischen-unternehmen-ab-zehn-beschaeftigten-nutzen-ki'];
 const KEINE='Für diese Branche haben wir keine belastbare Zahl zur KI-Nutzung gefunden.';
 export const REGELN=['KI-Verordnung: Pflichten für kleine und mittlere Unternehmen','https://ki-compliance-experten.de/'];
+import {BTM} from './branchen-mehr-texte.mjs';
 export const BT={
+...BTM,
 pflege:{zahl:'In Österreich nutzen 37 % der befragten Fach- und Führungskräfte in Pflege und Sozialwesen KI, im Schnitt von sieben Ländern sind es 30 %. Das ergab eine Umfrage des Softwareanbieters myneva im Jahr 2026.',q:[['myneva: Trendstudie 2026 für Österreich','https://www.myneva.eu/de-at/news-and-updates/%C3%B6sterreich-europaweit-vorn-bei-ki-nutzung-in-der-pflege'],['Deutscher Pflegerat: Zahlen und Fakten 2026','https://deutscher-pflegerat.de/dpt26/DPT26_Pflege-in-Zahlen-und-Fakten.pdf']],
  start:'Schreiben Sie einen Aushang oder eine Dienstanweisung in einfacher Sprache um. Darin stehen keine Pflegedaten, und das ganze Team hat etwas davon.',
  daten:['Namen, Diagnosen und Pflegeberichte gehören nur in Systeme, deren Anbieter auf die Schweigepflicht verpflichtet ist.','In Deutschland gilt für Pflegefachkräfte § 203 StGB, in Österreich die Verschwiegenheitspflicht nach dem Gesundheits- und Krankenpflegegesetz.','Auch Fotos und Sprachaufnahmen von Bewohnern sind geschützt.'],
@@ -123,3 +125,4 @@ personal:{zahl:'12 % der Unternehmen in Deutschland setzen 2026 KI im Bewerbungs
  daten:['Lebensläufe und Personalakten nur bei Anbietern mit geprüftem Vertrag verarbeiten.','Betriebsrat früh einbeziehen, wenn KI Beschäftigte betrifft.'],
  grenzen:['KI-Systeme zur Bewerberauswahl gelten in der EU als Hochrisiko. Die besonderen Pflichten gelten ab 2. Dezember 2027.','Emotionserkennung im Vorstellungsgespräch ist in der EU verboten.','Absagen nie allein einer KI überlassen.'],
  faq:[['Darf KI Bewerbungen vorsortieren?','Das ist rechtlich heikel. Eine Entscheidung darf in der Regel nicht allein automatisch fallen, und ab Dezember 2027 gelten zusätzliche Pflichten. Lassen Sie sich vorher beraten.'],['Kann KI Arbeitszeugnisse schreiben?','Entwürfe ja, am besten mit Platzhaltern statt Namen. Bitkom zufolge nutzen 14 % der Unternehmen KI dafür.']]}};
+BT.zahnarzt.q=BT.arztpraxis.q;

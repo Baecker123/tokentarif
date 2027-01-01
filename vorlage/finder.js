@@ -1,6 +1,6 @@
 // KI-Finder: Fragen, Regeln und Anzeige. Die Regeln stehen offen in /so-rechnen-wir/.
 import {figur} from './koala.js';
-import {BRANCHEN} from './branchen.js';
+import {BRANCHEN,BGR} from './branchen.js';
 import {LIM} from './limits.js';
 import {kauf,SEITE} from './kauf.js';
 import {schritte,anleitung} from './starten.js';
@@ -64,7 +64,7 @@ export function ergebnis(S,A,k,basis,hier){
 export function los(S,A,k){const r=empfehlung(S,A,k),id=r.modus?'innogpt-203':({chat:'copilot-chat',gemini:'gemini',frei:'chatgpt-gratis',workspace:'gemini'})[r.art]||r.a?.id,w=id==='copilot-enterprise'?'copilot-paket':id;return anleitung(w)?`<h3>So starten Sie</h3>${schritte(w)}<p class="small">Nachgelesen bei: ${anleitung(w).q.map(([t,h])=>`<a href="${h}" rel="noopener">${t}</a>`).join(', ')}</p>`:''}
 const kn=(k,v,t,an)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${an}">${t}</button>`;
 const aufgaben=S=>branche(S.b).tasks.map(z=>kn('w',z[0],z[1],S.w.includes(z[0]))).join('');
-export const finder=(A,k,basis,b='andere')=>{const S={...start(b),bsp:b==='andere'?1:0};return`<div class="werkzeug${b==='andere'?'':' erst'}" id="finder" data-start="${b}"><div class="form" id="fi-form"><div><label class="lab" for="fi-b"><span class="schritt">1</span>In welcher Branche arbeiten Sie?</label><select class="f gross-wahl" id="fi-b">${b==='andere'?'<option value="">Bitte wählen</option>':''}${BRANCHEN.map(x=>`<option value="${x.id}"${x.id===b&&b!=='andere'?' selected':''}>${x.name}</option>`).join('')}</select></div>
+export const finder=(A,k,basis,b='andere')=>{const S={...start(b),bsp:b==='andere'?1:0};return`<div class="werkzeug${b==='andere'?'':' erst'}" id="finder" data-start="${b}"><div class="form" id="fi-form"><div><label class="lab" for="fi-b"><span class="schritt">1</span>In welcher Branche arbeiten Sie?</label><select class="f gross-wahl" id="fi-b">${b==='andere'?'<option value="">Bitte wählen</option>':''}${BGR.map(([g,L])=>`<optgroup label="${g}">${L.map(branche).map(x=>`<option value="${x.id}"${x.id===b?' selected':''}>${x.name}</option>`).join('')}</optgroup>`).join('')}<option value="andere">Andere Branche</option></select></div>
 <fieldset><legend><span class="schritt">2</span>Wobei soll KI helfen?</legend><div class="pills" id="fi-w">${aufgaben(S)}</div><p class="hint">Typische Aufgaben sind schon angehakt. Ändern Sie, was nicht passt.</p></fieldset>
 <fieldset><legend><span class="schritt">3</span>Womit arbeiten Sie im Büro?</legend><div class="pills">${OFFICE.map(z=>kn('o',z[0],z[1],S.o===z[0])).join('')}</div><div id="fi-m" class="unter"><p class="lab">Welcher Microsoft-Tarif?</p><div class="pills">${MTARIF.map(z=>kn('m',z[0],z[1],S.m===z[0])).join('')}</div></div><div id="fi-g" class="unter" hidden><p class="lab">Welcher Workspace-Tarif?</p><div class="pills">${GTARIF.map(z=>kn('g',z[0],z[1],S.g===z[0])).join('')}</div></div></fieldset>
 <fieldset><legend><span class="schritt">4</span>Welche Daten sieht die KI?</legend><div class="pills">${DATEN.map(z=>kn('d',z[0],z[1],S.d===z[0])).join('')}</div><p class="hint">Heikel sind zum Beispiel Gesundheitsdaten, Mandantenakten und Personalakten.</p></fieldset>
