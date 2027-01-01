@@ -5,7 +5,6 @@ const l=(t,h)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
 export const WAS=[['spiel','Kleines Spiel oder Rechner'],['website','Website'],['app','App mit Anmeldung'],['skript','Abläufe am Computer'],['lernen','Programmieren lernen'],['gross','Größeres Projekt'],['technik','Arduino und Smart Home']];
 export const KANN=[['nie','Noch nie probiert'],['bisschen','Ein bisschen'],['gut','Ich kann es']];
 export const WIEOFT=[['selten','Ab und zu'],['woche','Jede Woche'],['taeglich','Fast jeden Tag']];
-export const GELD=[['0','Nichts'],['10','Bis 10 € im Monat'],['25','Bis 25 € im Monat']];
 // fit = Eignung 0 bis 10 für [nie, bisschen, gut], wie = Begründung. a = Ausdauer: 1 ab und zu, 2 jede Woche, 3 fast jeden Tag. plan = Tarif aus preise.json
 export const TOOL={
 canvas:{name:'Gemini Canvas',von:'Google, USA',url:'https://gemini.google.com/',knopf:'Gemini gratis öffnen',wo:'Im Browser',a:2,gut:'Spiele, Rechner und Quiz, die sofort laufen',frei:'Gratis mit Google-Konto. Die Grenze füllt sich alle 5 Stunden wieder auf, dazu gibt es eine Wochengrenze.',mehr:'aiplus',fit:{spiel:[10,9,7],website:[5,4,4],app:[4,3,2],skript:[3,3,2],lernen:[7,6,4],gross:[3,2,1],technik:[6,6,5]},wie:{spiel:'Das Spiel läuft sofort neben dem Chat, teilen geht per Link.',website:'Baut die Seite, gibt aber nur einen öffentlichen Link ohne eigene Adresse.',app:'Anmeldung und getrennte Nutzerdaten sind hier schwierig.',skript:'Schreibt das Skript, kann es auf deinem Computer aber nicht testen.',lernen:'Du siehst gleich, was jede Änderung bewirkt.',gross:'Bei vielen Dateien geht der Überblick verloren.',technik:'Schreibt den Code und erkennt Bauteile auf Fotos.'},
@@ -45,13 +44,14 @@ skript:['Arbeit abnehmen','Schreib ein Skript für [Windows 11], das [alle Fotos
 lernen:['Lernen','Ich möchte [Python] lernen und kann [noch nichts]. Mein Ziel: [ein kleines Haushaltsbuch]. Mach mir einen Plan für vier Wochen mit [20] Minuten am Tag. Gib mir jeden Tag eine Aufgabe und nur Hinweise, nie sofort die Lösung.'],
 gross:['Größeres Projekt','Ich möchte [eine App für Rezepte mit Einkaufsliste] bauen. Schreib noch keinen Code. Stell mir zuerst die zehn wichtigsten Fragen. Danach schreibst du einen Plan mit Bausteinen, Reihenfolge und einem Test für jeden Baustein.'],
 technik:['Arduino und Smart Home','Ich habe [einen ESP32 und einen Temperatursensor DHT22]. Ich möchte [die Temperatur im Keller am Handy sehen]. Nenne Anschlüsse als Tabelle, den fertigen Code mit Kommentaren und die drei häufigsten Fehler.']};
-export const cstart=()=>({t:['spiel'],k:'nie',o:'selten',g:'0',bsp:1});
+// Nichts ist vorausgewählt. Was offen bleibt, rechnen wir vorsichtig: ohne Erfahrung und ab und zu
+export const cstart=()=>({t:[],k:'',o:''});
 // Codex liegt bei wenig Erfahrung einen halben Punkt vor Claude Code (gratis testbar, Grenzen veröffentlicht), Claude Code bei Geübten vorn (Testergebnisse Dezember 2026)
 // Genau eine Empfehlung. Punkte = Eignung minus Abzug, wenn der Zugang für die Häufigkeit zu klein ist. Der Preis zählt umso mehr, je seltener man arbeitet
-const NEED={selten:1,woche:2,taeglich:3},TEUER={selten:.12,woche:.06,taeglich:.04};
+const NEED={selten:1,woche:2,taeglich:3},TEUER={selten:.12,woche:.1,taeglich:.04};
 export function wahl(S){
-  const k=KANN.findIndex(x=>x[0]===S.k),alle=Object.values(TOOL).filter(t=>t.preis<=+S.g+.5&&!['codexfrei','grokfrei'].includes(t.id)).map(t=>{const ab=Math.max(0,NEED[S.o]-t.a),je=S.t.map(z=>{const f=t.fit[z]?.[k]||0;return{z,f,p:Math.max(0,f-(f?ab*(z==='lernen'||z==='technik'?.8:2.2):0)),t:t.wie[z]||'Dafür nicht gedacht.'}}),punkte=je.reduce((p,x)=>p+x.p,0)/je.length,schlecht=Math.min(...je.map(x=>x.p));
-    return{t,je,punkte,knapp:ab>0,rang:punkte-Math.max(0,4.5-schlecht)*.35-t.preis*TEUER[S.o]}}).sort((a,b)=>b.rang-a.rang||a.t.preis-b.t.preis);
+  const oft=S.o||'selten',k=Math.max(0,KANN.findIndex(x=>x[0]===S.k)),alle=Object.values(TOOL).filter(t=>t.preis<=25.5&&!['codexfrei','grokfrei'].includes(t.id)).map(t=>{const ab=Math.max(0,NEED[oft]-t.a),je=S.t.map(z=>{const f=t.fit[z]?.[k]||0;return{z,f,p:Math.max(0,f-(f?ab*(z==='lernen'||z==='technik'?.8:2.2):0)),t:t.wie[z]||'Dafür nicht gedacht.'}}),punkte=je.reduce((p,x)=>p+x.p,0)/je.length,schlecht=Math.min(...je.map(x=>x.p));
+    return{t,je,punkte,knapp:ab>0,rang:punkte-Math.max(0,4.5-schlecht)*.35-t.preis*TEUER[oft]}}).sort((a,b)=>b.rang-a.rang||a.t.preis-b.t.preis);
   const A=new Set([alle[0].t.gleich||alle[0].t.id]),rest=alle.slice(1).filter(x=>{const g=x.t.gleich||x.t.id;if(A.has(g)||x.punkte<1)return false;A.add(g);return true}).sort((a,b)=>b.punkte-a.punkte);
   return{...alle[0],rest,luecke:alle[0].je.filter(x=>x.p<4.5)}}
 // Ein Programmier-Abend in Token. Vergleich: Anthropic nennt für Berufsentwickler im Schnitt 13 $ je Arbeitstag
