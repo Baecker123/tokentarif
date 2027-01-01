@@ -1,7 +1,8 @@
 name: Preise aktualisieren
 on:
   schedule:
-    - cron: "17 * * * *" # jede Stunde um Minute 17
+    # GitHub lässt geplante Starts manchmal aus. Zwei Termine je Stunde gleichen das aus
+    - cron: "17,47 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -20,10 +21,10 @@ concurrency:
 jobs:
   aktualisieren:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages1.outputs.page_url || steps.pages2.outputs.page_url || steps.pages3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,7 +43,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add seite
           git commit -m "Preise aktualisiert"
-          git push
+          # Falls in der Zwischenzeit etwas anderes hochgeladen wurde
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done
+          exit 1
       - name: Hinweise als Issue melden
         continue-on-error: true
         env:
@@ -59,5 +62,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-      - id: pages
+      # Das Veröffentlichen scheitert bei GitHub gelegentlich kurz. Dann warten und neu versuchen
+      - id: pages1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.pages1.outcome == 'failure'
+        run: sleep 45
+      - id: pages2
+        if: steps.pages1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.pages2.outcome == 'failure'
+        run: sleep 120
+      - id: pages3
+        if: steps.pages2.outcome == 'failure'
         uses: actions/deploy-pages@v5

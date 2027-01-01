@@ -5,7 +5,8 @@ const DATEI='seite/preise.json',VERLAUF='seite/verlauf.csv',GRENZE=.3,FREI=proce
 const jetzt=new Date(),heute=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna'}).format(jetzt);
 const D=JSON.parse(readFileSync(DATEI,'utf8')),meldung=[],verlauf=[];let geaendert=false;
 const rund=x=>+x.toPrecision(6),gleich=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,a,b);
-const hole=async u=>{const r=await fetch(u,{headers:{'user-agent':'CostKoala-Preispruefung/1.0'},signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('HTTP '+r.status);return r.text()};
+// Abruf mit zwei Wiederholungen, falls eine Seite kurz nicht antwortet
+const hole=async(u,n=2)=>{try{const r=await fetch(u,{headers:{'user-agent':'CostKoala-Preispruefung/1.0'},signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}catch(e){if(!n||/HTTP 4(?!29|08)/.test(e.message))throw e;await new Promise(f=>setTimeout(f,4000));return hole(u,n-1)}};
 const versuch=async(name,f)=>{try{await f();return true}catch(e){console.log(`::warning::${name}: ${e.message}`);return false}};
 
 function setze(a,i,o,quelle){
