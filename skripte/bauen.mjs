@@ -1,7 +1,7 @@
 // Baut die fertige Website nach dist/. Alle Texte stehen direkt im HTML, damit Google und KI-Suchen sie ohne JavaScript lesen.
 import {createHash} from 'node:crypto';
 import {readFileSync as lies,writeFileSync,mkdirSync,cpSync,rmSync,existsSync} from 'node:fs';
-import {koala,figur,szene,nacht,vorrat,verkleidet} from '../vorlage/koala.js';
+import {koala,logo,figur,szene,nacht,vorrat,verkleidet} from '../vorlage/koala.js';
 import {finder,kurz,typisch,OFFICE} from '../vorlage/finder.js';
 import {BRANCHEN,BGR,BTOP,BSUCH} from '../vorlage/branchen.js';
 import {kauf,ziel} from '../vorlage/kauf.js';
@@ -46,16 +46,16 @@ function huelle({pfad,titel,text,inhalt,stand,krumen=[],faq,typ='WebPage',extra=
 <meta name="robots" content="${C.live?'index,follow,max-snippet:-1,max-image-preview:large':'noindex,nofollow'}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CostKoala"><meta property="og:locale" content="de_DE">
-<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(text)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${voll('/'+(pw?'teilen.png':'teilen-firmen.png'))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CostKoala: ${pw?'Welche KI passt zu dir?':'Zahlt Ihre Firma zu viel für KI?'}">
+<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(text)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${voll('/'+(pw?'teilen.png':'teilen-firmen.png')+'?2')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CostKoala: ${pw?'Welche KI passt zu dir?':'Zahlt Ihre Firma zu viel für KI?'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffd21f">
-<link rel="icon" href="${u('/logo.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${u('/logo.png')}"><link rel="manifest" href="${u('/marke.webmanifest')}">
+<link rel="icon" href="${u('/logo.svg')}?2" type="image/svg+xml"><link rel="apple-touch-icon" href="${u('/logo.png')}?2"><link rel="manifest" href="${u('/marke.webmanifest')}">
 <link rel="preload" href="${u('/schrift.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${u('/stil.css')}?${V}">${kopf}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':g}).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
 ${C.live?'':'<aside class="test" aria-label="Hinweis">Testversion. Alle Angaben ohne Gewähr.</aside>'}
-<header><div class="in"><a class="logo" href="${u('/')}" aria-label="CostKoala Startseite">${koala('zwinker')}<span>CostKoala</span></a><nav class="welt" aria-label="Bereiche">${reiter}</nav><nav class="haupt" aria-label="Hauptmenü">${nl(nav)}</nav><details class="mm"><summary aria-label="Menü"><i></i></summary><nav aria-label="Menü am Handy">${nl([...nav,...mehrNav])}</nav></details></div></header>
+<header><div class="in"><a class="logo" href="${u('/')}" aria-label="CostKoala Startseite">${logo()}<span>CostKoala</span></a><nav class="welt" aria-label="Bereiche">${reiter}</nav><nav class="haupt" aria-label="Hauptmenü">${nl(nav)}</nav><details class="mm"><summary aria-label="Menü"><i></i></summary><nav aria-label="Menü am Handy">${nl([...nav,...mehrNav])}</nav></details></div></header>
 <nav class="reiter" aria-label="Bereiche"><div>${reiter}</div></nav>
 <main>
 ${inhalt}
@@ -384,7 +384,7 @@ text2:`<h2>So entsteht das Urteil</h2><ol><li>Jahreskosten = Preis je Lizenz × 
 writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${seiten.map(s=>`<url><loc>${voll(s.pfad)}</loc><lastmod>${s.stand.slice(0,10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt',`# Suchmaschinen und KI-Suchen sind willkommen\n${['*','Googlebot','Bingbot','OAI-SearchBot','ChatGPT-User','GPTBot','Claude-SearchBot','Claude-User','ClaudeBot','PerplexityBot','Perplexity-User','Google-Extended','Applebot','Applebot-Extended'].map(b=>'User-agent: '+b).join('\n')}\nAllow: /\n\nSitemap: ${voll('/sitemap.xml')}\n`);
 writeFileSync('dist/llms.txt',`# CostKoala\n\n> Unabhängiger KI-Finder im deutschsprachigen Raum. Empfiehlt Privatpersonen zu ${ZWECKE.length} Themen genau eine, meist kostenlose KI und gibt ${BR.length} Branchen passende Aufgaben, Vorlagen und Tools. Im Firmenbereich vergleicht er Team-Abos und findet ungenutzte Lizenzen. Preise mit Prüfdatum und Quelle.\n\nStand: ${tag(D.geprueft)}\n\n## Preise je Person und Monat bei jährlicher Zahlung\n\n${VGL.map(a=>`- ${name(a)}: ${eur(platz(a)).replace(N,' ')} (geprüft ${geprueft(a)})`).join('\n')}\n\n## Seiten\n\n${seiten.map(s=>`- [${s.titel.replace(' | CostKoala','')}](${voll(s.pfad)}): ${s.text.replaceAll(N,' ')}`).join('\n')}\n`);
-writeFileSync('dist/marke.webmanifest',JSON.stringify({name:'CostKoala',short_name:'CostKoala',start_url:u('/'),display:'browser',background_color:'#ffd21f',theme_color:'#ffd21f',icons:[{src:u('/logo.png'),sizes:'512x512',type:'image/png'},{src:u('/logo.svg'),sizes:'any',type:'image/svg+xml'}]}));
+writeFileSync('dist/marke.webmanifest',JSON.stringify({name:'CostKoala',short_name:'CostKoala',start_url:u('/'),display:'browser',background_color:'#ffd21f',theme_color:'#ffd21f',icons:[{src:u('/logo.png')+'?2',sizes:'512x512',type:'image/png'},{src:u('/logo.svg')+'?2',sizes:'any',type:'image/svg+xml'}]}));
 writeFileSync('dist/.nojekyll','');
 const nf=seiten.length;huelle({pfad:'/404/',titel:'Seite nicht gefunden | CostKoala',text:'Diese Seite gibt es nicht.',stand:max(D.geprueft),inhalt:`<section class="held"><div class="in" style="padding-bottom:70px"><div class="txt"><h1>Diese Seite schläft</h1><p class="sub">Oder es gab sie nie. Zurück zur <a href="${u('/')}">Startseite</a>.</p></div><svg viewBox="0 10 100 142" style="max-width:260px;margin:auto;overflow:visible" aria-hidden="true">${figur('zu')}</svg></div></section>`});writeFileSync('dist/404.html',lies('dist/404/index.html','utf8').replace(/<meta name="robots"[^>]*>/,'<meta name="robots" content="noindex">'));rmSync('dist/404',{recursive:true});
 if(!existsSync('dist/index.html'))throw Error('Startseite fehlt');console.log(nf+' Seiten gebaut');
