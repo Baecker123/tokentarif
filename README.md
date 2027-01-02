@@ -8,7 +8,7 @@ KI-Finder für Privatpersonen, KI nach Branche und Kostencheck für Firmen. Die 
 - `skripte/aktualisieren.mjs`: holt die Preise
 - `skripte/bauen.mjs`: baut alle Seiten nach `dist/`
 - `vorlage/kauf.js`: Links zu den Anbietern, später Partnerlinks
-- `konfig.json`: Adresse der Website und Schalter `live`
+- `konfig.json`: Adresse der Website, Schalter `live`, Besucherzähler `statistik` (Kontoname bei GoatCounter, leer = aus; Code in `vorlage/zaehler.js`, Datenschutztext schaltet sich mit)
 
 ## Domain und Freigabe für Google
 1. Erledigt am 1. Jänner 2027: Die Seite läuft unter https://costkoala.com (DNS bei World4You: vier A-Einträge auf GitHub, `www` als CNAME auf baecker123.github.io). Die Domain steht in GitHub unter Settings → Pages und in `konfig.json` als `adresse`. Mail-Einträge (MX, SPF, DMARC) nie mitändern.
